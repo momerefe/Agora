@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice of Students · Giriş</title>
+<style>
+:root{
+  --night:#0b0e26; --night-2:#141a45; --brand:#2b3690; --brand-2:#4f5bd5; --peri:#aab2ff;
+  --accent:#e4572e; --ink:#1b1f3b; --ink-2:#464c6b; --muted:#767b93; --line:#e4e2d9; --paper:#f5f4ef;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:#fff;-webkit-font-smoothing:antialiased;line-height:1.5}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--peri);outline-offset:3px;border-radius:8px}
+svg.i{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* üst menü */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:12px;padding:16px clamp(18px,4vw,48px);transition:background .3s,backdrop-filter .3s}
+.top.solid{background:rgba(11,14,38,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(140deg,#5662e0,#2b3690);display:grid;place-items:center;box-shadow:0 6px 18px rgba(79,91,213,.45)}
+.brand strong{font-size:16px;letter-spacing:-.01em}
+.brand small{display:block;font-size:12px;color:#9ea5d6;margin-top:-2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:11px;padding:9px 16px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;line-height:1.3;transition:transform .15s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:#d14a22}
+.btn-glass{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.btn-glass:hover{background:rgba(255,255,255,.15)}
+.btn-lg{padding:13px 22px;font-size:16px;border-radius:13px}
+
+/* hikâye */
+.story{position:relative;height:600vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1400px;perspective-origin:62% 42%;
+  background:radial-gradient(120% 80% at 70% 30%,#1d2563 0%,#10143a 45%,var(--night) 75%)}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform}
+.orb.a{width:460px;height:460px;background:#3b47c9;left:52%;top:8%}
+.orb.b{width:320px;height:320px;background:#e4572e;left:78%;top:58%;opacity:.28}
+.orb.c{width:280px;height:280px;background:#7b5be0;left:8%;top:62%;opacity:.3}
+.floor{position:absolute;left:-60%;width:220%;top:60%;height:110vh;transform-origin:50% 0;transform:rotateX(78deg);
+  background-image:linear-gradient(rgba(170,178,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(170,178,255,.22) 1px,transparent 1px);
+  background-size:70px 70px;-webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 65%);mask-image:linear-gradient(to bottom,#000 0%,transparent 65%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 70% 20%,#fff6 50%,transparent 51%),radial-gradient(1.2px 1.2px at 40% 70%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 85% 45%,#fff7 50%,transparent 51%),radial-gradient(1.4px 1.4px at 10% 85%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 55% 12%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 92% 80%,#fff5 50%,transparent 51%);will-change:transform}
+
+.copy{position:absolute;left:clamp(20px,6vw,90px);top:50%;width:min(470px,40vw);height:0;z-index:10}
+.chap{position:absolute;left:0;top:0;transform:translateY(-50%);will-change:opacity,transform}
+.chap .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--peri);margin-bottom:16px}
+.chap .eyebrow b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(170,178,255,.14);color:#fff;font-size:12px;letter-spacing:0}
+.chap h1{font-size:clamp(42px,5.6vw,78px);line-height:1.02;letter-spacing:-.035em}
+.chap h2{font-size:clamp(34px,4.2vw,56px);line-height:1.05;letter-spacing:-.03em}
+.chap h1 em,.chap h2 em{font-style:normal;background:linear-gradient(100deg,#ff8a64,#e4572e 45%,#ffb199);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chap p{margin-top:18px;font-size:clamp(16px,1.35vw,19px);color:#c6cbef;max-width:30em}
+.chap .cta{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+
+.scene{position:absolute;left:64%;top:50%;width:0;height:0;z-index:1;transform-style:preserve-3d;will-change:transform}
+.obj{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
+
+/* telefon */
+.phone{width:260px;height:540px}
+.face{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ph-front{inset:0;transform:translateZ(11px);border-radius:42px;background:#090b1e;padding:9px;box-shadow:inset 0 0 0 2px #39408a,0 0 0 1px #1a1f4a}
+.ph-back{inset:0;transform:rotateY(180deg) translateZ(11px);border-radius:42px;background:linear-gradient(150deg,#3a46c0,#1c2370 60%,#151a52);box-shadow:inset 0 0 0 2px #4a55c8;display:grid;place-items:center}
+.ph-back .logo{width:84px;height:84px;border-radius:24px;background:rgba(255,255,255,.12);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.ph-back .cam{position:absolute;left:22px;top:22px;width:58px;height:58px;border-radius:18px;background:#0d1030;box-shadow:inset 0 0 0 2px #3a46c0}
+.ph-side{position:absolute;background:linear-gradient(90deg,#1c2150,#363d86,#1c2150)}
+.ph-side.l{width:22px;height:470px;left:119px;top:35px;transform:rotateY(-90deg) translateZ(130px)}
+.ph-side.r{width:22px;height:470px;left:119px;top:35px;transform:rotateY(90deg) translateZ(130px)}
+.ph-side.t{width:190px;height:22px;left:35px;top:259px;transform:rotateX(90deg) translateZ(270px);background:linear-gradient(#1c2150,#363d86,#1c2150)}
+.ph-side.b{width:190px;height:22px;left:35px;top:259px;transform:rotateX(-90deg) translateZ(270px);background:linear-gradient(#1c2150,#363d86,#1c2150)}
+.screen{position:relative;height:100%;border-radius:34px;overflow:hidden;background:var(--paper);color:var(--ink)}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:14px;background:#090b1e;z-index:5}
+.glare{position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%);background-size:250% 100%;mix-blend-mode:screen}
+.scr{position:absolute;inset:0;padding:46px 16px 16px;font-size:12px}
+.sb{position:absolute;top:13px;left:26px;right:26px;display:flex;justify-content:space-between;font-size:11px;font-weight:700;z-index:4}
+.scr h4{margin:0;font-size:19px;letter-spacing:-.02em}
+.scr .sub{color:var(--muted);font-size:11px;margin-top:2px}
+.m-btn{margin-top:14px;background:var(--accent);color:#fff;border-radius:12px;padding:11px;text-align:center;font-weight:700;font-size:13px}
+.m-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:10px}
+.m-card b{display:block;font-size:12.5px}
+.m-card small{color:var(--muted);font-size:10.5px}
+.m-label{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:14px}
+.m-row{display:flex;gap:9px;align-items:center}
+.m-date{flex:none;width:36px;text-align:center;border-radius:9px;background:#e9ebfb;color:var(--brand);padding:4px 0;line-height:1.05}
+.m-date b{font-size:14px}.m-date span{display:block;font-size:8.5px;font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px;font-weight:700;font-size:11px;transition:.25s}
+.tile i{display:block;width:22px;height:22px;border-radius:7px;margin-bottom:5px}
+.tile.on{border-color:var(--brand-2);background:#e9ebfb;box-shadow:inset 0 0 0 1.5px var(--brand-2)}
+.inp{background:#fff;border:1px solid #d6d4cb;border-radius:9px;padding:8px 9px;margin-top:4px;min-height:32px;font-size:12px}
+.caret{display:inline-block;width:1.5px;height:13px;background:var(--brand-2);vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bar{height:7px;border-radius:4px;background:#e7e5dd;margin-top:6px}
+.tog{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:11px;font-weight:600}
+.tog span{width:28px;height:16px;border-radius:9px;background:#d6d4cb;position:relative;transition:.25s}
+.tog span::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:.25s}
+.tog.on span{background:var(--brand-2)}
+.tog.on span::after{left:14px}
+.send{transition:background .3s}
+.send.done{background:#2f8a57}
+.stp{display:flex;justify-content:space-between;position:relative;margin:16px 6px 4px}
+.stp::before{content:"";position:absolute;left:6px;right:6px;top:6px;height:2px;background:#dddbd2}
+.stp .fill{position:absolute;left:6px;top:6px;height:2px;background:var(--brand-2);width:0}
+.stp i{position:relative;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #cfcdc4;z-index:1;transition:.25s}
+.stp i.on{background:var(--brand-2);border-color:var(--brand-2)}
+.stp i.end.on{background:#2f8a57;border-color:#2f8a57}
+.stl{display:flex;justify-content:space-between;font-size:8.5px;color:var(--muted);margin:0 -2px}
+.msg{background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 10px;margin-top:8px;font-size:11px;transition:opacity .35s,transform .35s;opacity:0;transform:translateY(8px)}
+.msg.on{opacity:1;transform:none}
+.msg small{display:block;color:var(--muted);font-size:9.5px;margin-bottom:2px;font-weight:600}
+.msg.ok{background:#eaf6ee;border-color:#cbe9d6}
+.big-check{width:74px;height:74px;border-radius:50%;background:#2f8a57;color:#fff;display:grid;place-items:center;margin:24px auto 14px;box-shadow:0 10px 30px rgba(47,138,87,.35)}
+.center{text-align:center}
+.star-note{display:inline-flex;gap:4px;align-items:center;color:#9a5d00;font-weight:700;font-size:10.5px;margin-top:6px}
+.scr.logo-scr{background:linear-gradient(160deg,#2b3690,#151a52);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+.scr.logo-scr .mark{width:70px;height:70px;border-radius:22px}
+.scr.logo-scr strong{font-size:20px;letter-spacing:-.02em}
+.scr.logo-scr span{color:#c6cbef;font-size:12px}
+
+.shadow{width:300px;height:300px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(6px)}
+
+/* yüzen kartlar */
+.vcard{width:224px;background:#fff;color:var(--ink);border-radius:16px;padding:12px 14px;box-shadow:0 24px 50px rgba(3,5,25,.45),0 0 0 1px rgba(255,255,255,.6) inset}
+.vcard .chip{display:inline-flex;gap:5px;align-items:center;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px}
+.vcard b{display:block;font-size:14px;margin-top:7px;line-height:1.25;letter-spacing:-.01em}
+.vcard small{display:block;color:var(--muted);font-size:11.5px;margin-top:4px}
+.t-sorun{background:#fde8e0;color:#a33916}.t-etkinlik{background:#e9ebfb;color:#2b3690}
+.t-sponsorluk{background:#e1f1e6;color:#21603d}.t-diger{background:#ecebf1;color:#4a4f6b}
+.bg-sorun{background:#fde8e0}.bg-etkinlik{background:#e9ebfb}.bg-sponsorluk{background:#e1f1e6}.bg-diger{background:#ecebf1}
+
+.pill{display:flex;align-items:center;gap:9px;white-space:nowrap;padding:11px 18px;border-radius:999px;font-weight:700;font-size:15px;background:rgba(20,26,69,.85);border:1px solid rgba(170,178,255,.3);color:#aab0dd;transition:background .35s,color .35s,box-shadow .35s,border-color .35s}
+.pill::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.6}
+.pill.lit{background:#fff;color:var(--ink);border-color:#fff;box-shadow:0 0 40px rgba(130,140,255,.65)}
+.pill.lit::before{opacity:1;background:var(--brand-2)}
+.pill.lit.end::before{background:#2f8a57}
+
+.ocard{width:250px;background:#fff;color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 30px 60px rgba(3,5,25,.5)}
+.ocard .m-date{width:52px;padding:7px 0}
+.ocard .m-date b{font-size:22px}.ocard .m-date span{font-size:11px}
+.ocard b{font-size:15px}
+.ocard small{display:block;color:var(--muted);font-size:12px}
+.ocard .pinmark{display:inline-flex;gap:4px;align-items:center;color:var(--accent);font-size:11.5px;font-weight:700}
+
+/* ilerleme ve ipucu */
+.dots{position:absolute;right:clamp(14px,2.4vw,34px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:6}
+.dots button{display:flex;align-items:center;justify-content:flex-end;gap:10px;background:none;border:none;cursor:pointer;padding:2px;color:#8d94c9;font-size:12px;font-weight:600}
+.dots button span{opacity:0;transform:translateX(6px);transition:.25s}
+.dots button:hover span,.dots button.on span{opacity:1;transform:none}
+.dots button i{width:9px;height:9px;border-radius:50%;background:rgba(170,178,255,.35);transition:.25s}
+.dots button.on{color:#fff}
+.dots button.on i{background:#fff;height:22px;border-radius:5px}
+.hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:#9ea5d6;letter-spacing:.06em;text-transform:uppercase;font-weight:600;z-index:6}
+.mouse{width:24px;height:38px;border-radius:13px;border:2px solid #9ea5d6;position:relative}
+.mouse::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:8px;border-radius:2px;background:#fff;transform:translateX(-50%);animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+
+/* sözler */
+.why{position:relative;padding:120px clamp(20px,6vw,90px) 60px;background:linear-gradient(var(--night),#0f1335)}
+.why h2{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.03em;max-width:16em;line-height:1.08}
+.why>p{color:#c6cbef;margin-top:14px;font-size:17px;max-width:36em}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.why-card{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(170,178,255,.2);border-radius:20px;padding:24px;transition:transform .2s ease-out,opacity .8s,translate .8s;opacity:0;translate:0 40px}
+.why-card.in{opacity:1;translate:0 0}
+.why-card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(170,178,255,.14);color:#fff;margin-bottom:18px}
+.why-card h3{font-size:19px;letter-spacing:-.01em}
+.why-card p{color:#b9bfe6;font-size:14.5px;margin-top:8px}
+
+/* giriş */
+.auth{position:relative;padding:90px clamp(20px,6vw,90px) 110px;background:radial-gradient(80% 70% at 75% 40%,#1d2563,#0f1335 70%);display:grid;grid-template-columns:1fr minmax(0,470px);gap:clamp(30px,6vw,90px);align-items:center;overflow:hidden}
+.auth-intro h2{font-size:clamp(34px,4.4vw,58px);letter-spacing:-.035em;line-height:1.03}
+.auth-intro h2 em{font-style:normal;color:#ff8a64}
+.auth-intro>p{color:#c6cbef;font-size:17px;margin-top:16px;max-width:30em}
+.facts{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px;max-width:32em}
+.facts li{display:flex;gap:12px;align-items:flex-start;color:#d5d9f5;font-size:15px}
+.facts li .i{color:var(--peri);margin-top:2px}
+.facts b{color:#fff}
+.urgent{margin-top:28px;max-width:32em;padding:14px 16px;border-radius:14px;background:rgba(255,200,90,.08);border:1px solid rgba(255,200,90,.25);color:#f3dcae;font-size:13.5px;display:flex;gap:10px}
+.urgent .i{color:#ffc35a;margin-top:2px}
+
+.card-wrap{perspective:1200px}
+.auth-card{background:#fff;color:var(--ink);border-radius:24px;padding:28px;box-shadow:0 40px 90px rgba(0,0,0,.45);transform-origin:50% 100%;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity 1s;opacity:0;transform:rotateX(24deg) translateY(60px)}
+.auth-card.in{opacity:1;transform:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#f0efe9;border-radius:13px;padding:4px;margin-bottom:22px}
+.tabs button{border:none;background:none;padding:10px;border-radius:10px;font-weight:700;font-size:14.5px;color:var(--ink-2);cursor:pointer}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.form{display:grid;gap:15px}
+.form[hidden]{display:none}
+.field{display:grid;gap:6px}
+.field label{font-weight:600;font-size:14px}
+.field small{color:var(--muted);font-size:12.5px}
+.field .err{color:#b42318;font-size:12.5px;font-weight:500;display:none}
+.field.bad .err{display:block}
+.field.bad input,.field.bad select{border-color:#d9483a;box-shadow:0 0 0 3px #fbe0dc}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=text],input[type=email],input[type=password],select{width:100%;border:1px solid #d6d4cb;background:#fff;border-radius:11px;padding:11px 13px;font-size:15px;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px #dfe2fb}
+.pw{position:relative}
+.pw input{padding-right:70px}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:none;color:var(--brand-2);font-weight:600;font-size:13px;cursor:pointer;padding:6px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink-2);cursor:pointer}
+.check input{margin-top:3px;width:16px;height:16px;accent-color:var(--brand)}
+.check a{color:var(--brand-2);font-weight:600}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.link{border:none;background:none;color:var(--brand-2);font-weight:600;font-size:13.5px;cursor:pointer;padding:0}
+.submit{width:100%;padding:13px;font-size:16px;border-radius:12px}
+.alert{border-radius:11px;padding:11px 13px;font-size:13.5px;display:none}
+.alert.show{display:block}
+.alert.bad{background:#fde3df;color:#8f1d12}
+.alert.info{background:#e9ebfb;color:#2b3690}
+.alert.ok{background:#e1f1e6;color:#1d5a37}
+.demo{background:#f7f6f1;border:1px dashed #d6d4cb;border-radius:11px;padding:10px 12px;font-size:12.5px;color:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.verify{text-align:center;padding:10px 4px}
+.verify .env{width:80px;height:80px;border-radius:24px;margin:4px auto 18px;background:#e9ebfb;color:var(--brand);display:grid;place-items:center;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.4) rotate(-12deg);opacity:0}}
+.verify h3{font-size:22px;letter-spacing:-.02em}
+.verify p{color:var(--ink-2);margin-top:10px;font-size:14.5px}
+.verify .btn{margin-top:18px}
+.proto-note{margin-top:16px;font-size:12px;color:var(--muted);text-align:center}
+
+footer{padding:26px clamp(20px,6vw,90px);color:#8d94c9;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(170,178,255,.12);background:#0b0e26}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#fff;color:var(--ink);padding:12px 18px;border-radius:12px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s;z-index:100;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* duyarlı */
+@media (max-width:1000px){
+  .why-grid{grid-template-columns:1fr 1fr}
+  .auth{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .top .btn-glass{display:none}
+  .stage{perspective-origin:50% 35%}
+  .scene{left:50%;top:35%}
+  .copy{left:0;right:0;width:auto;top:auto;bottom:0;height:46vh;background:linear-gradient(to top,var(--night) 55%,rgba(11,14,38,0));}
+  .chap{top:auto;bottom:34px;transform:none;left:20px;right:20px}
+  .chap h1{font-size:40px}
+  .chap h2{font-size:32px}
+  .chap p{font-size:15.5px;margin-top:12px}
+  .chap .eyebrow{margin-bottom:10px}
+  .dots{display:none}
+  .hint{display:none}
+  .orb.a{left:30%}
+}
+@media (max-width:560px){
+  .why-grid{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .auth-card{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .mouse::after,.caret{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#">
+    <span class="mark"><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/><path d="M9 9.5v3M12 8v6M15 9.5v3"/></svg></span>
+    <span><strong>Voice of Students</strong><small>Lise Öğrenci Birliği</small></span>
+  </a>
+  <span id="top-actions">
+    <button class="btn btn-glass" type="button" data-go="login">Giriş yap</button>
+    <button class="btn btn-accent" type="button" data-go="register">Hesap oluştur</button>
+  </span>
+</header>
+
+<!-- ============ KAYDIRMALI HİKÂYE ============ -->
+<section class="story" id="story" aria-label="Voice of Students nedir?">
+  <div class="stage" id="stage">
+    <div class="stars" id="stars"></div>
+    <div class="orb a" id="orbA"></div><div class="orb b" id="orbB"></div><div class="orb c"></div>
+    <div class="floor" id="floor"></div>
+
+    <div class="scene" id="scene">
+      <div class="obj shadow" id="shadow"></div>
+
+      <!-- telefon -->
+      <div class="obj phone" id="phone">
+        <div class="ph-side l"></div><div class="ph-side r"></div><div class="ph-side t"></div><div class="ph-side b"></div>
+        <div class="face ph-back"><span class="cam"></span><span class="logo"><svg class="i" width="40" height="40" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/><path d="M9 9.5v3M12 8v6M15 9.5v3"/></svg></span></div>
+        <div class="face ph-front">
+          <div class="screen">
+            <div class="notch"></div>
+            <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
+            <div class="glare" id="glare"></div>
+
+            <div class="scr" data-s="0">
+              <p class="sub">Merhaba Deniz</p>
+              <h4>Okulda değişmesini istediğin bir şey mi var?</h4>
+              <div class="m-btn">+ Bir şey paylaş</div>
+              <p class="m-label">Duyurular</p>
+              <div class="m-card"><small style="color:#e4572e;font-weight:700">Sabitlendi</small><b>Voice of Students açıldı</b></div>
+              <p class="m-label">Yaklaşan etkinlikler</p>
+              <div class="m-card m-row"><span class="m-date"><b>9</b><span>ARA</span></span><span><b>Birlik açık oturumu</b><small>15:45 · Konferans salonu</small></span></div>
+              <div class="m-card m-row"><span class="m-date"><b>18</b><span>ARA</span></span><span><b>Yılbaşı pazarı</b><small>12:30 · Avlu</small></span></div>
+            </div>
+
+            <div class="scr" data-s="1">
+              <h4>Paylaş</h4>
+              <p class="sub">Ne paylaşmak istiyorsun?</p>
+              <div class="tiles">
+                <div class="tile" id="tile0"><i class="bg-sorun"></i>Sorun</div>
+                <div class="tile"><i class="bg-etkinlik"></i>Etkinlik önerisi</div>
+                <div class="tile"><i class="bg-sponsorluk"></i>Sponsorluk</div>
+                <div class="tile"><i class="bg-diger"></i>Diğer</div>
+              </div>
+              <p class="m-label">Başlık</p>
+              <div class="inp"><span id="typed"></span><span class="caret"></span></div>
+              <p class="m-label">Ne oluyor?</p>
+              <div class="inp" style="padding-top:4px"><div class="bar" id="bar1" style="width:0"></div><div class="bar" id="bar2" style="width:0"></div></div>
+              <div class="tog" id="tog"><span></span>Adım Birliğe görünmesin</div>
+              <div class="m-btn send" id="send">Birliğe gönder</div>
+            </div>
+
+            <div class="scr" data-s="2">
+              <h4>Paylaşımlarım</h4>
+              <div class="m-card"><small style="color:#a33916;font-weight:700">SORUN · YEMEKHANE</small><b>Kantin sırası çok uzun</b>
+                <div class="stp"><span class="fill" id="fill"></span><i id="st0"></i><i id="st1"></i><i id="st2"></i><i class="end" id="st3"></i></div>
+                <div class="stl"><span>Yeni</span><span>İnceleniyor</span><span>İletildi</span><span>Tamamlandı</span></div>
+              </div>
+              <div class="msg" id="msg0"><small>Sistem</small>Paylaşımın Birliğe ulaştı.</div>
+              <div class="msg" id="msg1"><small>Öğrenci Birliği</small>Kantin işletmesiyle görüşüyoruz.</div>
+              <div class="msg" id="msg2"><small>Öğrenci Birliği</small>Konu okul yönetimine iletildi.</div>
+              <div class="msg ok" id="msg3"><small>Öğrenci Birliği</small>Öğle arası ikinci kasa açıldı!</div>
+            </div>
+
+            <div class="scr center" data-s="3">
+              <div class="big-check" id="check"><svg class="i" width="38" height="38" viewBox="0 0 24 24" style="stroke-width:2.6"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+              <h4>Önerin takvime alındı!</h4>
+              <p class="sub" style="margin-top:6px">Öğrenci Birliği · az önce</p>
+              <div class="m-card m-row" style="text-align:left;margin-top:16px"><span class="m-date"><b>22</b><span>MAY</span></span><span><b>Açık hava sineması</b><small>Cuma · 20:00 · Avlu</small><span class="star-note">★ Bir öğrenci önerisiyle</span></span></div>
+            </div>
+
+            <div class="scr logo-scr" data-s="4">
+              <span class="mark"><svg class="i" width="34" height="34" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/><path d="M9 9.5v3M12 8v6M15 9.5v3"/></svg></span>
+              <strong>Voice of Students</strong>
+              <span>Okulun sesi sensin.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- yüzen paylaşım kartları -->
+      <div class="obj vcard fc"><span class="chip t-sorun">Sorun</span><b>Kantin sırası çok uzun</b><small>Yemekhane · 10. sınıf</small></div>
+      <div class="obj vcard fc"><span class="chip t-etkinlik">Etkinlik önerisi</span><b>Bahar şenliğinde açık hava sineması</b><small>Tüm lise için</small></div>
+      <div class="obj vcard fc"><span class="chip t-sponsorluk">Sponsorluk önerisi</span><b>Kitap kafe turnuvaya sponsor olabilir</b><small>Münazara turnuvası</small></div>
+      <div class="obj vcard fc"><span class="chip t-diger">Diğer</span><b>Kütüphane sınav haftası geç kapansın</b><small>12. sınıf</small></div>
+      <div class="obj vcard fc"><span class="chip t-sorun">Sorun</span><b>Servis sabahları geç kalıyor</b><small>Servis · gizli gönderen</small></div>
+      <div class="obj vcard fc"><span class="chip t-etkinlik">Etkinlik önerisi</span><b>Sınıflar arası satranç turnuvası</b><small>Hazırlık</small></div>
+
+      <!-- durum adımları -->
+      <div class="obj pill sp">Yeni</div>
+      <div class="obj pill sp">İnceleniyor</div>
+      <div class="obj pill sp">Okul yönetimine iletildi</div>
+      <div class="obj pill sp end">Tamamlandı</div>
+
+      <!-- sonuç kartları -->
+      <div class="obj ocard" id="ocal"><div class="m-row" style="gap:12px"><span class="m-date"><b>22</b><span>MAYIS</span></span><span><b>Açık hava sineması</b><small>Cuma · 20:00 · Avlu</small></span></div><span class="star-note" style="font-size:12px;margin-top:10px">★ Bir öğrenci önerisiyle düzenlendi</span></div>
+      <div class="obj ocard" id="oann"><span class="pinmark">📌 Duyuru</span><b style="display:block;margin-top:6px">Kantine ikinci kasa açıldı</b><small style="margin-top:4px">Paylaşımlarınız sayesinde öğle arası sıralar kısalıyor.</small></div>
+    </div>
+
+    <div class="copy" id="copy">
+      <article class="chap">
+        <p class="eyebrow">Voice of Students · Lise Öğrenci Birliği</p>
+        <h1>Sesin okulda <em>duyulsun.</em></h1>
+        <p>Okulda değişmesini istediğin her şeyi doğrudan Öğrenci Birliğine ilet: yaşadığın sorunları, etkinlik fikirlerini, sponsorluk önerilerini.</p>
+      </article>
+      <article class="chap">
+        <p class="eyebrow"><b>01</b> Paylaş</p>
+        <h2>İki dakikada <em>paylaş.</em></h2>
+        <p>Ne paylaşmak istediğini seç, birkaç satırda anlat, gönder. İstersen adın Birliğe görünmez.</p>
+      </article>
+      <article class="chap">
+        <p class="eyebrow"><b>02</b> İzle</p>
+        <h2>Her adımı <em>gör.</em></h2>
+        <p>Paylaşımın Birliğe ulaştığı andan sonuçlandığı ana kadar hangi aşamada olduğunu görürsün. Durum değiştikçe okul e-postana haber gelir.</p>
+      </article>
+      <article class="chap">
+        <p class="eyebrow"><b>03</b> Sonuç</p>
+        <h2>Yanıtsız <em>kalmaz.</em></h2>
+        <p>Her paylaşım Birlikten bir yanıt alır. Kabul edilen etkinlik önerileri takvime girer, Birliğin duyuruları da hep burada.</p>
+      </article>
+      <article class="chap">
+        <p class="eyebrow">Hazır mısın?</p>
+        <h2>Okulun sesi <em>sensin.</em></h2>
+        <p>Okul e-postanla hesabını oluştur ya da giriş yap.</p>
+        <div class="cta"><button class="btn btn-accent btn-lg" type="button" data-go="register">Hesap oluştur</button><button class="btn btn-glass btn-lg" type="button" data-go="login">Giriş yap</button></div>
+      </article>
+    </div>
+
+    <nav class="dots" id="dots" aria-label="Bölümler">
+      <button type="button" data-ch="0"><span>Başlangıç</span><i></i></button>
+      <button type="button" data-ch="1"><span>Paylaş</span><i></i></button>
+      <button type="button" data-ch="2"><span>İzle</span><i></i></button>
+      <button type="button" data-ch="3"><span>Sonuç</span><i></i></button>
+      <button type="button" data-ch="4"><span>Başla</span><i></i></button>
+    </nav>
+    <div class="hint" id="hint"><span class="mouse"></span>Aşağı kaydır</div>
+  </div>
+</section>
+
+<!-- ============ SÖZLER ============ -->
+<section class="why" aria-labelledby="why-h">
+  <h2 id="why-h">Öğrenciyle Birlik arasında kısa, açık bir yol.</h2>
+  <p>Talep toplamak kolaydır. Bu siteyi farklı kılan, her paylaşımın görünür biçimde sonuçlanması.</p>
+  <div class="why-grid">
+    <article class="why-card"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3>İki dakika yeter</h3><p>Türünü seç, birkaç satır yaz, gönder. Uzun formlar yok.</p></article>
+    <article class="why-card"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6H21"/></svg></span><h3>Her zaman görünür</h3><p>Paylaşımının hangi aşamada olduğunu her an görürsün.</p></article>
+    <article class="why-card"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L5 20v-4H4z"/><path d="m9 10.5 2 2 4-4"/></svg></span><h3>Yanıtsız kalmaz</h3><p>Her paylaşım bir yanıt alır. Reddedilenler bile gerekçesiyle.</p></article>
+    <article class="why-card"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h3>Gizliliğin korunur</h3><p>Paylaşımlarını yalnızca sen ve Birlik görürsünüz. İstersen adın Birliğe de görünmez.</p></article>
+  </div>
+</section>
+
+<!-- ============ GİRİŞ / KAYIT ============ -->
+<section class="auth" id="giris" aria-labelledby="auth-h">
+  <div class="auth-intro">
+    <h2 id="auth-h">Hadi <em>başlayalım.</em></h2>
+    <p>Voice of Students, Koç Okulu lise öğrencileri içindir. Hesabını okul e-postanla oluşturursun.</p>
+    <ul class="facts">
+      <li><svg class="i" width="20" height="20" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span><b>Yalnızca okul e-postası.</b> Adresin <b>@stu.koc.k12.tr</b> ile bitmeli.</span></li>
+      <li><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>E-postanı doğruladığın anda</b> hesabın açılır.</span></li>
+      <li><svg class="i" width="20" height="20" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Az bilgi:</b> yalnızca adın, okul e-postan ve sınıf düzeyin.</span></li>
+    </ul>
+    <div class="urgent"><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6z"/><path d="M12 9v4M12 15.8v.01"/></svg>
+      <span>Bu site bir acil durum kanalı değildir. Zorbalık, taciz ya da kendini kötü hissetme gibi durumlarda okulun rehberlik servisine başvur.</span></div>
+  </div>
+
+  <div class="card-wrap">
+    <div class="auth-card" id="auth-card">
+      <div id="signed-in" hidden></div>
+
+      <div id="auth-main">
+        <div class="tabs" role="tablist" aria-label="Giriş ya da kayıt">
+          <button type="button" role="tab" id="tab-login" aria-controls="f-login" aria-selected="true">Giriş yap</button>
+          <button type="button" role="tab" id="tab-register" aria-controls="f-register" aria-selected="false">Hesap oluştur</button>
+        </div>
+
+        <form class="form" id="f-login" role="tabpanel" aria-labelledby="tab-login" novalidate>
+          <div class="alert" id="login-alert" role="alert"></div>
+          <div class="field" data-f="email"><label for="l-email">Okul e-postası</label>
+            <input id="l-email" name="email" type="email" autocomplete="username" placeholder="ad.soyad@stu.koc.k12.tr">
+            <span class="err"></span></div>
+          <div class="field" data-f="pw"><label for="l-pw">Şifre</label>
+            <div class="pw"><input id="l-pw" name="pw" type="password" autocomplete="current-password"><button type="button" data-show="l-pw">Göster</button></div>
+            <span class="err"></span></div>
+          <div class="line">
+            <label class="check"><input type="checkbox" name="remember" checked> Beni hatırla</label>
+            <button class="link" type="button" id="forgot">Şifremi unuttum</button>
+          </div>
+          <button class="btn btn-accent submit" type="submit">Giriş yap</button>
+          <div class="demo"><span>Prototipi denemek için demo hesap</span><button class="link" type="button" id="fill-demo">Doldur</button></div>
+        </form>
+
+        <form class="form" id="f-register" role="tabpanel" aria-labelledby="tab-register" hidden novalidate>
+          <div class="alert" id="reg-alert" role="alert"></div>
+          <div class="field" data-f="name"><label for="r-name">Ad soyad</label>
+            <input id="r-name" name="name" type="text" autocomplete="name" maxlength="60"><span class="err"></span></div>
+          <div class="field" data-f="email"><label for="r-email">Okul e-postası</label>
+            <input id="r-email" name="email" type="email" autocomplete="email" placeholder="ad.soyad@stu.koc.k12.tr"><span class="err"></span></div>
+          <div class="field" data-f="grade"><label for="r-grade">Sınıf</label>
+            <select id="r-grade" name="grade"><option value="">Seç…</option><option>Hazırlık</option><option>9. sınıf</option><option>10. sınıf</option><option>11. sınıf</option><option>12. sınıf</option></select>
+            <span class="err"></span></div>
+          <div class="row2">
+            <div class="field" data-f="pw"><label for="r-pw">Şifre</label>
+              <div class="pw"><input id="r-pw" name="pw" type="password" autocomplete="new-password"><button type="button" data-show="r-pw">Göster</button></div>
+              <span class="err"></span></div>
+            <div class="field" data-f="pw2"><label for="r-pw2">Şifre tekrar</label>
+              <input id="r-pw2" name="pw2" type="password" autocomplete="new-password"><span class="err"></span></div>
+          </div>
+          <small style="color:var(--muted);font-size:12.5px;margin-top:-6px">En az 8 karakter.</small>
+          <div class="field" data-f="consent"><label class="check"><input type="checkbox" name="consent"> <span><a href="#" id="kvkk">Aydınlatma metnini</a> okudum; adımın, okul e-postamın ve sınıfımın bu site için kullanılmasını kabul ediyorum.</span></label><span class="err"></span></div>
+          <button class="btn btn-accent submit" type="submit">Hesap oluştur</button>
+        </form>
+      </div>
+
+      <div class="verify" id="verify" hidden>
+        <div class="env"><svg class="i" width="38" height="38" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></div>
+        <h3>E-postanı kontrol et</h3>
+        <p>Doğrulama bağlantısını <b id="v-email"></b> adresine gönderdik. Bağlantıya tıkladığında hesabın açılır.</p>
+        <button class="btn btn-accent" type="button" id="v-click">E-postadaki bağlantıya tıkla (prototip)</button>
+        <p style="font-size:13px"><button class="link" type="button" id="v-resend">Yeniden gönder</button> · <button class="link" type="button" id="v-back">Geri dön</button></p>
+      </div>
+
+      <p class="proto-note">Prototip: hesaplar yalnızca bu tarayıcıda saklanır, e-posta gönderilmez.</p>
+    </div>
+  </div>
+</section>
+
+<footer><span>Voice of Students · Lise Öğrenci Birliği</span><span>Aydınlatma metni okul yönetimiyle hazırlanacak</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ================= KAYDIRMALI 3D HİKÂYE ================= */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const smooth = (a, b, v) => { const t = seg(v, a, b); return t * t * (3 - 2 * t); };
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const mix = (a, b, t) => a + (b - a) * t;
+const keys = (p, arr) => { for (let i = 1; i < arr.length; i++) if (p <= arr[i][0]) return mix(arr[i-1][1], arr[i][1], ease(seg(p, arr[i-1][0], arr[i][0]))); return arr[arr.length-1][1]; };
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const story = $('#story'), scene = $('#scene'), phone = $('#phone'), shadow = $('#shadow');
+const FRONT = $('.ph-front'), BACK = $('.ph-back');
+const chaps = $$('.chap'), screens = $$('.scr'), cards = $$('.fc'), pills = $$('.sp'), dots = $$('#dots button');
+const N = chaps.length;
+let target = 0, cur = 0, mx = 0, my = 0, cmx = 0, cmy = 0, SC = 1, mobile = false;
+const t0 = performance.now();
+const TYPED = 'Kantin sırası çok uzun';
+const CARD_Y = [-190, -60, 110, 220, -130, 40];
+
+function measure(){
+  mobile = innerWidth <= 820;
+  SC = mobile ? Math.min(.62, innerHeight / 1150) : clamp(innerHeight / 900, .7, 1.1);
+}
+function readScroll(){
+  const r = story.getBoundingClientRect();
+  target = clamp(-r.top / (story.offsetHeight - innerHeight));
+  $('#top').classList.toggle('solid', scrollY > story.offsetHeight - innerHeight * 1.2);
+}
+const T = (x, y, z, extra = '') => `translate3d(${x}px,${y}px,${z}px) ${extra} translate(-50%,-50%)`;
+
+function render(p, time){
+  const idle = RM ? 0 : time;
+  /* metin bölümleri */
+  chaps.forEach((el, k) => {
+    const L = p * N - k;
+    const o = (k === 0 ? 1 : smooth(0, .16, L)) * (k === N - 1 ? 1 : 1 - smooth(.84, 1, L));
+    el.style.opacity = o;
+    el.style.visibility = o < .01 ? 'hidden' : 'visible';
+    el.style.translate = `0 ${(.5 - clamp(L, 0, 1)) * (k === 0 ? 0 : 50) - (k === 0 ? smooth(.5, 1, L) * 60 : 0)}px`;
+  });
+  const ci = Math.min(N - 1, Math.floor(p * N + 1e-4));
+  dots.forEach((d, i) => d.classList.toggle('on', i === ci));
+  $('#hint').style.opacity = 1 - smooth(0, .03, p);
+
+  /* sahne: imleçle hafif eğilme */
+  scene.style.transform = `translate(-50%,-50%) scale(${SC}) rotateX(${-cmy * 5}deg) rotateY(${cmx * 7}deg)`;
+
+  /* telefon */
+  const bob = Math.sin(idle / 900) * 8;
+  const ry = keys(p, [[0,-28],[.2,-20],[.4,-6],[.55,0],[.72,8],[.82,8],[1,360]]);
+  const rx = keys(p, [[0,10],[.45,3],[1,3]]);
+  const pz = keys(p, [[0,0],[.6,0],[.7,-70],[.8,-70],[1,30]]);
+  const intro = RM ? 1 : ease(clamp((time - t0) / 1300));
+  phone.style.transform = T(0, bob + (1 - intro) * 80, pz, `rotateX(${rx}deg) rotateY(${ry + (1 - intro) * -40}deg)`);
+  phone.style.opacity = intro < 1 ? intro : '';
+  const facing = Math.cos((ry + (1 - intro) * -40 + cmx * 7) * Math.PI / 180) >= 0;
+  FRONT.style.visibility = facing ? 'visible' : 'hidden';
+  BACK.style.visibility = facing ? 'hidden' : 'visible';
+  shadow.style.transform = T(0, 330, -40, `rotateX(90deg) scale(${1 - bob / 80})`);
+  $('#glare').style.backgroundPosition = `${50 + ((ry % 360) - 0) * 1.6}% 0`;
+
+  /* telefon ekranları */
+  screens.forEach((s, k) => {
+    const c = (k + .5) / N, d = Math.abs(p - c) * N;
+    let o = 1 - smooth(.42, .58, d);
+    if (k === 0 && p < c) o = 1;
+    if (k === N - 1 && p > c) o = 1;
+    s.style.opacity = o;
+  });
+  // 1: yazma animasyonu
+  const tt = seg(p, .23, .32);
+  $('#tile0').classList.toggle('on', p > .215);
+  $('#typed').textContent = TYPED.slice(0, Math.round(tt * TYPED.length));
+  $('#bar1').style.width = seg(p, .32, .345) * 92 + '%';
+  $('#bar2').style.width = seg(p, .345, .365) * 64 + '%';
+  $('#tog').classList.toggle('on', p > .368);
+  const sent = p > .385;
+  $('#send').classList.toggle('done', sent);
+  $('#send').textContent = sent ? 'Gönderildi ✓' : 'Birliğe gönder';
+  // 2: durum ilerlemesi
+  const sp = seg(p, .43, .57);
+  $('#fill').style.width = `calc((100% - 12px) * ${sp})`;
+  for (let i = 0; i < 4; i++){
+    const on = sp >= i / 3 - .001 && p > .425;
+    $('#st' + i).classList.toggle('on', on);
+    $('#msg' + i).classList.toggle('on', on);
+  }
+  // 3: onay
+  const ck = ease(seg(p, .6, .66));
+  $('#check').style.transform = `scale(${.4 + ck * .6}) rotate(${(1 - ck) * -30}deg)`;
+
+  /* yüzen kartlar */
+  const R = mobile ? 330 : 345;
+  cards.forEach((el, i) => {
+    const ang = i / cards.length * Math.PI * 2 + p * 2.6 + idle / 9000;
+    const ox = Math.cos(ang) * R + (mobile ? 0 : 50), oz = Math.sin(ang) * R * (mobile ? .45 : .9);
+    const oy = CARD_Y[i] + Math.sin(idle / 1100 + i) * 10;
+    const pop = RM ? 1 : ease(clamp((time - t0 - 250 - i * 110) / 900));
+    const k1 = ease(seg(p, .2 + i * .018, .3 + i * .018));   // telefona girer
+    const k4 = ease(seg(p, .84 + i * .012, .96 + i * .006)); // finalde geri gelir
+    let x, y, z, s, o;
+    if (p < .7){ x = mix(ox, 0, k1); y = mix(oy, -60, k1); z = mix(oz, 40, k1); s = mix(1, .18, k1) * pop; o = (1 - smooth(.7, 1, k1)) * pop; }
+    else { const rr = R * 1.12; x = mix(0, Math.cos(ang) * rr, k4); y = mix(-60, CARD_Y[i] * 1.1, k4); z = mix(0, Math.sin(ang) * rr * (mobile ? .45 : .9), k4); s = mix(.2, .92, k4); o = k4; }
+    el.style.transform = T(x, y, z, `rotateY(${-cmx * 7 + Math.sin(ang) * -18}deg) scale(${s})`);
+    el.style.opacity = o;
+    el.style.visibility = o < .01 ? 'hidden' : 'visible';
+  });
+
+  /* durum adımları */
+  pills.forEach((el, i) => {
+    const x = mobile ? (i % 2 ? 95 : -95) : 265 + i * 14;
+    const y = mobile ? -215 + i * 125 : -185 + i * 118;
+    const z = mobile ? 190 : 70 + i * 22;
+    const inn = ease(seg(p, .4 + i * .025, .45 + i * .025));
+    const out = smooth(.6, .65, p);
+    el.style.transform = T(x, y + (1 - inn) * 40, z - (1 - inn) * 120 + out * 200, `scale(${mobile ? .9 : 1})`);
+    el.style.opacity = inn * (1 - out);
+    el.style.visibility = inn * (1 - out) < .01 ? 'hidden' : 'visible';
+    el.classList.toggle('lit', sp >= i / 3 - .001 && p > .425);
+  });
+
+  /* sonuç kartları */
+  const kc = ease(seg(p, .6, .7)), ka = ease(seg(p, .63, .73)), ko = 1 - smooth(.8, .85, p);
+  const oc = $('#ocal'), oa = $('#oann');
+  oc.style.transform = T(mix(0, mobile ? 120 : 260, kc), mix(0, mobile ? -230 : -150, kc), mix(-60, 150, kc), `rotateY(${-14 * kc}deg) scale(${mix(.3, 1, kc)})`);
+  oc.style.opacity = kc * ko;
+  oa.style.transform = T(mix(0, mobile ? -110 : -230, ka), mix(0, mobile ? 230 : 170, ka), mix(-60, 110, ka), `rotateY(${14 * ka}deg) scale(${mix(.3, 1, ka)})`);
+  oa.style.opacity = ka * ko;
+
+  /* arka plan */
+  $('#floor').style.backgroundPosition = `0 ${p * 1400}px`;
+  $('#stars').style.transform = `translateY(${-p * 120}px)`;
+  $('#orbA').style.transform = `translate(${-p * 220}px,${p * 140}px) scale(${1 + p * .4})`;
+  $('#orbB').style.transform = `translate(${-p * 300}px,${-p * 260}px)`;
+}
+
+function frame(time){
+  const k = RM ? 1 : .11;
+  cur += (target - cur) * k;
+  if (Math.abs(target - cur) < 1e-4) cur = target;
+  cmx += (mx - cmx) * .06; cmy += (my - cmy) * .06;
+  render(cur, time);
+  requestAnimationFrame(frame);
+}
+addEventListener('scroll', readScroll, {passive:true});
+addEventListener('resize', () => { measure(); readScroll(); });
+if (!RM) addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, {passive:true});
+dots.forEach(d => d.addEventListener('click', () => {
+  const ch = +d.dataset.ch;
+  scrollTo({top: story.offsetTop + ((ch + .5) / N) * (story.offsetHeight - innerHeight), behavior: RM ? 'auto' : 'smooth'});
+}));
+measure(); readScroll(); requestAnimationFrame(frame);
+
+/* sözler ve form kartı: görünür olunca içeri gir */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.2});
+$$('.why-card').forEach((c, i) => { c.style.transitionDelay = `${i * 90}ms`; io.observe(c); });
+io.observe($('#auth-card'));
+if (!RM) $$('.why-card').forEach(c => {
+  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transitionDelay = '0ms'; c.style.transform = `perspective(700px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`; });
+  c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+});
+
+/* ================= GİRİŞ VE KAYIT (prototip) ================= */
+const ACC_KEY = 'vos-hesaplar', SES_KEY = 'vos-oturum';
+const DOMAIN = /^[^\s@]+@stu\.koc\.k12\.tr$/i;
+const DEMO = {name:'Deniz Yılmaz', email:'deniz.yilmaz@stu.koc.k12.tr', grade:'10. sınıf', pw:'demo1234'};
+let pendingEmail = null, signedIn = false;
+
+async function hash(s){
+  const data = 'vos-prototip:' + s;
+  if (window.crypto && crypto.subtle){
+    try {
+      const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(data));
+      return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+    } catch {}
+  }
+  let h = 5381; for (const c of data) h = ((h << 5) + h + c.charCodeAt(0)) | 0; return 'x' + h;
+}
+function getAccounts(){ try { const a = JSON.parse(localStorage.getItem(ACC_KEY)); return Array.isArray(a) ? a : []; } catch { return []; } }
+const saveAccounts = a => localStorage.setItem(ACC_KEY, JSON.stringify(a));
+async function ensureDemo(){
+  const a = getAccounts();
+  if (!a.some(x => x.email === DEMO.email)){
+    a.push({name:DEMO.name, email:DEMO.email, grade:DEMO.grade, pw:await hash(DEMO.pw), verified:true});
+    saveAccounts(a);
+  }
+}
+ensureDemo();
+
+let toastTimer;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3400); }
+
+function setTab(which){
+  const login = which === 'login';
+  $('#tab-login').setAttribute('aria-selected', String(login));
+  $('#tab-register').setAttribute('aria-selected', String(!login));
+  $('#f-login').hidden = !login;
+  $('#f-register').hidden = login;
+}
+$('#tab-login').addEventListener('click', () => setTab('login'));
+$('#tab-register').addEventListener('click', () => setTab('register'));
+$$('[data-go]').forEach(b => b.addEventListener('click', () => {
+  showMain(); setTab(b.dataset.go);
+  $('#giris').scrollIntoView({behavior: RM ? 'auto' : 'smooth'});
+  setTimeout(() => (b.dataset.go === 'login' ? $('#l-email') : $('#r-name')).focus({preventScroll:true}), RM ? 0 : 900);
+}));
+$$('[data-show]').forEach(b => b.addEventListener('click', () => {
+  const i = document.getElementById(b.dataset.show);
+  i.type = i.type === 'password' ? 'text' : 'password';
+  b.textContent = i.type === 'password' ? 'Göster' : 'Gizle';
+}));
+
+function clearErrors(form){
+  form.querySelectorAll('.field').forEach(f => { f.classList.remove('bad'); f.querySelector('input,select')?.removeAttribute('aria-invalid'); });
+  form.querySelector('.alert').className = 'alert';
+}
+function fieldError(form, name, msg){
+  const f = form.querySelector(`[data-f="${name}"]`);
+  f.classList.add('bad'); f.querySelector('.err').textContent = msg;
+  f.querySelector('input,select')?.setAttribute('aria-invalid', 'true');
+}
+function alertBox(form, cls, msg){ const a = form.querySelector('.alert'); a.className = 'alert show ' + cls; a.textContent = msg; }
+const focusFirstError = form => form.querySelector('.bad input, .bad select')?.focus();
+
+function startSession(acc){
+  localStorage.setItem(SES_KEY, JSON.stringify({name:acc.name, email:acc.email, grade:acc.grade}));
+  toast(`Hoş geldin ${acc.name.split(' ')[0]}! Yönlendiriliyorsun…`);
+  setTimeout(() => { location.href = 'index.html'; }, 1100);
+}
+
+$('#f-login').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target; clearErrors(f);
+  const email = f.email.value.trim().toLowerCase(), pw = f.pw.value;
+  let ok = true;
+  if (!email){ fieldError(f, 'email', 'Okul e-postanı yaz.'); ok = false; }
+  else if (!DOMAIN.test(email)){ fieldError(f, 'email', 'Yalnızca @stu.koc.k12.tr ile biten okul e-postasıyla giriş yapılabilir.'); ok = false; }
+  if (!pw){ fieldError(f, 'pw', 'Şifreni yaz.'); ok = false; }
+  if (!ok) return focusFirstError(f);
+  const acc = getAccounts().find(a => a.email === email);
+  if (!acc || acc.pw !== await hash(pw)) return alertBox(f, 'bad', 'E-posta ya da şifre hatalı.');
+  if (!acc.verified){ pendingEmail = email; return showVerify(email); }
+  startSession(acc);
+});
+
+$('#f-register').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target; clearErrors(f);
+  const name = f.name.value.trim().replace(/\s+/g, ' '), email = f.email.value.trim().toLowerCase(), grade = f.grade.value, pw = f.pw.value, pw2 = f.pw2.value;
+  let ok = true;
+  if (name.length < 3 || !name.includes(' ')){ fieldError(f, 'name', 'Adını ve soyadını yaz.'); ok = false; }
+  if (!DOMAIN.test(email)){ fieldError(f, 'email', 'Okul e-postanı yaz. Adres @stu.koc.k12.tr ile bitmeli.'); ok = false; }
+  if (!grade){ fieldError(f, 'grade', 'Sınıfını seç.'); ok = false; }
+  if (pw.length < 8){ fieldError(f, 'pw', 'Şifre en az 8 karakter olmalı.'); ok = false; }
+  if (pw2 !== pw || !pw2){ fieldError(f, 'pw2', 'Şifreler aynı değil.'); ok = false; }
+  if (!f.consent.checked){ fieldError(f, 'consent', 'Devam etmek için aydınlatma metnini onaylamalısın.'); ok = false; }
+  if (!ok) return focusFirstError(f);
+  const accs = getAccounts();
+  if (accs.some(a => a.email === email)) return alertBox(f, 'info', 'Bu e-postayla zaten bir hesap var. Giriş yapmayı dene.');
+  accs.push({name, email, grade, pw:await hash(pw), verified:false});
+  saveAccounts(accs);
+  pendingEmail = email;
+  f.reset();
+  showVerify(email);
+});
+
+function showVerify(email){
+  $('#auth-main').hidden = true; $('#verify').hidden = false; $('#v-email').textContent = email;
+  $('#v-click').focus({preventScroll:true});
+}
+function showMain(){ if (signedIn) return; $('#auth-main').hidden = false; $('#verify').hidden = true; }
+$('#v-click').addEventListener('click', () => {
+  const accs = getAccounts(), acc = accs.find(a => a.email === pendingEmail);
+  if (!acc) return showMain();
+  acc.verified = true; saveAccounts(accs);
+  startSession(acc);
+});
+$('#v-resend').addEventListener('click', () => toast('Doğrulama bağlantısı yeniden gönderildi (prototipte gönderilmez).'));
+$('#v-back').addEventListener('click', () => { showMain(); setTab('login'); });
+$('#forgot').addEventListener('click', () => {
+  const f = $('#f-login'); clearErrors(f);
+  alertBox(f, 'info', 'Şifre sıfırlama bağlantısı okul e-postana gönderilir. (Prototipte gönderilmez.)');
+});
+$('#fill-demo').addEventListener('click', () => { const f = $('#f-login'); f.email.value = DEMO.email; f.pw.value = DEMO.pw; clearErrors(f); });
+$('#kvkk').addEventListener('click', e => { e.preventDefault(); toast('Aydınlatma metni okul yönetimiyle birlikte hazırlanacak.'); });
+
+/* zaten giriş yapmışsa */
+(function(){
+  let s = null; try { s = JSON.parse(localStorage.getItem(SES_KEY)); } catch {}
+  if (!s) return;
+  signedIn = true;
+  $('#top-actions').innerHTML = `<a class="btn btn-accent" href="index.html">Siteye devam et →</a>`;
+  const box = $('#signed-in');
+  box.hidden = false;
+  box.innerHTML = `<div class="verify" style="padding-bottom:0"><h3>Zaten giriş yaptın</h3><p>${s.name.replace(/[<>&]/g, '')} · ${s.email.replace(/[<>&]/g, '')}</p>
+    <a class="btn btn-accent" href="index.html">Siteye devam et</a>
+    <p style="font-size:13px"><button class="link" type="button" id="logout">Çıkış yap</button></p></div>`;
+  $('#auth-main').hidden = true;
+  $('#logout').addEventListener('click', () => { localStorage.removeItem(SES_KEY); location.reload(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{% load static i18n %}<!doctype html>
+{% get_current_language as LANG %}
+<html lang="{{ LANG }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Voice of Students{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'css/site.css' %}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="{% url 'core:home' %}">
+      <span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/><path d="M9 9.5v3M12 8v6M15 9.5v3"/></svg></span>
+      <span><strong>Voice of Students</strong><small>{% translate "Lise Öğrenci Birliği" %}</small></span>
+    </a>
+  </div>
+</header>
+<main class="wrap">{% block content %}{% endblock %}</main>
+</body>
+</html>

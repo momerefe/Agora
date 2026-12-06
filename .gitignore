@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Ortama özel ve gizli
+.env
+
+# Üretilen dosyalar
+staticfiles/
+media/
+
+# Sistem
+.DS_Store
