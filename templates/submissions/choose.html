@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Paylaş" %} · Voice of Students{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{% icon "send" 15 %}{% translate "Yeni paylaşım" %}</p>
+    <h1>{% translate "Ne paylaşmak istiyorsun?" %}</h1>
+    <p class="lead">{% translate "Bir tür seç; form ona göre birkaç kısa soru soracak. Paylaşımını yalnızca sen ve Öğrenci Birliği görürsünüz." %}</p>
+  </div>
+  {% include "submissions/_quota.html" %}
+</div>
+
+<div class="kind-grid">
+  {% for k in kinds %}
+  <a class="kind-card k-{{ k.code }}" href="{% url 'submissions:create' k.code %}">
+    <span class="kicon">{% icon k.icon 22 %}</span>
+    <strong>{{ k.label }}</strong>
+    <small>{{ k.desc }}</small>
+    <span class="go">{% translate "Seç" %} {% icon "arrow-right" 16 %}</span>
+  </a>
+  {% endfor %}
+</div>
+
+<div class="grid-2" style="margin-top:26px">
+  <div class="card privacy-card"><span class="ic">{% icon "lock" 20 %}</span><div>
+    <b>{% translate "Gizli gönderebilirsin" %}</b>
+    <p>{% translate "Formdaki “Adım Birliğe görünmesin” seçeneğini işaretlersen Birlik üyeleri kim olduğunu göremez. Kimliğin yalnızca ciddi bir güvenlik durumunda site yöneticisi tarafından açılabilir ve bu işlem kayda geçer." %} <a href="{% url 'core:privacy' %}">{% translate "Ayrıntılar" %}</a></p>
+  </div></div>
+  <aside class="notice">{% icon "shield" 22 %}<div>
+    <strong>{% translate "Acil ya da kişisel bir durum mu?" %}</strong>
+    {% translate "Bu site bir acil durum kanalı değildir. Zorbalık, taciz ya da kendini kötü hissetme gibi durumlarda okulun rehberlik servisine başvur." %}
+  </div></aside>
+</div>
+{% endblock %}

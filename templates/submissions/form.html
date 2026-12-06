@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{{ kind.label }} · Voice of Students{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'submissions:choose' %}">{% icon "arrow-left" 16 %}{% translate "Tür seçimine dön" %}</a>
+
+<nav class="kind-switch" aria-label="{% translate 'Paylaşım türü' %}">
+  {% for k in kinds %}
+  <a class="k-{{ k.code }}" href="{% url 'submissions:create' k.code %}"{% if k.code == kind %} aria-current="page"{% endif %}><span class="kicon">{% icon k.icon 16 %}</span>{{ k.label }}</a>
+  {% endfor %}
+</nav>
+
+<div class="layout">
+  <form class="card form-card form k-{{ kind }}" method="post" enctype="multipart/form-data" novalidate data-once>
+    {% csrf_token %}
+    <div class="form-title">
+      <span class="kicon">{% icon kind_info.icon 22 %}</span>
+      <div><h1>{{ kind.label }}</h1><p>{{ kind_info.desc }}</p></div>
+    </div>
+
+    {% if not remaining %}
+      <div class="form-errors">{% translate "Bugünkü paylaşım hakkın doldu. Yarın yeniden paylaşabilirsin." %}</div>
+    {% endif %}
+    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+    {% if form.errors and not form.non_field_errors %}<div class="form-errors" role="alert">{% translate "Formda düzeltilmesi gereken alanlar var." %}</div>{% endif %}
+
+    {% if kind == "sorun" %}
+      {% include "partials/_field.html" with f=form.topic %}
+    {% endif %}
+
+    {% include "partials/_field.html" with f=form.title counter=True %}
+    {% include "partials/_field.html" with f=form.body counter=True %}
+
+    {% if kind == "sorun" %}
+      <div class="field{% if form.photo.errors %} bad{% endif %}">
+        <span class="label"><span>{% translate "Fotoğraf" %} <span class="opt">{% translate "isteğe bağlı" %}</span></span></span>
+        <label class="drop" data-photo-drop>
+          <input type="file" name="photo" id="id_photo" accept="image/jpeg,image/png">
+          <span class="ic">{% icon "photo" 22 %}</span>
+          <span><b data-photo-name>{% translate "Fotoğraf seç" %}</b><small>{% translate "JPG ya da PNG, en fazla 5 MB. Konum bilgisi otomatik silinir; fotoğrafta kimsenin yüzü görünmesin." %}</small></span>
+          <img alt="" hidden>
+        </label>
+        {{ form.photo.errors }}
+      </div>
+    {% endif %}
+
+    {% if kind == "etkinlik" %}
+      <div class="row2">
+        {% include "partials/_field.html" with f=form.event_when optional=True %}
+        {% include "partials/_field.html" with f=form.event_audience %}
+      </div>
+      <label class="check check-box"><input type="checkbox" name="event_wants_to_help" id="id_event_wants_to_help"{% if form.event_wants_to_help.value %} checked{% endif %}>
+        <span><b>{% translate "Düzenlemeye yardım etmek isterim" %}</b><small>{% translate "Birlik, etkinlik planlanırken seninle iletişime geçebilir." %}</small></span></label>
+    {% endif %}
+
+    {% if kind == "sponsorluk" %}
+      {% include "partials/_field.html" with f=form.sponsor_business %}
+      {% include "partials/_field.html" with f=form.sponsor_reason counter=True %}
+      <div class="field{% if form.sponsor_contact.errors %} bad{% endif %}">
+        <label for="id_sponsor_contact"><span>{{ form.sponsor_contact.label }} <span class="opt">{% translate "isteğe bağlı" %}</span></span></label>
+        {{ form.sponsor_contact }}
+        <span class="private-note">{% icon "lock" 13 %}{% translate "Yalnızca Birlik görür, hiçbir yerde herkese açık gösterilmez." %}</span>
+        {{ form.sponsor_contact.errors }}
+      </div>
+    {% endif %}
+
+    <label class="check check-box"><input type="checkbox" name="is_anonymous" id="id_is_anonymous"{% if form.is_anonymous.value %} checked{% endif %}>
+      <span><b>{% icon "lock" 14 %} {% translate "Adım Birliğe görünmesin" %}</b>
+      <small>{% translate "Birlik üyeleri kim olduğunu göremez. Kimliğin yalnızca ciddi bir güvenlik durumunda site yöneticisi tarafından açılabilir ve bu işlem kayda geçer." %}</small></span></label>
+
+    <div class="form-foot">
+      {% include "submissions/_quota.html" %}
+      <button class="btn btn-primary btn-lg" type="submit"{% if not remaining %} disabled{% endif %} data-label="{% translate 'Gönderiliyor…' %}">{% icon "send" 18 %}{% translate "Birliğe gönder" %}</button>
+    </div>
+  </form>
+
+  <aside class="stack sticky">
+    <section class="card tips">
+      <div class="card-head"><h2>{% icon "bulb" 20 %}{% translate "İyi bir paylaşım için" %}</h2></div>
+      <ul>
+        {% if kind == "sorun" %}
+          <li>{% icon "check" 18 %}<span>{% translate "Sorunun ne zaman ve nerede olduğunu yaz: “öğle arası, B blok kantini” gibi." %}</span></li>
+          <li>{% icon "check" 18 %}<span>{% translate "Bir çözüm önerin varsa ekle; Birliğin işini kolaylaştırır." %}</span></li>
+          <li>{% icon "check" 18 %}<span>{% translate "Bir fotoğraf çoğu zaman uzun bir açıklamadan iyidir." %}</span></li>
+        {% elif kind == "etkinlik" %}
+          <li>{% icon "check" 18 %}<span>{% translate "Etkinliği bir cümlede anlatabiliyor musun? Başlık o cümle olsun." %}</span></li>
+          <li>{% icon "check" 18 %}<span>{% translate "Neden iyi bir fikir olduğunu ve kimlerin katılacağını yaz." %}</span></li>
+          <li>{% icon "check" 18 %}<span>{% translate "Kabul edilen öneriler takvime girer; etkinlikte önerinin bir öğrenciden geldiği yazar." %}</span></li>
+        {% elif kind == "sponsorluk" %}
+          <li>{% icon "check" 18 %}<span>{% translate "İşletmenin tam adını yaz ki Birlik kolayca bulabilsin." %}</span></li>
+          <li>{% icon "check" 18 %}<span>{% translate "Hangi etkinlik ya da ihtiyaç için uygun olduğunu anlat." %}</span></li>
+          <li>{% icon "check" 18 %}<span>{% translate "Bir tanıdığın varsa yaz; bu bilgiyi yalnızca Birlik görür." %}</span></li>
+        {% else %}
+          <li>{% icon "check" 18 %}<span>{% translate "Konuyu kısa bir başlıkla özetle." %}</span></li>
+          <li>{% icon "check" 18 %}<span>{% translate "Ne istediğini ve neden önemli olduğunu açıkça yaz." %}</span></li>
+          <li>{% icon "check" 18 %}<span>{% translate "Bir kişiyi hedef alan içerikler yerine konulara odaklan." %}</span></li>
+        {% endif %}
+      </ul>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>{% icon "clock" 20 %}{% translate "Gönderdikten sonra" %}</h2></div>
+      <p class="muted" style="font-size:14px">{% translate "Paylaşımın “Yeni” olarak Birliğe ulaşır. Durumunu Paylaşımlarım sayfasından izlersin; Birlik incelemeye başlamadan önce istersen geri çekebilirsin." %}</p>
+    </section>
+    <aside class="notice">{% icon "shield" 22 %}<div>
+      <strong>{% translate "Acil ya da kişisel bir durum mu?" %}</strong>
+      {% translate "Bu site bir acil durum kanalı değildir. Zorbalık, taciz ya da kendini kötü hissetme gibi durumlarda okulun rehberlik servisine başvur." %}
+    </div></aside>
+  </aside>
+</div>
+{% endblock %}

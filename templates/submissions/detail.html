@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{{ s.title }} · Voice of Students{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'submissions:list' %}">{% icon "arrow-left" 16 %}{% translate "Paylaşımlarım" %}</a>
+
+<div class="layout">
+  <article class="card k-{{ s.kind }}">
+    <div class="detail-head">
+      <span class="kicon">{% icon s.kind_icon 22 %}</span>
+      <div style="min-width:0">
+        <div class="chips">
+          <span class="chip chip-kind">{{ s.get_kind_display }}</span>
+          {% if s.topic %}<span class="chip chip-plain">{{ s.topic }}</span>{% endif %}
+          {% if s.is_anonymous %}<span class="chip chip-lock">{% icon "lock" 12 %}{% translate "Adın Birliğe gizli" %}</span>{% endif %}
+        </div>
+        <h1>{{ s.title }}</h1>
+        <p class="meta"><time datetime="{{ s.created_at|date:'c' }}">{{ s.created_at|date:"j F Y, H:i" }}</time> <span aria-hidden="true">·</span> #{{ s.pk }}</p>
+      </div>
+    </div>
+
+    <div class="status-banner st-{{ s.status }}">
+      <span class="ic">{% if s.status == "tamamlandi" %}{% icon "check" 22 %}{% elif s.status == "reddedildi" %}{% icon "alert" 22 %}{% elif s.status == "geri_cekildi" %}{% icon "undo" 22 %}{% else %}{% icon "clock" 22 %}{% endif %}</span>
+      <div><b>{{ s.get_status_display }}</b><span>{{ s.status_help }}</span></div>
+    </div>
+
+    {% for e in events %}
+    <a class="linked" href="{% url 'board:event' e.pk %}">{% icon "star" 18 %}<span><b>{% blocktranslate trimmed with title=e.title %}Takvime alındı: {{ title }}{% endblocktranslate %}</b><small>{{ e.starts_at|date:"l, j F · H:i" }} · {{ e.location }}</small></span>{% icon "arrow-right" 16 %}</a>
+    {% endfor %}
+
+    <ol class="stepper" aria-label="{% translate 'Paylaşımın aşamaları' %}">
+      {% for code, label, state in steps %}
+      <li class="{{ state }}{% if state == 'current' %} c-{{ code }}{% endif %}"{% if state == 'current' %} aria-current="step"{% endif %}>{{ label }}</li>
+      {% endfor %}
+    </ol>
+
+    <p class="body-text">{{ s.body }}</p>
+
+    {% if s.kind == "etkinlik" or s.kind == "sponsorluk" %}
+    <dl class="facts">
+      {% if s.kind == "etkinlik" %}
+        {% if s.event_when %}<dt>{% translate "Ne zaman" %}</dt><dd>{{ s.event_when }}</dd>{% endif %}
+        <dt>{% translate "Kimlere yönelik" %}</dt><dd>{{ s.get_event_audience_display }}</dd>
+        <dt>{% translate "Düzenlemeye yardım" %}</dt><dd>{% if s.event_wants_to_help %}{% translate "Evet, yardım etmek istiyorum" %}{% else %}{% translate "Hayır" %}{% endif %}</dd>
+      {% else %}
+        <dt>{% translate "İşletme" %}</dt><dd>{{ s.sponsor_business }}</dd>
+        <dt>{% translate "Neden uygun" %}</dt><dd>{{ s.sponsor_reason }}</dd>
+        {% if s.sponsor_contact %}<dt>{% translate "İletişim" %}</dt><dd>{{ s.sponsor_contact }}<br><span class="private-note">{% icon "lock" 13 %}{% translate "Yalnızca sen ve Birlik görürsünüz" %}</span></dd>{% endif %}
+      {% endif %}
+    </dl>
+    {% endif %}
+
+    {% if s.photo %}
+      <a class="photo" href="{% url 'submissions:photo' s.pk %}" target="_blank" rel="noopener"><img src="{% url 'submissions:photo' s.pk %}" alt="{% translate 'Paylaşımdaki fotoğraf' %}" loading="lazy"></a>
+    {% endif %}
+  </article>
+
+  <aside class="stack sticky">
+    <section class="card">
+      <div class="card-head"><h2>{% icon "bubble" 20 %}{% translate "Birliğin yanıtları" %}</h2></div>
+      <ol class="timeline">
+        {% for u in timeline %}
+        <li><span class="dot s-{{ u.status }}"></span><div>
+          <div class="tl-head"><span class="chip st s-{{ u.status }}">{{ u.get_status_display }}</span>
+            <small>{{ u.created_at|date:"j F, H:i" }} · {% if u.actor %}{% translate "Öğrenci Birliği" %}{% elif u.status == "geri_cekildi" %}{% translate "Sen" %}{% else %}{% translate "Sistem" %}{% endif %}</small></div>
+          {% with note=u.display_note %}{% if note %}<p class="{% if u.status == 'reddedildi' %}reason{% endif %}">{% if u.status == "reddedildi" %}<b>{% translate "Gerekçe:" %}</b> {% endif %}{{ note }}</p>{% endif %}{% endwith %}
+        </div></li>
+        {% endfor %}
+      </ol>
+      <p class="muted" style="font-size:13px;margin-top:4px">{% translate "Durum her değiştiğinde okul e-postana bildirim gelir." %}</p>
+    </section>
+
+    {% if s.can_withdraw %}
+    <section class="card side-actions">
+      <p>{% translate "Birlik incelemeye başlamadan önce paylaşımını geri çekebilirsin. Geri çekilen paylaşım kapanır ve Birlik onu işleme almaz." %}</p>
+      <form method="post" action="{% url 'submissions:withdraw' s.pk %}" data-confirm="{% translate 'Bu paylaşımı geri çekmek istediğine emin misin? Bu işlem geri alınamaz.' %}">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">{% icon "undo" 16 %}{% translate "Paylaşımı geri çek" %}</button>
+      </form>
+    </section>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

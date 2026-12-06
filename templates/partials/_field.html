@@ -1,0 +1,11 @@
+{% load i18n %}
+{% comment %}Tek form alanı. Değişkenler: f (BoundField), counter (bool), optional (bool), help{% endcomment %}
+<div class="field{% if f.errors %} bad{% endif %}">
+  <label for="{{ f.id_for_label }}">
+    <span>{{ f.label }}{% if optional %} <span class="opt">{% translate "isteğe bağlı" %}</span>{% endif %}</span>
+    {% if counter %}<span class="counter" data-counter-for="{{ f.id_for_label }}"></span>{% endif %}
+  </label>
+  {{ f }}
+  {% if help %}<span class="help">{{ help }}</span>{% endif %}
+  {{ f.errors }}
+</div>

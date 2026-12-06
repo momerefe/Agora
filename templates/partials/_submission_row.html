@@ -1,0 +1,20 @@
+{% load i18n ui %}
+{% comment %}Paylaşım listesi satırı. Değişken: s (Submission){% endcomment %}
+<li>
+  <a class="row k-{{ s.kind }}" href="{% url 'submissions:detail' s.pk %}">
+    <span class="kicon sm soft">{% icon s.kind_icon 20 %}</span>
+    <span style="min-width:0">
+      <span class="r-title">{{ s.title }}</span>
+      <span class="r-meta">
+        <span>{{ s.get_kind_display }}{% if s.topic %} · {{ s.topic }}{% endif %}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime="{{ s.created_at|date:'c' }}">{{ s.created_at|date:"j F Y" }}</time>
+        {% if s.is_anonymous %}<span class="chip chip-lock">{% icon "lock" 12 %}{% translate "Gizli" %}</span>{% endif %}
+      </span>
+    </span>
+    <span class="r-right">
+      <span class="chip st s-{{ s.status }}">{{ s.get_status_display }}</span>
+      <span class="mini-progress end-{{ s.status }}" aria-hidden="true">{% for code, label, state in s.progress_steps %}<i class="{{ state }}"></i>{% endfor %}</span>
+    </span>
+  </a>
+</li>

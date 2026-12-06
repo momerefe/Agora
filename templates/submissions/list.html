@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Paylaşımlarım" %} · Voice of Students{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{% icon "list" 15 %}{% translate "Paylaşımlarım" %}</p>
+    <h1>{% translate "Paylaştıkların ve Birliğin yanıtları" %}</h1>
+    <p class="lead">{% translate "Her paylaşımın hangi aşamada olduğunu buradan izlersin. Ayrıntı için birine tıkla." %}</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'submissions:choose' %}">{% icon "plus" 18 %}{% translate "Yeni paylaşım" %}</a>
+</div>
+
+{% if not total %}
+  <section class="card"><div class="empty">
+    <div class="art">{% icon "inbox" 36 %}</div>
+    <strong>{% translate "Henüz bir şey paylaşmadın" %}</strong>
+    <p>{% translate "Okulda değişmesini istediğin bir şey varsa Birliğe ilet. Durumunu buradan izleyebilirsin." %}</p>
+    <a class="btn btn-primary" href="{% url 'submissions:choose' %}">{% icon "plus" 18 %}{% translate "Bir şey paylaş" %}</a>
+  </div></section>
+{% else %}
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>{% icon "clock" 20 %}{% translate "Devam edenler" %} <span class="muted">({{ open_items|length }})</span></h2></div>
+      {% if open_items %}
+        <ul class="rows">{% for s in open_items %}{% include "partials/_submission_row.html" %}{% endfor %}</ul>
+      {% else %}
+        <p class="muted">{% translate "Devam eden paylaşımın yok." %}</p>
+      {% endif %}
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>{% icon "check" 20 %}{% translate "Sonuçlananlar" %} <span class="muted">({{ closed_items|length }})</span></h2></div>
+      {% if closed_items %}
+        <ul class="rows">{% for s in closed_items %}{% include "partials/_submission_row.html" %}{% endfor %}</ul>
+      {% else %}
+        <p class="muted">{% translate "Henüz sonuçlanan paylaşımın yok." %}</p>
+      {% endif %}
+    </section>
+  </div>
+{% endif %}
+{% endblock %}

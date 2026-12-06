@@ -1,0 +1,6 @@
+{% load i18n %}
+{% comment %}Günlük paylaşım hakkı göstergesi. Değişkenler: remaining, quota_dots{% endcomment %}
+<span class="quota" title="{% translate 'Günlük paylaşım hakkı' %}">
+  <span class="dots" aria-hidden="true">{% for available in quota_dots %}<i{% if not available %} class="used"{% endif %}></i>{% endfor %}</span>
+  {% if remaining %}{% blocktranslate trimmed count n=remaining %}Bugün {{ n }} paylaşım hakkın kaldı{% plural %}Bugün {{ n }} paylaşım hakkın kaldı{% endblocktranslate %}{% else %}{% translate "Bugünkü paylaşım hakkın doldu" %}{% endif %}
+</span>
