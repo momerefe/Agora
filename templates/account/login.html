@@ -1,0 +1,3 @@
+{% extends "core/landing.html" %}
+{% comment %}allauth giriş sayfası: açılış sayfası, giriş sekmesi açık ve forma kaydırılmış.{% endcomment %}
+{% block auth_card %}{% include "core/_auth_card.html" with active_tab="login" login_form=form focus=True %}{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "account/email/base_message.txt" %}
+{% load i18n %}
+{% block content %}{% autoescape off %}{% blocktranslate %}Birisi {{ email }} adresiyle Voice of Students'a kayıt olmaya çalıştı, ama bu adresle zaten bir hesabın var.{% endblocktranslate %}
+
+{% translate "Şifreni hatırlamıyorsan buradan yenisini belirleyebilirsin:" %}
+
+{{ password_reset_url }}
+
+{% translate "Bu denemeyi sen yapmadıysan bir şey yapmana gerek yok." %}{% endautoescape %}{% endblock content %}

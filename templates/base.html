@@ -15,8 +15,33 @@
       <span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/><path d="M9 9.5v3M12 8v6M15 9.5v3"/></svg></span>
       <span><strong>Voice of Students</strong><small>{% translate "Lise Öğrenci Birliği" %}</small></span>
     </a>
+    <div class="top-right">
+      {% include "_language_switch.html" %}
+      {% if user.is_authenticated %}
+        <span class="who">
+          <span class="avatar" aria-hidden="true">{{ user.get_short_name|slice:":1"|upper }}</span>
+          <span><strong>{{ user.full_name|default:user.email }}</strong>{% if user.grade %}<small>{{ user.get_grade_display }}</small>{% endif %}</span>
+        </span>
+        <form method="post" action="{% url 'account_logout' %}">
+          {% csrf_token %}
+          <button class="btn btn-ghost btn-sm" type="submit">{% translate "Çıkış yap" %}</button>
+        </form>
+      {% else %}
+        <a class="btn btn-ghost btn-sm" href="{% url 'account_login' %}">{% translate "Giriş yap" %}</a>
+      {% endif %}
+    </div>
   </div>
 </header>
-<main class="wrap">{% block content %}{% endblock %}</main>
+{% if messages %}
+<div class="wrap messages" role="status">
+  {% for message in messages %}<p class="msg msg-{{ message.tags }}">{{ message }}</p>{% endfor %}
+</div>
+{% endif %}
+<main class="wrap">{% block main %}{% block content %}{% endblock %}{% endblock %}</main>
+<footer class="foot"><div class="wrap">
+  <span>Voice of Students · {% translate "Lise Öğrenci Birliği" %}</span>
+  <a href="{% url 'core:privacy' %}">{% translate "Aydınlatma metni" %}</a>
+</div></footer>
+{% block scripts %}{% endblock %}
 </body>
 </html>

@@ -1,0 +1,196 @@
+{% load static i18n %}<!doctype html>
+{% get_current_language as LANG %}
+<html lang="{{ LANG }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice of Students · {% translate "Lise Öğrenci Birliği" %}</title>
+<meta name="description" content="{% translate 'Okulda değişmesini istediğin her şeyi doğrudan Öğrenci Birliğine ilet.' %}">
+<link rel="stylesheet" href="{% static 'css/landing.css' %}">
+</head>
+<body>
+{% comment %}Kaynak tasarım: prototip/giris.html{% endcomment %}
+<header class="top" id="top">
+  <a class="brand" href="{% url 'core:home' %}">
+    <span class="mark"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/><path d="M9 9.5v3M12 8v6M15 9.5v3"/></svg></span>
+    <span><strong>Voice of Students</strong><small>{% translate "Lise Öğrenci Birliği" %}</small></span>
+  </a>
+  {% include "_language_switch.html" %}
+  <span id="top-actions">
+    <button class="btn btn-glass" type="button" data-go="login">{% translate "Giriş yap" %}</button>
+    <button class="btn btn-accent" type="button" data-go="register">{% translate "Hesap oluştur" %}</button>
+  </span>
+</header>
+
+{% if messages %}
+<div class="flash" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>
+{% endif %}
+
+<!-- ============ KAYDIRMALI HİKÂYE ============ -->
+<section class="story" id="story" aria-label="{% translate 'Voice of Students nedir?' %}"
+  data-typed="{% translate 'Kantin sırası çok uzun' %}" data-send="{% translate 'Birliğe gönder' %}" data-sent="{% translate 'Gönderildi ✓' %}">
+  <div class="stage" id="stage">
+    <div class="stars" id="stars"></div>
+    <div class="orb a" id="orbA"></div><div class="orb b" id="orbB"></div><div class="orb c"></div>
+    <div class="floor" id="floor"></div>
+
+    <div class="scene" id="scene" aria-hidden="true">
+      <div class="obj shadow" id="shadow"></div>
+
+      <div class="obj phone" id="phone">
+        <div class="ph-side l"></div><div class="ph-side r"></div><div class="ph-side t"></div><div class="ph-side b"></div>
+        <div class="face ph-back"><span class="cam"></span><span class="logo"><svg class="i" width="40" height="40" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/><path d="M9 9.5v3M12 8v6M15 9.5v3"/></svg></span></div>
+        <div class="face ph-front">
+          <div class="screen">
+            <div class="notch"></div>
+            <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
+            <div class="glare" id="glare"></div>
+
+            <div class="scr" data-s="0">
+              <p class="sub">{% translate "Merhaba Deniz" %}</p>
+              <h4>{% translate "Okulda değişmesini istediğin bir şey mi var?" %}</h4>
+              <div class="m-btn">+ {% translate "Bir şey paylaş" %}</div>
+              <p class="m-label">{% translate "Duyurular" %}</p>
+              <div class="m-card"><small style="color:#e4572e;font-weight:700">{% translate "Sabitlendi" %}</small><b>{% translate "Voice of Students açıldı" %}</b></div>
+              <p class="m-label">{% translate "Yaklaşan etkinlikler" %}</p>
+              <div class="m-card m-row"><span class="m-date"><b>9</b><span>{% translate "ARA" %}</span></span><span><b>{% translate "Birlik açık oturumu" %}</b><small>15:45 · {% translate "Konferans salonu" %}</small></span></div>
+              <div class="m-card m-row"><span class="m-date"><b>18</b><span>{% translate "ARA" %}</span></span><span><b>{% translate "Yılbaşı pazarı" %}</b><small>12:30 · {% translate "Avlu" %}</small></span></div>
+            </div>
+
+            <div class="scr" data-s="1">
+              <h4>{% translate "Paylaş" %}</h4>
+              <p class="sub">{% translate "Ne paylaşmak istiyorsun?" %}</p>
+              <div class="tiles">
+                <div class="tile" id="tile0"><i class="bg-sorun"></i>{% translate "Sorun" %}</div>
+                <div class="tile"><i class="bg-etkinlik"></i>{% translate "Etkinlik önerisi" %}</div>
+                <div class="tile"><i class="bg-sponsorluk"></i>{% translate "Sponsorluk" %}</div>
+                <div class="tile"><i class="bg-diger"></i>{% translate "Diğer" %}</div>
+              </div>
+              <p class="m-label">{% translate "Başlık" %}</p>
+              <div class="inp"><span id="typed"></span><span class="caret"></span></div>
+              <p class="m-label">{% translate "Ne oluyor?" %}</p>
+              <div class="inp" style="padding-top:4px"><div class="bar" id="bar1" style="width:0"></div><div class="bar" id="bar2" style="width:0"></div></div>
+              <div class="tog" id="tog"><span></span>{% translate "Adım Birliğe görünmesin" %}</div>
+              <div class="m-btn send" id="send">{% translate "Birliğe gönder" %}</div>
+            </div>
+
+            <div class="scr" data-s="2">
+              <h4>{% translate "Paylaşımlarım" %}</h4>
+              <div class="m-card"><small style="color:#a33916;font-weight:700">{% translate "SORUN · YEMEKHANE" %}</small><b>{% translate "Kantin sırası çok uzun" %}</b>
+                <div class="stp"><span class="fill" id="fill"></span><i id="st0"></i><i id="st1"></i><i id="st2"></i><i class="end" id="st3"></i></div>
+                <div class="stl"><span>{% translate "Yeni" %}</span><span>{% translate "İnceleniyor" %}</span><span>{% translate "İletildi" %}</span><span>{% translate "Tamamlandı" %}</span></div>
+              </div>
+              <div class="msg" id="msg0"><small>{% translate "Sistem" %}</small>{% translate "Paylaşımın Birliğe ulaştı." %}</div>
+              <div class="msg" id="msg1"><small>{% translate "Öğrenci Birliği" %}</small>{% translate "Kantin işletmesiyle görüşüyoruz." %}</div>
+              <div class="msg" id="msg2"><small>{% translate "Öğrenci Birliği" %}</small>{% translate "Konu okul yönetimine iletildi." %}</div>
+              <div class="msg ok" id="msg3"><small>{% translate "Öğrenci Birliği" %}</small>{% translate "Öğle arası ikinci kasa açıldı!" %}</div>
+            </div>
+
+            <div class="scr center" data-s="3">
+              <div class="big-check" id="check"><svg class="i" width="38" height="38" viewBox="0 0 24 24" style="stroke-width:2.6"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+              <h4>{% translate "Önerin takvime alındı!" %}</h4>
+              <p class="sub" style="margin-top:6px">{% translate "Öğrenci Birliği · az önce" %}</p>
+              <div class="m-card m-row" style="text-align:left;margin-top:16px"><span class="m-date"><b>22</b><span>{% translate "MAY" %}</span></span><span><b>{% translate "Açık hava sineması" %}</b><small>{% translate "Cuma · 20:00 · Avlu" %}</small><span class="star-note">★ {% translate "Bir öğrenci önerisiyle" %}</span></span></div>
+            </div>
+
+            <div class="scr logo-scr" data-s="4">
+              <span class="mark"><svg class="i" width="34" height="34" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/><path d="M9 9.5v3M12 8v6M15 9.5v3"/></svg></span>
+              <strong>Voice of Students</strong>
+              <span>{% translate "Okulun sesi sensin." %}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="obj vcard fc"><span class="chip t-sorun">{% translate "Sorun" %}</span><b>{% translate "Kantin sırası çok uzun" %}</b><small>{% translate "Yemekhane · 10. sınıf" %}</small></div>
+      <div class="obj vcard fc"><span class="chip t-etkinlik">{% translate "Etkinlik önerisi" %}</span><b>{% translate "Bahar şenliğinde açık hava sineması" %}</b><small>{% translate "Tüm lise için" %}</small></div>
+      <div class="obj vcard fc"><span class="chip t-sponsorluk">{% translate "Sponsorluk önerisi" %}</span><b>{% translate "Kitap kafe turnuvaya sponsor olabilir" %}</b><small>{% translate "Münazara turnuvası" %}</small></div>
+      <div class="obj vcard fc"><span class="chip t-diger">{% translate "Diğer" %}</span><b>{% translate "Kütüphane sınav haftası geç kapansın" %}</b><small>{% translate "12. sınıf" %}</small></div>
+      <div class="obj vcard fc"><span class="chip t-sorun">{% translate "Sorun" %}</span><b>{% translate "Servis sabahları geç kalıyor" %}</b><small>{% translate "Servis · gizli gönderen" %}</small></div>
+      <div class="obj vcard fc"><span class="chip t-etkinlik">{% translate "Etkinlik önerisi" %}</span><b>{% translate "Sınıflar arası satranç turnuvası" %}</b><small>{% translate "Hazırlık" %}</small></div>
+
+      <div class="obj pill sp">{% translate "Yeni" %}</div>
+      <div class="obj pill sp">{% translate "İnceleniyor" %}</div>
+      <div class="obj pill sp">{% translate "Okul yönetimine iletildi" %}</div>
+      <div class="obj pill sp end">{% translate "Tamamlandı" %}</div>
+
+      <div class="obj ocard" id="ocal"><div class="m-row" style="gap:12px"><span class="m-date"><b>22</b><span>{% translate "MAYIS" %}</span></span><span><b>{% translate "Açık hava sineması" %}</b><small>{% translate "Cuma · 20:00 · Avlu" %}</small></span></div><span class="star-note" style="font-size:12px;margin-top:10px">★ {% translate "Bir öğrenci önerisiyle düzenlendi" %}</span></div>
+      <div class="obj ocard" id="oann"><span class="pinmark">📌 {% translate "Duyuru" %}</span><b style="display:block;margin-top:6px">{% translate "Kantine ikinci kasa açıldı" %}</b><small style="margin-top:4px">{% translate "Paylaşımlarınız sayesinde öğle arası sıralar kısalıyor." %}</small></div>
+    </div>
+
+    <div class="copy" id="copy">
+      <article class="chap">
+        <p class="eyebrow">Voice of Students · {% translate "Lise Öğrenci Birliği" %}</p>
+        <h1>{% blocktranslate trimmed %}Sesin okulda <em>duyulsun.</em>{% endblocktranslate %}</h1>
+        <p>{% translate "Okulda değişmesini istediğin her şeyi doğrudan Öğrenci Birliğine ilet: yaşadığın sorunları, etkinlik fikirlerini, sponsorluk önerilerini." %}</p>
+      </article>
+      <article class="chap">
+        <p class="eyebrow"><b>01</b> {% translate "Paylaş" %}</p>
+        <h2>{% blocktranslate trimmed %}İki dakikada <em>paylaş.</em>{% endblocktranslate %}</h2>
+        <p>{% translate "Ne paylaşmak istediğini seç, birkaç satırda anlat, gönder. İstersen adın Birliğe görünmez." %}</p>
+      </article>
+      <article class="chap">
+        <p class="eyebrow"><b>02</b> {% translate "İzle" %}</p>
+        <h2>{% blocktranslate trimmed %}Her adımı <em>gör.</em>{% endblocktranslate %}</h2>
+        <p>{% translate "Paylaşımın Birliğe ulaştığı andan sonuçlandığı ana kadar hangi aşamada olduğunu görürsün. Durum değiştikçe okul e-postana haber gelir." %}</p>
+      </article>
+      <article class="chap">
+        <p class="eyebrow"><b>03</b> {% translate "Sonuç" %}</p>
+        <h2>{% blocktranslate trimmed %}Yanıtsız <em>kalmaz.</em>{% endblocktranslate %}</h2>
+        <p>{% translate "Her paylaşım Birlikten bir yanıt alır. Kabul edilen etkinlik önerileri takvime girer, Birliğin duyuruları da hep burada." %}</p>
+      </article>
+      <article class="chap">
+        <p class="eyebrow">{% translate "Hazır mısın?" %}</p>
+        <h2>{% blocktranslate trimmed %}Okulun sesi <em>sensin.</em>{% endblocktranslate %}</h2>
+        <p>{% translate "Okul e-postanla hesabını oluştur ya da giriş yap." %}</p>
+        <div class="cta"><button class="btn btn-accent btn-lg" type="button" data-go="register">{% translate "Hesap oluştur" %}</button><button class="btn btn-glass btn-lg" type="button" data-go="login">{% translate "Giriş yap" %}</button></div>
+      </article>
+    </div>
+
+    <nav class="dots" id="dots" aria-label="{% translate 'Bölümler' %}">
+      <button type="button" data-ch="0"><span>{% translate "Başlangıç" %}</span><i></i></button>
+      <button type="button" data-ch="1"><span>{% translate "Paylaş" %}</span><i></i></button>
+      <button type="button" data-ch="2"><span>{% translate "İzle" %}</span><i></i></button>
+      <button type="button" data-ch="3"><span>{% translate "Sonuç" %}</span><i></i></button>
+      <button type="button" data-ch="4"><span>{% translate "Başla" %}</span><i></i></button>
+    </nav>
+    <div class="hint" id="hint"><span class="mouse"></span>{% translate "Aşağı kaydır" %}</div>
+  </div>
+</section>
+
+<!-- ============ SÖZLER ============ -->
+<section class="why" aria-labelledby="why-h">
+  <h2 id="why-h">{% translate "Öğrenciyle Birlik arasında kısa, açık bir yol." %}</h2>
+  <p>{% translate "Talep toplamak kolaydır. Bu siteyi farklı kılan, her paylaşımın görünür biçimde sonuçlanması." %}</p>
+  <div class="why-grid">
+    <article class="why-card"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3>{% translate "İki dakika yeter" %}</h3><p>{% translate "Türünü seç, birkaç satır yaz, gönder. Uzun formlar yok." %}</p></article>
+    <article class="why-card"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6H21"/></svg></span><h3>{% translate "Her zaman görünür" %}</h3><p>{% translate "Paylaşımının hangi aşamada olduğunu her an görürsün." %}</p></article>
+    <article class="why-card"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L5 20v-4H4z"/><path d="m9 10.5 2 2 4-4"/></svg></span><h3>{% translate "Yanıtsız kalmaz" %}</h3><p>{% translate "Her paylaşım bir yanıt alır. Reddedilenler bile gerekçesiyle." %}</p></article>
+    <article class="why-card"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h3>{% translate "Gizliliğin korunur" %}</h3><p>{% translate "Paylaşımlarını yalnızca sen ve Birlik görürsünüz. İstersen adın Birliğe de görünmez." %}</p></article>
+  </div>
+</section>
+
+<!-- ============ GİRİŞ / KAYIT ============ -->
+<section class="auth" id="giris" aria-labelledby="auth-h">
+  <div class="auth-intro">
+    <h2 id="auth-h">{% blocktranslate trimmed %}Hadi <em>başlayalım.</em>{% endblocktranslate %}</h2>
+    <p>{% translate "Voice of Students, Koç Okulu lise öğrencileri içindir. Hesabını okul e-postanla oluşturursun." %}</p>
+    <ul class="facts">
+      <li><svg class="i" width="20" height="20" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>{% blocktranslate trimmed with domain=SCHOOL_EMAIL_DOMAIN %}<b>Yalnızca okul e-postası.</b> Adresin <b>@{{ domain }}</b> ile bitmeli.{% endblocktranslate %}</span></li>
+      <li><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>{% blocktranslate trimmed %}<b>E-postanı doğruladığın anda</b> hesabın açılır.{% endblocktranslate %}</span></li>
+      <li><svg class="i" width="20" height="20" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>{% blocktranslate trimmed %}<b>Az bilgi:</b> yalnızca adın, okul e-postan ve sınıf düzeyin.{% endblocktranslate %}</span></li>
+    </ul>
+    <div class="urgent"><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6z"/><path d="M12 9v4M12 15.8v.01"/></svg>
+      <span>{% translate "Bu site bir acil durum kanalı değildir. Zorbalık, taciz ya da kendini kötü hissetme gibi durumlarda okulun rehberlik servisine başvur." %}</span></div>
+  </div>
+
+  <div class="card-wrap">
+    {% block auth_card %}{% include "core/_auth_card.html" with active_tab="login" %}{% endblock %}
+  </div>
+</section>
+
+<footer><span>Voice of Students · {% translate "Lise Öğrenci Birliği" %}</span><a href="{% url 'core:privacy' %}">{% translate "Aydınlatma metni" %}</a></footer>
+
+<script src="{% static 'js/landing.js' %}"></script>
+</body>
+</html>

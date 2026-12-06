@@ -1,0 +1,1 @@
+{% load i18n %}{% autoescape off %}{% translate "Bu e-postayla zaten bir hesabın var" %}{% endautoescape %}

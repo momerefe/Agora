@@ -4,7 +4,7 @@ Koç Okulu lise öğrencileri ile Öğrenci Birliği arasındaki iletişim sites
 
 Kapsam, kararlar ve aşamalar: [PLAN.md](PLAN.md). Tasarım referansı olan tıklanabilir prototipler: [prototip/](prototip/).
 
-**Durum:** Aşama 2a (kurulum) tamamlandı. Hesap sistemi bir sonraki adımda (2b) eklenecek.
+**Durum:** Aşama 2b (hesaplar) tamamlandı: okul e-postasıyla kayıt, e-posta doğrulama, giriş, çıkış ve şifre sıfırlama çalışıyor. Sıradaki: öğrenci paylaşım akışı (aşama 3).
 
 ## Teknoloji
 
@@ -26,6 +26,18 @@ Site yönetimi <http://127.0.0.1:8000/yonetim/> adresindedir. İlk yönetici hes
 ```sh
 .venv/bin/python manage.py createsuperuser
 ```
+
+## Hesap açmayı denemek
+
+1. Açılış sayfasında "Hesap oluştur"a bas; `@stu.koc.k12.tr` ile biten bir adres gir.
+2. Geliştirmede e-posta gönderilmez: doğrulama e-postası, `runserver`ın çalıştığı terminale yazılır. Oradaki `http://127.0.0.1:8000/hesap/confirm-email/…` bağlantısını tarayıcıda aç ve "Onayla"ya bas.
+3. Hesabın açılır ve giriş yapmış olarak ana sayfaya dönersin.
+
+Şifre sıfırlama e-postası da aynı şekilde terminale düşer.
+
+## Birlik rolü vermek
+
+Yönetim panelinde (`/yonetim/`) Hesaplar → ilgili hesap → Yetkiler bölümünde hesabı **Birlik üyesi** ya da **Birlik yöneticisi** grubuna ekle. "Personel" ve "süper kullanıcı" yalnızca site yöneticisi içindir.
 
 ## Testler
 
@@ -54,11 +66,18 @@ Not: Bu bilgisayarda `pip` paket indirirken takılıyor; kütüphaneler bu yüzd
 | Klasör | İçerik |
 | --- | --- |
 | `config/` | Ayarlar ve ana adres tablosu |
-| `accounts/` | Hesap modeli (okul e-postasıyla giriş, ad soyad, sınıf) |
-| `core/` | Ana sayfa ve sağlık kontrolü |
-| `templates/`, `static/` | Sayfa şablonları ve stiller |
+| `accounts/` | Hesap modeli, kayıt formu, okul e-postası kuralı (`adapter.py`), Birlik grupları |
+| `core/` | Açılış sayfası, giriş sonrası sayfa, aydınlatma metni, sağlık kontrolü |
+| `templates/`, `static/` | Sayfa şablonları, stiller ve açılış sayfasının 3D animasyonu (`static/js/landing.js`) |
+| `locale/` | İngilizce çeviriler |
 | `prototip/` | Tasarım prototipleri; gerçek siteye bağlı değildir |
 
 ## Dil
 
-Kaynak metinler Türkçedir ve varsayılan dil Türkçedir. İngilizce çeviriler `locale/en/` altına eklenecektir.
+Kaynak metinler Türkçedir ve varsayılan dil Türkçedir. İngilizce çeviriler `locale/en/LC_MESSAGES/django.po` dosyasındadır; sayfalardaki TR/EN düğmesiyle geçilir. Şablonlara yeni metin eklendiğinde:
+
+```sh
+.venv/bin/python manage.py makemessages -l en --ignore=.venv --ignore=prototip --no-location
+# django.po içindeki boş msgstr satırlarını doldur, sonra:
+.venv/bin/python manage.py compilemessages -l en --ignore=.venv
+```

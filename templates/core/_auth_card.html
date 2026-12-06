@@ -1,0 +1,78 @@
+{% load i18n %}
+{% comment %}
+  Giriş ve kayıt kartı. Açılış sayfasında boş, allauth'un giriş/kayıt sayfalarında
+  sunucunun döndürdüğü formla (hatalar ve girilen değerlerle) gösterilir.
+  Değişkenler: active_tab ("login" | "register"), login_form, signup_form, focus.
+{% endcomment %}
+<div class="auth-card" id="auth-card"{% if focus %} data-focus="1"{% endif %}>
+  <div class="tabs" role="tablist" aria-label="{% translate 'Giriş ya da kayıt' %}">
+    <button type="button" role="tab" id="tab-login" aria-controls="f-login" aria-selected="{% if active_tab == 'register' %}false{% else %}true{% endif %}">{% translate "Giriş yap" %}</button>
+    <button type="button" role="tab" id="tab-register" aria-controls="f-register" aria-selected="{% if active_tab == 'register' %}true{% else %}false{% endif %}">{% translate "Hesap oluştur" %}</button>
+  </div>
+
+  {# ---------- GİRİŞ ---------- #}
+  <form class="form" id="f-login" role="tabpanel" aria-labelledby="tab-login" method="post" action="{% url 'account_login' %}"{% if active_tab == 'register' %} hidden{% endif %}>
+    {% csrf_token %}
+    {% if login_form.non_field_errors %}<div class="alert show bad" role="alert">{{ login_form.non_field_errors }}</div>{% endif %}
+    <div class="field{% if login_form.login.errors %} bad{% endif %}">
+      <label for="id_login">{% translate "Okul e-postası" %}</label>
+      <input id="id_login" name="login" type="email" autocomplete="email" required placeholder="ad.soyad@{{ SCHOOL_EMAIL_DOMAIN }}" value="{{ login_form.login.value|default_if_none:'' }}"{% if login_form.login.errors %} aria-invalid="true" aria-describedby="err_login"{% endif %}>
+      {% if login_form.login.errors %}<div id="err_login">{{ login_form.login.errors }}</div>{% endif %}
+    </div>
+    <div class="field{% if login_form.password.errors %} bad{% endif %}">
+      <label for="id_password">{% translate "Şifre" %}</label>
+      <div class="pw"><input id="id_password" name="password" type="password" autocomplete="current-password" required{% if login_form.password.errors %} aria-invalid="true"{% endif %}><button type="button" data-show="id_password" data-label-show="{% translate 'Göster' %}" data-label-hide="{% translate 'Gizle' %}">{% translate "Göster" %}</button></div>
+      {{ login_form.password.errors }}
+    </div>
+    <div class="line">
+      <label class="check"><input type="checkbox" name="remember"{% if login_form.remember.value %} checked{% endif %}> {% translate "Beni hatırla" %}</label>
+      <a class="link" href="{% url 'account_reset_password' %}">{% translate "Şifremi unuttum" %}</a>
+    </div>
+    {% if active_tab != 'register' %}{{ redirect_field }}{% endif %}
+    <button class="btn btn-accent submit" type="submit">{% translate "Giriş yap" %}</button>
+  </form>
+
+  {# ---------- KAYIT ---------- #}
+  <form class="form" id="f-register" role="tabpanel" aria-labelledby="tab-register" method="post" action="{% url 'account_signup' %}"{% if active_tab != 'register' %} hidden{% endif %}>
+    {% csrf_token %}
+    {% if signup_form.non_field_errors %}<div class="alert show bad" role="alert">{{ signup_form.non_field_errors }}</div>{% endif %}
+    <div class="field{% if signup_form.full_name.errors %} bad{% endif %}">
+      <label for="id_full_name">{% translate "Ad soyad" %}</label>
+      <input id="id_full_name" name="full_name" type="text" autocomplete="name" maxlength="100" required value="{{ signup_form.full_name.value|default_if_none:'' }}"{% if signup_form.full_name.errors %} aria-invalid="true"{% endif %}>
+      {{ signup_form.full_name.errors }}
+    </div>
+    <div class="field{% if signup_form.email.errors %} bad{% endif %}">
+      <label for="id_email">{% translate "Okul e-postası" %}</label>
+      <input id="id_email" name="email" type="email" autocomplete="email" required placeholder="ad.soyad@{{ SCHOOL_EMAIL_DOMAIN }}" value="{{ signup_form.email.value|default_if_none:'' }}"{% if signup_form.email.errors %} aria-invalid="true"{% endif %}>
+      {{ signup_form.email.errors }}
+    </div>
+    <div class="field{% if signup_form.grade.errors %} bad{% endif %}">
+      <label for="id_grade">{% translate "Sınıf" %}</label>
+      <select id="id_grade" name="grade" required{% if signup_form.grade.errors %} aria-invalid="true"{% endif %}>
+        <option value="">{% translate "Seç…" %}</option>
+        {% for value, label in GRADE_CHOICES %}<option value="{{ value }}"{% if signup_form.grade.value == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+      {{ signup_form.grade.errors }}
+    </div>
+    <div class="row2">
+      <div class="field{% if signup_form.password1.errors %} bad{% endif %}">
+        <label for="id_password1">{% translate "Şifre" %}</label>
+        <div class="pw"><input id="id_password1" name="password1" type="password" autocomplete="new-password" required{% if signup_form.password1.errors %} aria-invalid="true"{% endif %}><button type="button" data-show="id_password1" data-label-show="{% translate 'Göster' %}" data-label-hide="{% translate 'Gizle' %}">{% translate "Göster" %}</button></div>
+        {{ signup_form.password1.errors }}
+      </div>
+      <div class="field{% if signup_form.password2.errors %} bad{% endif %}">
+        <label for="id_password2">{% translate "Şifre tekrar" %}</label>
+        <input id="id_password2" name="password2" type="password" autocomplete="new-password" required{% if signup_form.password2.errors %} aria-invalid="true"{% endif %}>
+        {{ signup_form.password2.errors }}
+      </div>
+    </div>
+    <small style="color:var(--muted);font-size:12.5px;margin-top:-6px">{% translate "En az 8 karakter; yalnızca rakam ya da çok yaygın bir şifre olamaz." %}</small>
+    <div class="field{% if signup_form.consent.errors %} bad{% endif %}">
+      <label class="check"><input type="checkbox" name="consent"{% if signup_form.consent.value %} checked{% endif %}{% if signup_form.consent.errors %} aria-invalid="true"{% endif %}>
+        <span>{% url 'core:privacy' as privacy_url %}{% blocktranslate trimmed %}<a href="{{ privacy_url }}" target="_blank" rel="noopener">Aydınlatma metnini</a> okudum; adımın, okul e-postamın ve sınıfımın bu site için kullanılmasını kabul ediyorum.{% endblocktranslate %}</span></label>
+      {{ signup_form.consent.errors }}
+    </div>
+    {% if active_tab == 'register' %}{{ redirect_field }}{% endif %}
+    <button class="btn btn-accent submit" type="submit">{% translate "Hesap oluştur" %}</button>
+  </form>
+</div>

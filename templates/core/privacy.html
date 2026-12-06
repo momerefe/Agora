@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Aydınlatma metni" %} · Voice of Students{% endblock %}
+{% block content %}
+<article class="card prose">
+  <p class="eyebrow">{% translate "Taslak" %}</p>
+  <h1>{% translate "Aydınlatma metni" %}</h1>
+  <p class="draft">{% translate "Resmî aydınlatma metni okul yönetimiyle birlikte hazırlanacak ve bu sayfanın yerini alacak. Aşağıdaki özet, sitenin bugün nasıl çalıştığını anlatır." %}</p>
+
+  <h2>{% translate "Hangi bilgileri topluyoruz?" %}</h2>
+  <ul>
+    <li>{% translate "Okul e-postan (giriş ve bildirimler için)" %}</li>
+    <li>{% translate "Adın ve soyadın" %}</li>
+    <li>{% translate "Sınıf düzeyin" %}</li>
+    <li>{% translate "Gönderdiğin paylaşımlar ve Birliğin yanıtları" %}</li>
+  </ul>
+
+  <h2>{% translate "Kim görür?" %}</h2>
+  <ul>
+    <li>{% translate "Paylaşımlarını yalnızca sen ve Öğrenci Birliği görürsünüz." %}</li>
+    <li>{% translate "“Adım Birliğe görünmesin” seçeneğini işaretlersen Birlik üyeleri kim olduğunu göremez. Kimliğin yalnızca ciddi bir güvenlik durumunda site yöneticisi tarafından açılabilir ve bu işlem kayda geçer." %}</li>
+    <li>{% translate "Sponsorluk önerilerine yazdığın iletişim bilgileri yalnızca Birlik tarafından görülür." %}</li>
+  </ul>
+
+  <h2>{% translate "Ne kadar süre saklanır?" %}</h2>
+  <p>{% translate "Saklama süresi okul yönetimiyle birlikte belirlenecek." %}</p>
+
+  <h2>{% translate "Acil durumlar" %}</h2>
+  <p>{% translate "Bu site bir acil durum kanalı değildir. Zorbalık, taciz ya da kendini kötü hissetme gibi durumlarda okulun rehberlik servisine başvur." %}</p>
+</article>
+{% endblock %}

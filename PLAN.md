@@ -1,6 +1,6 @@
 # Voice of Students — Proje Planı
 
-**Durum:** Tasarım (aşama 1) ve kurulum (aşama 2a) tamamlandı. Sıradaki: hesaplar (aşama 2b).
+**Durum:** Tasarım (aşama 1), kurulum (2a) ve hesaplar (2b) tamamlandı. Sıradaki: öğrenci akışı (aşama 3).
 **Tarih:** 6 Aralık 2026
 
 ## 1. Amaç

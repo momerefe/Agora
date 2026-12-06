@@ -1,0 +1,7 @@
+{% extends "account/email/base_message.txt" %}
+{% load i18n %}
+{% block content %}{% autoescape off %}{% translate "Voice of Students hesabını açmak için okul e-postanı doğrula. Aşağıdaki bağlantıya tıkla:" %}
+
+{{ activate_url }}
+
+{% translate "Bağlantı 3 gün geçerlidir. Bu hesabı sen oluşturmadıysan bu e-postayı görmezden gelebilirsin; hesap açılmaz." %}{% endautoescape %}{% endblock content %}

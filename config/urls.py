@@ -10,6 +10,7 @@ admin.site.index_title = "Yönetim"
 urlpatterns = [
     path("yonetim/", admin.site.urls),
     path("i18n/", include("django.conf.urls.i18n")),
+    path("hesap/", include("allauth.urls")),
     path("", include("core.urls")),
 ]
 

@@ -1,0 +1,7 @@
+{% load i18n %}{% autoescape off %}{% translate "Merhaba," %}
+
+{% block content %}{% endblock content %}
+
+{% translate "Voice of Students · Lise Öğrenci Birliği" %}
+{% translate "Bu e-posta otomatik gönderildi; yanıtlamana gerek yok." %}
+{% endautoescape %}

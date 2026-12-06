@@ -47,6 +47,12 @@ class User(AbstractUser):
     email = models.EmailField(_("e-posta"), unique=True)
     full_name = models.CharField(_("ad soyad"), max_length=100)
     grade = models.CharField(_("sınıf"), max_length=10, choices=Grade.choices, blank=True)
+    privacy_consent_at = models.DateTimeField(
+        _("aydınlatma metni onayı"),
+        null=True,
+        blank=True,
+        help_text=_("Öğrencinin kayıt sırasında aydınlatma metnini onayladığı an."),
+    )
 
     USERNAME_FIELD = "email"
     EMAIL_FIELD = "email"
@@ -75,3 +81,17 @@ class User(AbstractUser):
 
     def __str__(self):
         return f"{self.full_name} <{self.email}>" if self.full_name else self.email
+
+    @property
+    def is_union_member(self):
+        """Birlik üyesi ya da yöneticisi mi (Birlik panelini görebilir mi)?"""
+        return self.groups.filter(name__in=[UNION_MEMBER_GROUP, UNION_ADMIN_GROUP]).exists()
+
+
+# Roller yönetim panelinden bu gruplara eklenerek verilir (bkz. migrations/0003).
+UNION_MEMBER_GROUP = "Birlik üyesi"
+UNION_ADMIN_GROUP = "Birlik yöneticisi"
+
+
+def user_display(user):
+    return user.full_name or user.email

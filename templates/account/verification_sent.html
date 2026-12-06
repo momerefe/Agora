@@ -1,0 +1,15 @@
+{% extends "account/base_entrance.html" %}
+{% load i18n %}
+{% block head_title %}{% translate "E-postanı kontrol et" %}{% endblock head_title %}
+{% block content %}
+<div class="center">
+  <div class="env" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></div>
+  <h1>{% translate "E-postanı kontrol et" %}</h1>
+  <p class="lead">{% translate "Okul e-postana bir doğrulama bağlantısı gönderdik. Bağlantıya tıkladığında hesabın açılır. Bağlantı 3 gün geçerlidir." %}</p>
+  <p class="muted">{% translate "E-posta birkaç dakika içinde gelmezse istenmeyen e-postalar klasörüne bak." %}</p>
+  {% if EMAILS_TO_CONSOLE %}
+    <p class="dev-note">{% translate "Geliştirme ortamı: e-postalar gönderilmez. Doğrulama bağlantısı, sunucunun çalıştığı terminal penceresinde görünür." %}</p>
+  {% endif %}
+  <p><a href="{% url 'core:home' %}">{% translate "Ana sayfaya dön" %}</a></p>
+</div>
+{% endblock content %}

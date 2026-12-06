@@ -1,0 +1,625 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 22:35+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, python-format
+msgid "Yalnızca @%(domain)s ile biten okul e-postasıyla kayıt olunabilir."
+msgstr "You can only sign up with a school email ending in @%(domain)s."
+
+msgid "Kişisel bilgiler"
+msgstr "Personal details"
+
+msgid "Yetkiler"
+msgstr "Permissions"
+
+msgid ""
+"Birlik rolü vermek için hesabı “Birlik üyesi” ya da “Birlik yöneticisi” "
+"grubuna ekle. “Personel” ve “süper kullanıcı” yalnızca site yöneticisi "
+"içindir."
+msgstr "To give someone a Student Union role, add the account to the “Birlik üyesi” (member) or “Birlik yöneticisi” (admin) group. “Staff” and “superuser” are for the site administrator only."
+
+msgid "Tarihler"
+msgstr "Dates"
+
+msgid "Hesaplar"
+msgstr "Accounts"
+
+msgid "Ad soyad"
+msgstr "Full name"
+
+msgid "Sınıf"
+msgstr "Grade"
+
+msgid "Seç…"
+msgstr "Choose…"
+
+msgid "Aydınlatma metnini okudum ve kabul ediyorum."
+msgstr "I have read and accept the privacy notice."
+
+msgid "Devam etmek için aydınlatma metnini onaylamalısın."
+msgstr "You need to accept the privacy notice to continue."
+
+msgid "Adını ve soyadını yaz."
+msgstr "Enter your first and last name."
+
+msgid "Hazırlık"
+msgstr "Prep year"
+
+msgid "9. sınıf"
+msgstr "Grade 9"
+
+msgid "10. sınıf"
+msgstr "Grade 10"
+
+msgid "11. sınıf"
+msgstr "Grade 11"
+
+msgid "12. sınıf"
+msgstr "Grade 12"
+
+msgid "e-posta"
+msgstr "email"
+
+msgid "ad soyad"
+msgstr "full name"
+
+msgid "sınıf"
+msgstr "grade"
+
+msgid "aydınlatma metni onayı"
+msgstr "privacy notice consent"
+
+msgid "Öğrencinin kayıt sırasında aydınlatma metnini onayladığı an."
+msgstr "When the student accepted the privacy notice during sign-up."
+
+msgid "hesap"
+msgstr "account"
+
+msgid "hesaplar"
+msgstr "accounts"
+
+msgid "Dil"
+msgstr "Language"
+
+#, python-format
+msgid ""
+"Birisi %(email)s adresiyle Voice of Students'a kayıt olmaya çalıştı, ama bu "
+"adresle zaten bir hesabın var."
+msgstr "Someone tried to sign up for Voice of Students with %(email)s, but you already have an account with this address."
+
+msgid "Şifreni hatırlamıyorsan buradan yenisini belirleyebilirsin:"
+msgstr "If you don't remember your password, you can set a new one here:"
+
+msgid "Bu denemeyi sen yapmadıysan bir şey yapmana gerek yok."
+msgstr "If this wasn't you, you don't need to do anything."
+
+msgid "Bu e-postayla zaten bir hesabın var"
+msgstr "You already have an account with this email"
+
+msgid "Merhaba,"
+msgstr "Hi,"
+
+msgid "Voice of Students · Lise Öğrenci Birliği"
+msgstr "Voice of Students · High School Student Union"
+
+msgid "Bu e-posta otomatik gönderildi; yanıtlamana gerek yok."
+msgstr "This email was sent automatically; no need to reply."
+
+msgid ""
+"Voice of Students hesabını açmak için okul e-postanı doğrula. Aşağıdaki "
+"bağlantıya tıkla:"
+msgstr "Verify your school email to open your Voice of Students account. Click the link below:"
+
+msgid ""
+"Bağlantı 3 gün geçerlidir. Bu hesabı sen oluşturmadıysan bu e-postayı "
+"görmezden gelebilirsin; hesap açılmaz."
+msgstr "The link is valid for 3 days. If you didn't create this account, you can ignore this email; no account will be opened."
+
+msgid "E-posta adresini doğrula"
+msgstr "Verify your email address"
+
+msgid ""
+"Voice of Students hesabın için şifre sıfırlama istendi. Yeni şifre "
+"belirlemek için aşağıdaki bağlantıya tıkla:"
+msgstr "A password reset was requested for your Voice of Students account. Click the link below to set a new password:"
+
+msgid ""
+"Bunu sen istemediysen bu e-postayı görmezden gelebilirsin; şifren değişmez."
+msgstr "If you didn't ask for this, you can ignore this email; your password won't change."
+
+msgid "Şifre sıfırlama"
+msgstr "Password reset"
+
+msgid "E-postanı kontrol et"
+msgstr "Check your email"
+
+msgid ""
+"Okul e-postana bir doğrulama bağlantısı gönderdik. Bağlantıya tıkladığında "
+"hesabın açılır. Bağlantı 3 gün geçerlidir."
+msgstr "We sent a verification link to your school email. Your account opens when you click it. The link is valid for 3 days."
+
+msgid ""
+"E-posta birkaç dakika içinde gelmezse istenmeyen e-postalar klasörüne bak."
+msgstr "If the email doesn't arrive within a few minutes, check your spam folder."
+
+msgid ""
+"Geliştirme ortamı: e-postalar gönderilmez. Doğrulama bağlantısı, sunucunun "
+"çalıştığı terminal penceresinde görünür."
+msgstr "Development mode: emails are not sent. The verification link appears in the terminal window where the server is running."
+
+msgid "Ana sayfaya dön"
+msgstr "Back to home"
+
+msgid "Lise Öğrenci Birliği"
+msgstr "High School Student Union"
+
+msgid "Çıkış yap"
+msgstr "Sign out"
+
+msgid "Giriş yap"
+msgstr "Sign in"
+
+msgid "Aydınlatma metni"
+msgstr "Privacy notice"
+
+msgid "Giriş ya da kayıt"
+msgstr "Sign in or sign up"
+
+msgid "Hesap oluştur"
+msgstr "Create account"
+
+msgid "Okul e-postası"
+msgstr "School email"
+
+msgid "Şifre"
+msgstr "Password"
+
+msgid "Göster"
+msgstr "Show"
+
+msgid "Gizle"
+msgstr "Hide"
+
+msgid "Beni hatırla"
+msgstr "Remember me"
+
+msgid "Şifremi unuttum"
+msgstr "Forgot password"
+
+msgid "Şifre tekrar"
+msgstr "Repeat password"
+
+msgid "En az 8 karakter; yalnızca rakam ya da çok yaygın bir şifre olamaz."
+msgstr "At least 8 characters; it can't be only digits or a very common password."
+
+#, python-format
+msgid ""
+"<a href=\"%(privacy_url)s\" target=\"_blank\" rel=\"noopener\">Aydınlatma "
+"metnini</a> okudum; adımın, okul e-postamın ve sınıfımın bu site için "
+"kullanılmasını kabul ediyorum."
+msgstr "I have read the <a href=\"%(privacy_url)s\" target=\"_blank\" rel=\"noopener\">privacy notice</a> and agree that my name, school email and grade are used for this site."
+
+msgid "Sayfanın süresi doldu"
+msgstr "This page has expired"
+
+msgid ""
+"Form gönderilemedi, çünkü sayfa uzun süre açık kaldı ya da başka bir sekmede "
+"giriş veya çıkış yapıldı. Bilgilerin kaydedilmedi."
+msgstr "The form couldn't be sent because the page was open for a long time, or you signed in or out in another tab. Nothing was saved."
+
+msgid "Sayfayı yeniden açıp formu tekrar gönder."
+msgstr "Reopen the page and send the form again."
+
+msgid "Sayfayı yeniden aç"
+msgstr "Reopen the page"
+
+msgid "Ana sayfa"
+msgstr "Home"
+
+#, python-format
+msgid "Merhaba %(name)s"
+msgstr "Hi %(name)s"
+
+msgid "Hesabın hazır."
+msgstr "Your account is ready."
+
+msgid ""
+"Paylaşım formu, Paylaşımlarım, duyurular ve takvim sırayla bu sayfaya "
+"gelecek."
+msgstr "The share form, My posts, announcements and the calendar will arrive on this page one by one."
+
+msgid "Yakında burada"
+msgstr "Coming soon"
+
+msgid "Bir şey paylaş"
+msgstr "Share something"
+
+msgid "Sorun, etkinlik ya da sponsorluk önerisi gönder."
+msgstr "Send an issue, an event idea or a sponsorship idea."
+
+msgid "Paylaşımlarım"
+msgstr "My posts"
+
+msgid "Paylaşımlarının hangi aşamada olduğunu ve Birliğin yanıtlarını gör."
+msgstr "See where your posts stand and how the Union replied."
+
+msgid "Duyurular ve takvim"
+msgstr "Announcements and calendar"
+
+msgid "Birliğin haberleri ve etkinlikleri."
+msgstr "News and events from the Union."
+
+msgid "Hesabın"
+msgstr "Your account"
+
+msgid "Rol"
+msgstr "Role"
+
+msgid "Öğrenci Birliği"
+msgstr "Student Union"
+
+msgid "Şifreni değiştir"
+msgstr "Change your password"
+
+msgid "Acil ya da kişisel bir durum mu?"
+msgstr "Is it urgent or personal?"
+
+msgid ""
+"Zorbalık, taciz ya da kendini kötü hissetme gibi konular için bu site doğru "
+"yer değil. Okulun rehberlik servisine doğrudan başvur; acil bir durumda "
+"hemen bir öğretmene ya da okul yönetimine haber ver."
+msgstr "This site isn't the right place for bullying, harassment or feeling unwell. Go directly to the school counselling service; in an emergency, tell a teacher or the school administration right away."
+
+msgid "Okulda değişmesini istediğin her şeyi doğrudan Öğrenci Birliğine ilet."
+msgstr "Tell the Student Union directly about anything you want to change at school."
+
+msgid "Voice of Students nedir?"
+msgstr "What is Voice of Students?"
+
+msgid "Kantin sırası çok uzun"
+msgstr "The canteen line is too long"
+
+msgid "Birliğe gönder"
+msgstr "Send to the Union"
+
+msgid "Gönderildi ✓"
+msgstr "Sent ✓"
+
+msgid "Merhaba Deniz"
+msgstr "Hi Deniz"
+
+msgid "Okulda değişmesini istediğin bir şey mi var?"
+msgstr "Something you want to change at school?"
+
+msgid "Duyurular"
+msgstr "Announcements"
+
+msgid "Sabitlendi"
+msgstr "Pinned"
+
+msgid "Voice of Students açıldı"
+msgstr "Voice of Students is live"
+
+msgid "Yaklaşan etkinlikler"
+msgstr "Upcoming events"
+
+msgid "ARA"
+msgstr "DEC"
+
+msgid "Birlik açık oturumu"
+msgstr "Union open session"
+
+msgid "Konferans salonu"
+msgstr "Conference hall"
+
+msgid "Yılbaşı pazarı"
+msgstr "New Year market"
+
+msgid "Avlu"
+msgstr "Courtyard"
+
+msgid "Paylaş"
+msgstr "Share"
+
+msgid "Ne paylaşmak istiyorsun?"
+msgstr "What would you like to share?"
+
+msgid "Sorun"
+msgstr "Issue"
+
+msgid "Etkinlik önerisi"
+msgstr "Event idea"
+
+msgid "Sponsorluk"
+msgstr "Sponsorship"
+
+msgid "Diğer"
+msgstr "Other"
+
+msgid "Başlık"
+msgstr "Title"
+
+msgid "Ne oluyor?"
+msgstr "What's happening?"
+
+msgid "Adım Birliğe görünmesin"
+msgstr "Hide my name from the Union"
+
+msgid "SORUN · YEMEKHANE"
+msgstr "ISSUE · CAFETERIA"
+
+msgid "Yeni"
+msgstr "New"
+
+msgid "İnceleniyor"
+msgstr "In review"
+
+msgid "İletildi"
+msgstr "Forwarded"
+
+msgid "Tamamlandı"
+msgstr "Done"
+
+msgid "Sistem"
+msgstr "System"
+
+msgid "Paylaşımın Birliğe ulaştı."
+msgstr "Your post reached the Union."
+
+msgid "Kantin işletmesiyle görüşüyoruz."
+msgstr "We're talking to the canteen."
+
+msgid "Konu okul yönetimine iletildi."
+msgstr "Forwarded to the school administration."
+
+msgid "Öğle arası ikinci kasa açıldı!"
+msgstr "A second till is now open at lunch!"
+
+msgid "Önerin takvime alındı!"
+msgstr "Your idea is on the calendar!"
+
+msgid "Öğrenci Birliği · az önce"
+msgstr "Student Union · just now"
+
+msgid "MAY"
+msgstr "MAY"
+
+msgid "Açık hava sineması"
+msgstr "Open-air cinema"
+
+msgid "Cuma · 20:00 · Avlu"
+msgstr "Friday · 20:00 · Courtyard"
+
+msgid "Bir öğrenci önerisiyle"
+msgstr "Suggested by a student"
+
+msgid "Okulun sesi sensin."
+msgstr "You are the voice of the school."
+
+msgid "Yemekhane · 10. sınıf"
+msgstr "Cafeteria · Grade 10"
+
+msgid "Bahar şenliğinde açık hava sineması"
+msgstr "Open-air cinema at the spring festival"
+
+msgid "Tüm lise için"
+msgstr "For the whole high school"
+
+msgid "Sponsorluk önerisi"
+msgstr "Sponsorship idea"
+
+msgid "Kitap kafe turnuvaya sponsor olabilir"
+msgstr "The book café could sponsor the tournament"
+
+msgid "Münazara turnuvası"
+msgstr "Debate tournament"
+
+msgid "Kütüphane sınav haftası geç kapansın"
+msgstr "Keep the library open late in exam week"
+
+msgid "Servis sabahları geç kalıyor"
+msgstr "The school bus is late in the mornings"
+
+msgid "Servis · gizli gönderen"
+msgstr "School bus · anonymous"
+
+msgid "Sınıflar arası satranç turnuvası"
+msgstr "Inter-class chess tournament"
+
+msgid "Okul yönetimine iletildi"
+msgstr "Forwarded to the school administration"
+
+msgid "MAYIS"
+msgstr "MAY"
+
+msgid "Bir öğrenci önerisiyle düzenlendi"
+msgstr "Organised from a student's idea"
+
+msgid "Duyuru"
+msgstr "Announcement"
+
+msgid "Kantine ikinci kasa açıldı"
+msgstr "A second till opened at the canteen"
+
+msgid "Paylaşımlarınız sayesinde öğle arası sıralar kısalıyor."
+msgstr "Thanks to your posts, lunch lines are getting shorter."
+
+msgid "Sesin okulda <em>duyulsun.</em>"
+msgstr "Make your voice <em>heard.</em>"
+
+msgid ""
+"Okulda değişmesini istediğin her şeyi doğrudan Öğrenci Birliğine ilet: "
+"yaşadığın sorunları, etkinlik fikirlerini, sponsorluk önerilerini."
+msgstr "Tell the Student Union directly about anything you want to change at school: problems you run into, event ideas, sponsorship ideas."
+
+msgid "İki dakikada <em>paylaş.</em>"
+msgstr "Share in <em>two minutes.</em>"
+
+msgid ""
+"Ne paylaşmak istediğini seç, birkaç satırda anlat, gönder. İstersen adın "
+"Birliğe görünmez."
+msgstr "Pick what you want to share, explain it in a few lines, send. If you like, the Union won't see your name."
+
+msgid "İzle"
+msgstr "Track"
+
+msgid "Her adımı <em>gör.</em>"
+msgstr "See every <em>step.</em>"
+
+msgid ""
+"Paylaşımın Birliğe ulaştığı andan sonuçlandığı ana kadar hangi aşamada "
+"olduğunu görürsün. Durum değiştikçe okul e-postana haber gelir."
+msgstr "From the moment your post reaches the Union until it's resolved, you can see where it stands. You get an email whenever the status changes."
+
+msgid "Sonuç"
+msgstr "Outcome"
+
+msgid "Yanıtsız <em>kalmaz.</em>"
+msgstr "Every post gets <em>an answer.</em>"
+
+msgid ""
+"Her paylaşım Birlikten bir yanıt alır. Kabul edilen etkinlik önerileri "
+"takvime girer, Birliğin duyuruları da hep burada."
+msgstr "Every post gets a reply from the Union. Accepted event ideas go on the calendar, and the Union's announcements are always here."
+
+msgid "Hazır mısın?"
+msgstr "Ready?"
+
+msgid "Okulun sesi <em>sensin.</em>"
+msgstr "You are the voice of <em>the school.</em>"
+
+msgid "Okul e-postanla hesabını oluştur ya da giriş yap."
+msgstr "Create your account with your school email, or sign in."
+
+msgid "Bölümler"
+msgstr "Sections"
+
+msgid "Başlangıç"
+msgstr "Start"
+
+msgid "Başla"
+msgstr "Begin"
+
+msgid "Aşağı kaydır"
+msgstr "Scroll down"
+
+msgid "Öğrenciyle Birlik arasında kısa, açık bir yol."
+msgstr "A short, open path between students and the Union."
+
+msgid ""
+"Talep toplamak kolaydır. Bu siteyi farklı kılan, her paylaşımın görünür "
+"biçimde sonuçlanması."
+msgstr "Collecting requests is easy. What makes this site different is that every post visibly gets resolved."
+
+msgid "İki dakika yeter"
+msgstr "Two minutes is enough"
+
+msgid "Türünü seç, birkaç satır yaz, gönder. Uzun formlar yok."
+msgstr "Pick a type, write a few lines, send. No long forms."
+
+msgid "Her zaman görünür"
+msgstr "Always visible"
+
+msgid "Paylaşımının hangi aşamada olduğunu her an görürsün."
+msgstr "You can always see where your post stands."
+
+msgid "Yanıtsız kalmaz"
+msgstr "Always answered"
+
+msgid "Her paylaşım bir yanıt alır. Reddedilenler bile gerekçesiyle."
+msgstr "Every post gets a reply. Even declined ones come with a reason."
+
+msgid "Gizliliğin korunur"
+msgstr "Your privacy is protected"
+
+msgid ""
+"Paylaşımlarını yalnızca sen ve Birlik görürsünüz. İstersen adın Birliğe de "
+"görünmez."
+msgstr "Only you and the Union see your posts. If you like, the Union won't see your name either."
+
+msgid "Hadi <em>başlayalım.</em>"
+msgstr "Let's <em>get started.</em>"
+
+msgid ""
+"Voice of Students, Koç Okulu lise öğrencileri içindir. Hesabını okul e-"
+"postanla oluşturursun."
+msgstr "Voice of Students is for Koç School high school students. You create your account with your school email."
+
+#, python-format
+msgid "<b>Yalnızca okul e-postası.</b> Adresin <b>@%(domain)s</b> ile bitmeli."
+msgstr "<b>School email only.</b> Your address must end in <b>@%(domain)s</b>."
+
+msgid "<b>E-postanı doğruladığın anda</b> hesabın açılır."
+msgstr "Your account opens <b>as soon as you verify your email</b>."
+
+msgid "<b>Az bilgi:</b> yalnızca adın, okul e-postan ve sınıf düzeyin."
+msgstr "<b>Minimal data:</b> only your name, school email and grade."
+
+msgid ""
+"Bu site bir acil durum kanalı değildir. Zorbalık, taciz ya da kendini kötü "
+"hissetme gibi durumlarda okulun rehberlik servisine başvur."
+msgstr "This site is not an emergency channel. For bullying, harassment or feeling unwell, go to the school counselling service."
+
+msgid "Taslak"
+msgstr "Draft"
+
+msgid ""
+"Resmî aydınlatma metni okul yönetimiyle birlikte hazırlanacak ve bu sayfanın "
+"yerini alacak. Aşağıdaki özet, sitenin bugün nasıl çalıştığını anlatır."
+msgstr "The official privacy notice will be prepared with the school administration and will replace this page. The summary below explains how the site works today."
+
+msgid "Hangi bilgileri topluyoruz?"
+msgstr "What do we collect?"
+
+msgid "Okul e-postan (giriş ve bildirimler için)"
+msgstr "Your school email (for sign-in and notifications)"
+
+msgid "Adın ve soyadın"
+msgstr "Your first and last name"
+
+msgid "Sınıf düzeyin"
+msgstr "Your grade"
+
+msgid "Gönderdiğin paylaşımlar ve Birliğin yanıtları"
+msgstr "The posts you send and the Union's replies"
+
+msgid "Kim görür?"
+msgstr "Who can see it?"
+
+msgid "Paylaşımlarını yalnızca sen ve Öğrenci Birliği görürsünüz."
+msgstr "Only you and the Student Union see your posts."
+
+msgid ""
+"“Adım Birliğe görünmesin” seçeneğini işaretlersen Birlik üyeleri kim "
+"olduğunu göremez. Kimliğin yalnızca ciddi bir güvenlik durumunda site "
+"yöneticisi tarafından açılabilir ve bu işlem kayda geçer."
+msgstr "If you tick “Hide my name from the Union”, Union members can't see who you are. Your identity can only be revealed by the site administrator in a serious safety situation, and that action is logged."
+
+msgid ""
+"Sponsorluk önerilerine yazdığın iletişim bilgileri yalnızca Birlik "
+"tarafından görülür."
+msgstr "Contact details you add to sponsorship ideas are only seen by the Union."
+
+msgid "Ne kadar süre saklanır?"
+msgstr "How long is it kept?"
+
+msgid "Saklama süresi okul yönetimiyle birlikte belirlenecek."
+msgstr "The retention period will be set together with the school administration."
+
+msgid "Acil durumlar"
+msgstr "Emergencies"

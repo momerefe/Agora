@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Sayfanın süresi doldu" %} · Voice of Students{% endblock %}
+{% block content %}
+<section class="card auth-page center">
+  <div class="env" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></div>
+  <h1>{% translate "Sayfanın süresi doldu" %}</h1>
+  <p class="lead">{% translate "Form gönderilemedi, çünkü sayfa uzun süre açık kaldı ya da başka bir sekmede giriş veya çıkış yapıldı. Bilgilerin kaydedilmedi." %}</p>
+  <p>{% translate "Sayfayı yeniden açıp formu tekrar gönder." %}</p>
+  <p><a class="btn btn-primary" href="{{ back_url }}">{% translate "Sayfayı yeniden aç" %}</a></p>
+</section>
+{% endblock %}
