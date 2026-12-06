@@ -5,10 +5,29 @@ from django.utils.http import url_has_allowed_host_and_scheme
 
 
 def home(request):
-    """Giriş yapmamış ziyaretçiye açılış sayfası, öğrenciye kendi sayfası."""
-    if request.user.is_authenticated:
-        return render(request, "core/dashboard.html")
-    return render(request, "core/landing.html")
+    """Giriş yapmamış ziyaretçiye açılış sayfası, öğrenciye kendi ana sayfası."""
+    if not request.user.is_authenticated:
+        return render(request, "core/landing.html")
+
+    from board.models import Announcement, Event
+    from submissions.models import Submission
+    from submissions.views import kind_cards, remaining_today
+
+    mine = list(Submission.objects.mine(request.user).select_related("topic").prefetch_related("updates"))
+    return render(
+        request,
+        "core/home.html",
+        {
+            "recent": mine[:4],
+            "open_count": sum(1 for s in mine if s.is_open),
+            "closed_count": sum(1 for s in mine if not s.is_open),
+            "total": len(mine),
+            "remaining": remaining_today(request.user),
+            "kinds": kind_cards(),
+            "announcements": Announcement.objects.current().select_related("event")[:3],
+            "upcoming": Event.objects.upcoming()[:3],
+        },
+    )
 
 
 def privacy(request):

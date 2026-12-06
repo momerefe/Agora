@@ -1,6 +1,6 @@
 # Voice of Students — Proje Planı
 
-**Durum:** Tasarım (aşama 1), kurulum (2a) ve hesaplar (2b) tamamlandı. Sıradaki: öğrenci akışı (aşama 3).
+**Durum:** Aşama 1–5 tamamlandı. Sıradaki: güvenlik ve moderasyon (aşama 6).
 **Tarih:** 6 Aralık 2026
 
 ## 1. Amaç
@@ -18,6 +18,29 @@ Koç Okulu lise öğrencileri ile Öğrenci Birliği arasındaki bağı güçlen
   - Sınıfı öğrenci kendisi seçer; hazırlık dahildir.
   - Arayüz Türkçe ve İngilizce birlikte kurulur.
   - Tüm Birlik üyeleri ortak havuzu görür; atama yoktur.
+- **Aşama 3 kararları** (6 Aralık 2026):
+  - Sorun türünde isteğe bağlı fotoğraf: JPG/PNG, en fazla 5 MB; konum bilgisi silinir.
+  - Günde en fazla 3 paylaşım; geri çekilenler de sayılır.
+  - Sorun konuları: Yemekhane, Servis, Tesis, Ders programı, Kulüpler, Diğer (panelden değiştirilebilir).
+  - Gönderilen paylaşım düzenlenemez; durum "Yeni" iken öğrenci geri çekebilir ("Geri çekildi" durumu).
+  - İç sayfalar mavi temelli, prototipten daha zengin bir tasarımla yapıldı.
+- **Duyurular, takvim ve tema** (6 Aralık 2026):
+  - Duyurular ana sayfada (son 3, sabitlenen önce) ve "Tüm duyurular" sayfasında; menüde yer almaz.
+  - Takvim menüden açılır; bilgisayarda aylık ızgara, telefonda ayın etkinlik listesi.
+  - Öğrenci tarafı öne alındı; Birlik paneli gelene kadar içerik yönetim panelinden girilir.
+  - İç sayfalarda açık ve koyu tema; varsayılan cihaz tercihi.
+  - Açılış sayfasındaki 3D telefon gerçekçi bir modelle yenilendi (katmanlı metal gövde, cam arka yüz, kamera modülü, yan düğmeler).
+- **Birlik paneli kararları** (6 Aralık 2026):
+  - Öğrenci yanıtları "Öğrenci Birliği" adıyla görür; panelde yanıtı yazan üyenin adı görünür.
+  - Paylaşımları tüm Birlik üyeleri yanıtlar; duyuru/etkinlik yönetimi ve öneriyi takvime ekleme yalnızca Birlik yöneticisinde.
+  - Öğrenciye giden durum e-postaları her zaman Türkçe.
+  - Rehberlik servisine aktarma panelde işaretlenir ve kayda geçer; öğrenciye otomatik e-posta gitmez.
+  - Paneldeki her işlem kaydedilir (aşama 6'da genişletilecek).
+- **Panelin genişletilmesi ve aşama 5** (6 Aralık 2026):
+  - Panel bölümleri: Genel bakış, Paylaşımlar, Duyurular, Etkinlikler, Ekip, İşlem kaydı.
+  - Genel bakışta haftalık grafik, türlere/konulara göre dağılım, ortalama ilk yanıt süresi ve hedefi aşan paylaşımlar.
+  - "Uzun bekleyen" eşiği şimdilik 3 gün (bölüm 9, soru 5 yanıtlanınca güncellenecek).
+  - Duyuru ve etkinlik yönetimi panelde, yalnızca Birlik yöneticisinde; duyurular öğrencilere e-postayla gitmez (soru 11 açık).
 
 Sitenin öğrenciye verdiği söz üç cümledir:
 
@@ -188,7 +211,7 @@ Her aşama, bir öncekinin çıktısı görülüp onaylandıktan sonra başlar.
 1. ~~**Anonimlik**~~ (varsayılan seçildi, bkz. bölüm 1): Bölüm 6'daki "Birliğe karşı gizli, güvenlik durumunda açılabilir" modeli uygun mu, yoksa tüm talepler isimli mi olsun?
 2. **Gündem sayfası:** Açık paylaşımlar ve oy verme ilk sürümde mi olsun, ikinci sürüme mi kalsın? (Plan ikinci sürümü öneriyor: önce yanıt döngüsünün işlediğini görmek daha güvenli. Ancak etkinlik önerileri oy vermeye en uygun türdür; istenirse yalnızca etkinlik önerileri için ilk sürüme alınabilir.)
 3. ~~**Lise öğrencisini ayırt etme**~~ (varsayılan: öğrencinin beyanı, hazırlık dahil): `stu.koc.k12.tr` adresini ortaokul öğrencileri de kullanıyor mu? Kullanıyorsa lise öğrencisi nasıl ayırt edilecek: e-posta biçiminden mi, okuldan alınacak bir listeden mi, öğrencinin kendi beyanından mı? Hazırlık sınıfı dahil mi?
-4. ~~**Birlik yapısı**~~ (varsayılan: ortak havuz): Kaç Birlik üyesi panel kullanacak? Paylaşımlar türe göre belirli üyelere mi atanacak (örneğin sponsorluk önerileri sponsorluk sorumlusuna), hepsi ortak havuzda mı duracak?
+4. ~~**Birlik yapısı**~~ (karar: ortak havuz; takvim ve duyuru yöneticide): Kaç Birlik üyesi panel kullanacak? Paylaşımlar türe göre belirli üyelere mi atanacak (örneğin sponsorluk önerileri sponsorluk sorumlusuna), hepsi ortak havuzda mı duracak?
 5. **Yanıt süresi sözü:** Birlik bir talebe kaç gün içinde ilk yanıtı vermeyi taahhüt ediyor? (Sitede yazılacak.)
 6. **Okul yönetimi:** Okul yönetiminden bir kişi panele erişecek mi, yoksa Birlik talepleri okul yönetimine site dışında mı iletecek?
 7. ~~**Dil**~~ (varsayılan: ikisi birlikte): Türkçe + İngilizce birlikte mi, önce yalnızca Türkçe mi?

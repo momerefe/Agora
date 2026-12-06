@@ -4,7 +4,7 @@ Koç Okulu lise öğrencileri ile Öğrenci Birliği arasındaki iletişim sites
 
 Kapsam, kararlar ve aşamalar: [PLAN.md](PLAN.md). Tasarım referansı olan tıklanabilir prototipler: [prototip/](prototip/).
 
-**Durum:** Aşama 2b (hesaplar) tamamlandı: okul e-postasıyla kayıt, e-posta doğrulama, giriş, çıkış ve şifre sıfırlama çalışıyor. Sıradaki: öğrenci paylaşım akışı (aşama 3).
+**Durum:** Aşama 1–5 tamamlandı: öğrenciler paylaşıyor ve izliyor; Birlik panelden yanıtlıyor, duyuru ve etkinlik yönetiyor. Sıradaki: güvenlik ve moderasyon (aşama 6).
 
 ## Teknoloji
 
@@ -39,6 +39,43 @@ Site yönetimi <http://127.0.0.1:8000/yonetim/> adresindedir. İlk yönetici hes
 
 Yönetim panelinde (`/yonetim/`) Hesaplar → ilgili hesap → Yetkiler bölümünde hesabı **Birlik üyesi** ya da **Birlik yöneticisi** grubuna ekle. "Personel" ve "süper kullanıcı" yalnızca site yöneticisi içindir.
 
+## Paylaşımlar ve fotoğraflar
+
+- Sorun konuları yönetim panelinde **Paylaşımlar → Sorun konuları** altından eklenip sıralanır.
+- Yüklenen fotoğraflar `media/` klasörüne kaydedilir (git'e eklenmez). Konum ve cihaz bilgisi silinerek yeniden kaydedilir, özgün dosya adı saklanmaz.
+- Fotoğraflar herkese açık bir adresten sunulmaz; yalnızca paylaşımı görebilen kullanıcı `/paylasimlarim/<no>/fotograf/` üzerinden açabilir.
+- Gizlilik kuralları tek yerde: `Submission.objects.visible_to(...)` ve `Submission.sender_for(...)`.
+- Günlük paylaşım sınırı ayarlarda: `SUBMISSIONS_DAILY_LIMIT` (varsayılan 3).
+
+## Birlik paneli
+
+Adres: `/birlik/`. Yalnızca **Birlik üyesi** ve **Birlik yöneticisi** gruplarındaki hesaplar görür; diğerleri için sayfa yokmuş gibi davranır (404). Rol vermek için hesabı yönetim panelinden ilgili gruba ekle.
+
+| Bölüm | Kim | Ne var |
+| --- | --- | --- |
+| Genel bakış | Herkes | Yanıt bekleyen, hedef süreyi aşan, ortalama ilk yanıt süresi, bu ay sonuçlanan; son 8 haftanın gelen/sonuçlanan grafiği (tablo görünümüyle); türlere ve konulara göre dağılım; en uzun bekleyenler; son işlemler |
+| Paylaşımlar | Herkes | Durum sekmeleri, tür/konu filtresi, arama, "önce en uzun bekleyen" sıralaması, bekleme süresi uyarısı |
+| Paylaşım ayrıntısı | Herkes | Yanıt ve durum güncelleme (hazır yanıtlar), öğrenciye Türkçe e-posta, rehberliğe aktarma, işlem kaydı; etkinlik önerisini takvime ekleme yalnızca yöneticide |
+| Duyurular | Yönetici | Yayımlama, ileri tarihe planlama, sabitleme, arşivleme, düzenleme, silme, etkinliğe bağlama |
+| Etkinlikler | Yönetici | Ekleme (isteğe bağlı duyuruyla), düzenleme, silme; öğrenci önerisinden doğanlar işaretli |
+| Ekip | Herkes | Üyeler, rolleri, son 30 günde yazdıkları yanıt sayısı, son işlemleri |
+| İşlem kaydı | Herkes | Paneldeki her işlem; işleme ve kişiye göre filtre. Değiştirilemez, silinemez |
+
+- Gizli gönderilen paylaşımlarda gönderen "Gizli gönderen" görünür. Öğrenciler yanıtları "Öğrenci Birliği" adıyla görür; panelde kimin yazdığı görünür.
+- "Uzun bekleyen" sayılan süre ayarlarda: `UNION_RESPONSE_TARGET_DAYS` (varsayılan 3; yanıt süresi sözü belirlenince güncellenecek).
+
+## Duyurular ve takvim
+
+- Öğrenciler duyuruları ana sayfada (ve "Tüm duyurular" sayfasında), takvimi menüdeki **Takvim**'de görür.
+- Duyuru ve etkinlikleri Birlik yöneticisi panelden (`/birlik/duyurular/`, `/birlik/etkinlikler/`) yönetir. Yönetim paneli (`/yonetim/`) site yöneticisi için yedek olarak kalır.
+  - İleri tarihli bir duyuru o zamana kadar öğrencilere görünmez; arşive alınan duyuru Arşiv sekmesine geçer.
+  - Öğrenci önerisinden doğan etkinlikte "bir öğrenci önerisiyle düzenlendi" yazar ve öneren öğrenci kendi paylaşımından etkinliğe gidebilir.
+- Denemek için örnek içerik: `.venv/bin/python manage.py ornek_pano` (başlıkları `[örnek]` ile başlar). Silmek için: `… ornek_pano --sil`.
+
+## Tema
+
+İç sayfalarda açık ve koyu tema var (üst çubuktaki ay/güneş düğmesi). İlk açılışta cihazın tercihi kullanılır; öğrencinin seçimi o tarayıcıda hatırlanır. Açılış/giriş sayfası tasarımı gereği koyudur.
+
 ## Testler
 
 ```sh
@@ -59,7 +96,8 @@ cp .env.example .env        # sonra DJANGO_SECRET_KEY değerini doldur
 .venv/bin/python manage.py migrate
 ```
 
-Not: Bu bilgisayarda `pip` paket indirirken takılıyor; kütüphaneler bu yüzden `uv` ile kuruluyor. İkisi aynı ortama kurar.
+Not: Bu bilgisayarda `pip` ve zaman zaman `uv` paket indirirken takılıyor. Takılırsa paketi `curl` ile indirip yerel dosyadan kurmak işe yarıyor:
+`uv pip install --python .venv/bin/python --offline /yol/paket.whl`
 
 ## Klasörler
 
@@ -67,7 +105,10 @@ Not: Bu bilgisayarda `pip` paket indirirken takılıyor; kütüphaneler bu yüzd
 | --- | --- |
 | `config/` | Ayarlar ve ana adres tablosu |
 | `accounts/` | Hesap modeli, kayıt formu, okul e-postası kuralı (`adapter.py`), Birlik grupları |
-| `core/` | Açılış sayfası, giriş sonrası sayfa, aydınlatma metni, sağlık kontrolü |
+| `core/` | Açılış sayfası, öğrenci ana sayfası, aydınlatma metni, sağlık kontrolü, simgeler (`templatetags/ui.py`) |
+| `submissions/` | Paylaşımlar: model, türe göre değişen form, Paylaşımlarım, geri çekme, fotoğraf işleme (`images.py`) |
+| `board/` | Duyurular, etkinlikler, aylık takvim; örnek içerik komutu (`management/commands/ornek_pano.py`) |
+| `union/` | Birlik paneli: gelen paylaşımlar, yanıt/durum, takvime ekleme, rehberlik, işlem kaydı, e-postalar |
 | `templates/`, `static/` | Sayfa şablonları, stiller ve açılış sayfasının 3D animasyonu (`static/js/landing.js`) |
 | `locale/` | İngilizce çeviriler |
 | `prototip/` | Tasarım prototipleri; gerçek siteye bağlı değildir |

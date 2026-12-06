@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Ana sayfa" %} · Voice of Students{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">{% blocktranslate trimmed with name=user.get_short_name %}Merhaba {{ name }}{% endblocktranslate %}</p>
+    <h1>{% translate "Okulda değişmesini istediğin bir şey mi var?" %}</h1>
+    <p class="lead">{% translate "Sorunlarını, etkinlik ve sponsorluk önerilerini doğrudan Öğrenci Birliğine ilet. Her paylaşım bir yanıt alır." %}</p>
+    <div class="actions">
+      <a class="btn btn-white btn-lg" href="{% url 'submissions:choose' %}">{% icon "plus" 18 %}{% translate "Bir şey paylaş" %}</a>
+      {% if total %}<a class="btn btn-glass btn-lg" href="{% url 'submissions:list' %}">{% translate "Paylaşımlarım" %}</a>{% endif %}
+    </div>
+  </div>
+  <div class="stats" aria-label="{% translate 'Özet' %}">
+    <div class="stat"><b>{{ open_count }}</b><span>{% translate "Devam eden paylaşım" %}</span></div>
+    <div class="stat"><b>{{ closed_count }}</b><span>{% translate "Sonuçlanan paylaşım" %}</span></div>
+    <div class="stat wide">{% icon "send" 26 %}<span>{% if remaining %}{% blocktranslate trimmed count n=remaining %}Bugün {{ n }} paylaşım hakkın kaldı{% plural %}Bugün {{ n }} paylaşım hakkın kaldı{% endblocktranslate %}{% else %}{% translate "Bugünkü paylaşım hakkın doldu" %}{% endif %}</span></div>
+  </div>
+</section>
+
+<section class="news">
+  <div class="section-title"><h2>{% icon "mega" 22 %}{% translate "Duyurular" %}</h2><a class="link-arrow" href="{% url 'board:announcements' %}">{% translate "Tüm duyurular" %} {% icon "arrow-right" 16 %}</a></div>
+  {% if announcements %}
+    <div class="ann-grid">{% for a in announcements %}{% include "partials/_announcement.html" with compact=True %}{% endfor %}</div>
+  {% else %}
+    <div class="soon-card"><span class="ic">{% icon "mega" 22 %}</span><div><b>{% translate "Henüz duyuru yok" %}</b><small>{% translate "Öğrenci Birliği bir duyuru yayımladığında burada göreceksin." %}</small></div></div>
+  {% endif %}
+</section>
+
+<div class="section-title"><h2>{% translate "Ne paylaşmak istiyorsun?" %}</h2></div>
+<div class="kind-grid">
+  {% for k in kinds %}
+  <a class="kind-card k-{{ k.code }}" href="{% url 'submissions:create' k.code %}">
+    <span class="kicon">{% icon k.icon 22 %}</span>
+    <strong>{{ k.label }}</strong>
+    <small>{{ k.desc }}</small>
+    <span class="go">{% translate "Başla" %} {% icon "arrow-right" 16 %}</span>
+  </a>
+  {% endfor %}
+</div>
+
+<div class="section-title"><h2>{% translate "Nasıl işler?" %}</h2></div>
+<div class="steps3">
+  <div class="step3"><span class="n">1</span><div><b>{% translate "Paylaş" %}</b><span>{% translate "Türünü seç, birkaç satırda anlat. İstersen adın Birliğe görünmez." %}</span></div></div>
+  <div class="step3"><span class="n">2</span><div><b>{% translate "İzle" %}</b><span>{% translate "Paylaşımının hangi aşamada olduğunu her an gör. Durum değişince e-posta gelir." %}</span></div></div>
+  <div class="step3"><span class="n">3</span><div><b>{% translate "Sonucu gör" %}</b><span>{% translate "Her paylaşım Birlikten bir yanıt alır; reddedilenler bile gerekçesiyle." %}</span></div></div>
+</div>
+
+<div class="grid-2" style="margin-top:34px">
+  <section class="card">
+    <div class="card-head"><h2>{% icon "list" 20 %}{% translate "Son paylaşımların" %}</h2>{% if total %}<a class="link-arrow" href="{% url 'submissions:list' %}">{% translate "Tümü" %} {% icon "arrow-right" 16 %}</a>{% endif %}</div>
+    {% if recent %}
+      <ul class="rows">{% for s in recent %}{% include "partials/_submission_row.html" %}{% endfor %}</ul>
+    {% else %}
+      <div class="empty">
+        <div class="art">{% icon "send" 34 %}</div>
+        <strong>{% translate "Henüz bir şey paylaşmadın" %}</strong>
+        <p>{% translate "İlk paylaşımını gönderdiğinde durumunu burada izleyebileceksin." %}</p>
+        <a class="btn btn-primary" href="{% url 'submissions:choose' %}">{% icon "plus" 18 %}{% translate "Bir şey paylaş" %}</a>
+      </div>
+    {% endif %}
+  </section>
+
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>{% icon "cal" 20 %}{% translate "Yaklaşan etkinlikler" %}</h2><a class="link-arrow" href="{% url 'board:calendar' %}">{% translate "Takvim" %} {% icon "arrow-right" 16 %}</a></div>
+      {% if upcoming %}
+        <ul class="rows">{% for e in upcoming %}{% include "partials/_event_item.html" %}{% endfor %}</ul>
+      {% else %}
+        <p class="muted">{% translate "Yaklaşan etkinlik yok." %}</p>
+      {% endif %}
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>{% icon "lock" 20 %}{% translate "Hesabın" %}</h2><a class="link-arrow" href="{% url 'account_change_password' %}">{% translate "Şifreni değiştir" %}</a></div>
+      <dl class="facts" style="margin-top:0">
+        <dt>{% translate "Okul e-postası" %}</dt><dd>{{ user.email }}</dd>
+        <dt>{% translate "Sınıf" %}</dt><dd>{{ user.get_grade_display|default:"—" }}</dd>
+        {% if user.is_union_member %}<dt>{% translate "Rol" %}</dt><dd><span class="chip s-yeni">{% translate "Öğrenci Birliği" %}</span></dd>{% endif %}
+      </dl>
+    </section>
+  </div>
+</div>
+
+<aside class="notice" style="margin-top:22px">{% icon "shield" 22 %}<div>
+  <strong>{% translate "Acil ya da kişisel bir durum mu?" %}</strong>
+  {% translate "Zorbalık, taciz ya da kendini kötü hissetme gibi konular için bu site doğru yer değil. Okulun rehberlik servisine doğrudan başvur; acil bir durumda hemen bir öğretmene ya da okul yönetimine haber ver." %}
+</div></aside>
+{% endblock %}

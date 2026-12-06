@@ -1,30 +1,52 @@
-{% load static i18n %}<!doctype html>
+{% load static i18n ui %}<!doctype html>
 {% get_current_language as LANG %}
 <html lang="{{ LANG }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}Voice of Students{% endblock %}</title>
+<script>
+  /* Tema: öğrencinin seçimi (localStorage) yoksa sistemin açık/koyu tercihi. */
+  (function () {
+    try {
+      var t = localStorage.getItem('vos-tema');
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
 <link rel="stylesheet" href="{% static 'css/site.css' %}">
 {% block head %}{% endblock %}
 </head>
-<body>
+{% with url_name=request.resolver_match.url_name ns=request.resolver_match.namespace %}
+<body class="{% if user.is_authenticated %}auth{% else %}anon{% endif %}">
+<a class="sr-only" href="#main">{% translate "İçeriğe geç" %}</a>
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="{% url 'core:home' %}">
       <span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/><path d="M9 9.5v3M12 8v6M15 9.5v3"/></svg></span>
       <span><strong>Voice of Students</strong><small>{% translate "Lise Öğrenci Birliği" %}</small></span>
     </a>
+    {% if user.is_authenticated %}
+    <nav class="nav" aria-label="{% translate 'Ana menü' %}">
+      <a href="{% url 'core:home' %}"{% if ns == 'core' and url_name == 'home' %} aria-current="page"{% endif %}>{% icon "home" 18 %}{% translate "Ana sayfa" %}</a>
+      <a href="{% url 'submissions:choose' %}"{% if ns == 'submissions' and url_name == 'choose' or ns == 'submissions' and url_name == 'create' %} aria-current="page"{% endif %}>{% icon "plus" 18 %}{% translate "Paylaş" %}</a>
+      <a href="{% url 'submissions:list' %}"{% if ns == 'submissions' and url_name == 'list' or ns == 'submissions' and url_name == 'detail' %} aria-current="page"{% endif %}>{% icon "list" 18 %}{% translate "Paylaşımlarım" %}</a>
+      <a href="{% url 'board:calendar' %}"{% if ns == 'board' and url_name == 'calendar' or ns == 'board' and url_name == 'event' %} aria-current="page"{% endif %}>{% icon "cal" 18 %}{% translate "Takvim" %}</a>
+      {% if IS_UNION %}<a class="nav-union" href="{% url 'union:dashboard' %}"{% if ns == 'union' %} aria-current="page"{% endif %}>{% icon "inbox" 18 %}{% translate "Birlik paneli" %}{% if UNION_NEW_COUNT %}<span class="badge" title="{% translate 'Yanıt bekleyen yeni paylaşım' %}">{{ UNION_NEW_COUNT }}</span>{% endif %}</a>{% endif %}
+    </nav>
+    {% endif %}
     <div class="top-right">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="{% translate 'Açık ya da koyu tema' %}" title="{% translate 'Açık ya da koyu tema' %}">{% icon "moon" 18 "moon" %}{% icon "sun" 18 "sun" %}</button>
       {% include "_language_switch.html" %}
       {% if user.is_authenticated %}
-        <span class="who">
+        <span class="who" title="{{ user.full_name|default:user.email }}{% if user.grade %} · {{ user.get_grade_display }}{% endif %}">
           <span class="avatar" aria-hidden="true">{{ user.get_short_name|slice:":1"|upper }}</span>
           <span><strong>{{ user.full_name|default:user.email }}</strong>{% if user.grade %}<small>{{ user.get_grade_display }}</small>{% endif %}</span>
         </span>
         <form method="post" action="{% url 'account_logout' %}">
           {% csrf_token %}
-          <button class="btn btn-ghost btn-sm" type="submit">{% translate "Çıkış yap" %}</button>
+          <button class="btn btn-ghost btn-sm logout" type="submit" aria-label="{% translate 'Çıkış yap' %}">{% icon "logout" 16 %}<span class="lbl">{% translate "Çıkış yap" %}</span></button>
         </form>
       {% else %}
         <a class="btn btn-ghost btn-sm" href="{% url 'account_login' %}">{% translate "Giriş yap" %}</a>
@@ -34,14 +56,25 @@
 </header>
 {% if messages %}
 <div class="wrap messages" role="status">
-  {% for message in messages %}<p class="msg msg-{{ message.tags }}">{{ message }}</p>{% endfor %}
+  {% for message in messages %}<p class="msg msg-{{ message.tags }}">{% if message.tags == 'success' %}{% icon "check" 18 %}{% endif %}{{ message }}</p>{% endfor %}
 </div>
 {% endif %}
-<main class="wrap">{% block main %}{% block content %}{% endblock %}{% endblock %}</main>
+<main class="wrap" id="main">{% block main %}{% block content %}{% endblock %}{% endblock %}</main>
 <footer class="foot"><div class="wrap">
   <span>Voice of Students · {% translate "Lise Öğrenci Birliği" %}</span>
   <a href="{% url 'core:privacy' %}">{% translate "Aydınlatma metni" %}</a>
 </div></footer>
+{% if user.is_authenticated %}
+<nav class="bottom-nav" aria-label="{% translate 'Alt menü' %}">
+  <a href="{% url 'core:home' %}"{% if ns == 'core' and url_name == 'home' %} aria-current="page"{% endif %}>{% icon "home" 22 %}{% translate "Ana sayfa" %}</a>
+  <a class="cta" href="{% url 'submissions:choose' %}"{% if ns == 'submissions' and url_name == 'choose' or ns == 'submissions' and url_name == 'create' %} aria-current="page"{% endif %}>{% icon "plus" 22 %}{% translate "Paylaş" %}</a>
+  <a href="{% url 'submissions:list' %}"{% if ns == 'submissions' and url_name == 'list' or ns == 'submissions' and url_name == 'detail' %} aria-current="page"{% endif %}>{% icon "list" 22 %}{% translate "Paylaşımlarım" %}</a>
+  <a href="{% url 'board:calendar' %}"{% if ns == 'board' and url_name == 'calendar' or ns == 'board' and url_name == 'event' %} aria-current="page"{% endif %}>{% icon "cal" 22 %}{% translate "Takvim" %}</a>
+  {% if IS_UNION %}<a href="{% url 'union:dashboard' %}"{% if ns == 'union' %} aria-current="page"{% endif %}><span class="bn-ic">{% icon "inbox" 22 %}{% if UNION_NEW_COUNT %}<span class="badge">{{ UNION_NEW_COUNT }}</span>{% endif %}</span>{% translate "Birlik" %}</a>{% endif %}
+</nav>
+{% endif %}
+<script src="{% static 'js/site.js' %}" defer></script>
 {% block scripts %}{% endblock %}
 </body>
+{% endwith %}
 </html>

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 22:35+0300\n"
+"POT-Creation-Date: 2026-12-06 23:47+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -93,6 +93,338 @@ msgstr "account"
 msgid "hesaplar"
 msgstr "accounts"
 
+msgid "öğrenci önerisi"
+msgstr "student idea"
+
+msgid "durum"
+msgstr "status"
+
+msgid "Arşivde"
+msgstr "Archived"
+
+msgid "Yayında"
+msgstr "Live"
+
+msgid "Planlandı"
+msgstr "Scheduled"
+
+msgid "Duyurular ve takvim"
+msgstr "Announcements and calendar"
+
+msgid "etkinlik adı"
+msgstr "event name"
+
+msgid "açıklama"
+msgstr "description"
+
+msgid "yer"
+msgstr "location"
+
+msgid "başlangıç"
+msgstr "starts"
+
+msgid "bitiş"
+msgstr "ends"
+
+msgid "kaynak öneri"
+msgstr "source idea"
+
+msgid ""
+"Etkinlik bir öğrenci önerisinden doğduysa. Etkinlikte “bir öğrenci "
+"önerisiyle düzenlendi” notu görünür."
+msgstr "If the event came from a student's idea. The event then shows “organised from a student's idea”."
+
+msgid "etkinlik"
+msgstr "event"
+
+msgid "etkinlikler"
+msgstr "events"
+
+msgid "Bitiş, başlangıçtan sonra olmalı."
+msgstr "The end must be after the start."
+
+msgid "başlık"
+msgstr "title"
+
+msgid "metin"
+msgstr "text"
+
+msgid "yayın zamanı"
+msgstr "publish time"
+
+msgid "İleri bir zaman seçilirse duyuru o an yayımlanır."
+msgstr "If you pick a future time, the announcement goes live then."
+
+msgid "en üste sabitle"
+msgstr "pin to top"
+
+msgid "arşivde"
+msgstr "archived"
+
+msgid "bağlı etkinlik"
+msgstr "linked event"
+
+msgid "duyuru"
+msgstr "announcement"
+
+msgid "duyurular"
+msgstr "announcements"
+
+msgid "gönderen"
+msgstr "sender"
+
+msgid "Gizli gönderen"
+msgstr "Anonymous sender"
+
+msgid "Paylaşımlar"
+msgstr "Posts"
+
+msgid "Örn. Öğle arası kantin sırası çok uzun"
+msgstr "E.g. The canteen line at lunch is too long"
+
+msgid "Ne zaman, nerede oluyor? Bir çözüm önerin varsa onu da yaz."
+msgstr "When and where does it happen? If you have a fix in mind, add it too."
+
+msgid "Örn. Bahar şenliğinde açık hava sineması"
+msgstr "E.g. Open-air cinema at the spring festival"
+
+msgid "Nasıl bir etkinlik? Neden iyi bir fikir?"
+msgstr "What kind of event? Why is it a good idea?"
+
+msgid "Örn. Okulun yakınındaki kafe sponsor olabilir"
+msgstr "E.g. The café near school could be a sponsor"
+
+msgid "Bu işletme Birliğe nasıl destek olabilir?"
+msgstr "How could this business support the Union?"
+
+msgid "Kısaca konusu"
+msgstr "What it's about, briefly"
+
+msgid "Fikrini ya da talebini anlat."
+msgstr "Describe your idea or request."
+
+msgid "Ne oluyor?"
+msgstr "What's happening?"
+
+msgid "Etkinliği anlat"
+msgstr "Describe the event"
+
+msgid "Önerini anlat"
+msgstr "Describe your idea"
+
+msgid "Açıklama"
+msgstr "Description"
+
+msgid "Başlık"
+msgstr "Title"
+
+msgid "Adım Birliğe görünmesin"
+msgstr "Hide my name from the Union"
+
+msgid "Konu"
+msgstr "Topic"
+
+msgid "Fotoğraf"
+msgstr "Photo"
+
+msgid "Ne zaman olabilir?"
+msgstr "When could it happen?"
+
+msgid "Kimlere yönelik?"
+msgstr "Who is it for?"
+
+msgid "Düzenlemeye yardım etmek isterim"
+msgstr "I'd like to help organise it"
+
+msgid "İşletmenin adı"
+msgstr "Business name"
+
+msgid "Neden uygun?"
+msgstr "Why is it a good fit?"
+
+msgid "Tanıdık ya da iletişim bilgisi"
+msgstr "Contact or someone you know there"
+
+msgid "Örn. Mayıs, bahar şenliği haftası"
+msgstr "E.g. May, spring festival week"
+
+msgid "Örn. Öğrencilerin sık gittiği bir yer, turnuvaya ödül verebilir."
+msgstr "E.g. Students go there a lot; they could give a prize for the tournament."
+
+msgid "Fotoğraf en fazla 5 MB olabilir."
+msgstr "The photo can be at most 5 MB."
+
+msgid "Bu dosya bir fotoğraf değil ya da bozuk. JPG ya da PNG yükle."
+msgstr "This file isn't a photo or is damaged. Upload a JPG or PNG."
+
+msgid "Yalnızca JPG ve PNG fotoğraflar yüklenebilir."
+msgstr "Only JPG and PNG photos can be uploaded."
+
+msgid "Fotoğrafın çözünürlüğü çok yüksek."
+msgstr "The photo's resolution is too high."
+
+msgid "ad (Türkçe)"
+msgstr "name (Turkish)"
+
+msgid "ad (İngilizce)"
+msgstr "name (English)"
+
+msgid "sıra"
+msgstr "order"
+
+msgid "formda göster"
+msgstr "show in form"
+
+msgid "sorun konusu"
+msgstr "issue topic"
+
+msgid "sorun konuları"
+msgstr "issue topics"
+
+msgid "Sorun"
+msgstr "Issue"
+
+msgid "Etkinlik önerisi"
+msgstr "Event idea"
+
+msgid "Sponsorluk önerisi"
+msgstr "Sponsorship idea"
+
+msgid "Diğer"
+msgstr "Other"
+
+msgid "Okulda aksayan bir şey"
+msgstr "Something that isn't working at school"
+
+msgid "Yapılmasını istediğin bir etkinlik"
+msgstr "An event you'd like to see"
+
+msgid "Birliğe sponsor olabilecek bir işletme"
+msgstr "A business that could sponsor the Union"
+
+msgid "Bunlara uymayan fikir ve talepler"
+msgstr "Ideas and requests that don't fit the others"
+
+msgid "Yeni"
+msgstr "New"
+
+msgid "İnceleniyor"
+msgstr "In review"
+
+msgid "Okul yönetimine iletildi"
+msgstr "Forwarded to the school administration"
+
+msgid "Tamamlandı"
+msgstr "Done"
+
+msgid "Yanıtlandı"
+msgstr "Answered"
+
+msgid "Reddedildi"
+msgstr "Declined"
+
+msgid "Geri çekildi"
+msgstr "Withdrawn"
+
+msgid "Paylaşımın Birliğe ulaştı. Birlik en kısa sürede inceleyecek."
+msgstr "Your post reached the Union. They'll review it as soon as possible."
+
+msgid "Birlik paylaşımını inceliyor."
+msgstr "The Union is reviewing your post."
+
+msgid "Birlik konuyu okul yönetimine iletti; oradan gelecek yanıtı bekliyor."
+msgstr "The Union forwarded this to the school administration and is waiting for their answer."
+
+msgid "Paylaşımın sonuçlandı."
+msgstr "Your post has been resolved."
+
+msgid "Birlik paylaşımına yanıt verdi."
+msgstr "The Union replied to your post."
+
+msgid "Birlik bu paylaşımı gerekçesini yazarak kapattı."
+msgstr "The Union closed this post and explained why."
+
+msgid "Paylaşımını geri çektin."
+msgstr "You withdrew your post."
+
+msgid "Tüm lise"
+msgstr "Whole high school"
+
+msgid "tür"
+msgstr "type"
+
+msgid "adı Birliğe gizli"
+msgstr "name hidden from the Union"
+
+msgid "İşaretliyse Birlik üyeleri gönderenin kim olduğunu göremez."
+msgstr "If ticked, Union members can't see who sent it."
+
+msgid "konu"
+msgstr "topic"
+
+msgid "fotoğraf"
+msgstr "photo"
+
+msgid "ne zaman olabilir"
+msgstr "when it could happen"
+
+msgid "kimlere yönelik"
+msgstr "audience"
+
+msgid "düzenlemeye yardım etmek istiyor"
+msgstr "wants to help organise"
+
+msgid "işletmenin adı"
+msgstr "business name"
+
+msgid "neden uygun"
+msgstr "why it fits"
+
+msgid "tanıdık ya da iletişim bilgisi"
+msgstr "contact"
+
+msgid "Yalnızca Birlik görür; hiçbir yerde herkese açık gösterilmez."
+msgstr "Only the Union sees this; it's never shown publicly."
+
+msgid "rehberliğe aktarıldı"
+msgstr "referred to counselling"
+
+msgid "aktaran"
+msgstr "referred by"
+
+msgid "gönderildi"
+msgstr "sent"
+
+msgid "son değişiklik"
+msgstr "last change"
+
+msgid "paylaşım"
+msgstr "post"
+
+msgid "paylaşımlar"
+msgstr "posts"
+
+msgid "yazan"
+msgstr "written by"
+
+msgid "durum değişikliği"
+msgstr "status change"
+
+msgid "durum değişiklikleri"
+msgstr "status changes"
+
+msgid "Paylaşımın Birliğe ulaştı."
+msgstr "Your post reached the Union."
+
+msgid "Paylaşımın Birliğe ulaştı. Durumunu bu sayfadan izleyebilirsin."
+msgstr "Your post reached the Union. You can follow its status on this page."
+
+msgid "Paylaşımın geri çekildi."
+msgstr "Your post was withdrawn."
+
+msgid "Birlik incelemeye başladığı için bu paylaşım artık geri çekilemez."
+msgstr "This post can no longer be withdrawn because the Union has started reviewing it."
+
 msgid "Dil"
 msgstr "Language"
 
@@ -165,8 +497,35 @@ msgstr "Development mode: emails are not sent. The verification link appears in 
 msgid "Ana sayfaya dön"
 msgstr "Back to home"
 
+msgid "İçeriğe geç"
+msgstr "Skip to content"
+
 msgid "Lise Öğrenci Birliği"
 msgstr "High School Student Union"
+
+msgid "Ana menü"
+msgstr "Main menu"
+
+msgid "Ana sayfa"
+msgstr "Home"
+
+msgid "Paylaş"
+msgstr "Share"
+
+msgid "Paylaşımlarım"
+msgstr "My posts"
+
+msgid "Takvim"
+msgstr "Calendar"
+
+msgid "Birlik paneli"
+msgstr "Union panel"
+
+msgid "Yanıt bekleyen yeni paylaşım"
+msgstr "New posts awaiting a reply"
+
+msgid "Açık ya da koyu tema"
+msgstr "Light or dark theme"
 
 msgid "Çıkış yap"
 msgstr "Sign out"
@@ -176,6 +535,121 @@ msgstr "Sign in"
 
 msgid "Aydınlatma metni"
 msgstr "Privacy notice"
+
+msgid "Alt menü"
+msgstr "Bottom menu"
+
+msgid "Birlik"
+msgstr "Union"
+
+msgid "Duyurular"
+msgstr "Announcements"
+
+msgid "Öğrenci Birliğinden haberler"
+msgstr "News from the Student Union"
+
+msgid "Birliğin duyuruları, kararları ve etkinlik haberleri."
+msgstr "The Union's announcements, decisions and event news."
+
+msgid "Duyuru listesi"
+msgstr "Announcement list"
+
+msgid "Güncel"
+msgstr "Current"
+
+msgid "Arşiv"
+msgstr "Archive"
+
+msgid "Arşiv boş"
+msgstr "The archive is empty"
+
+msgid "Henüz duyuru yok"
+msgstr "No announcements yet"
+
+msgid "Öğrenci Birliği bir duyuru yayımladığında burada göreceksin."
+msgstr "When the Student Union posts an announcement, you'll see it here."
+
+msgid "Etkinlik takvimi"
+msgstr "Event calendar"
+
+msgid ""
+"Öğrenci Birliği etkinlikleri. Yıldızlı olanlar bir öğrencinin önerisiyle "
+"düzenlendi."
+msgstr "Student Union events. Starred ones were organised from a student's idea."
+
+msgid "Önceki ay"
+msgstr "Previous month"
+
+msgid "Sonraki ay"
+msgstr "Next month"
+
+#, python-format
+msgid "Bu ay %(n)s etkinlik"
+msgid_plural "Bu ay %(n)s etkinlik"
+msgstr[0] "%(n)s event this month"
+msgstr[1] "%(n)s events this month"
+
+msgid "Bugün"
+msgstr "Today"
+
+msgid "Bu ay etkinlik yok."
+msgstr "No events this month."
+
+msgid "Birlik etkinliği"
+msgstr "Union event"
+
+msgid "Öğrenci önerisiyle düzenlendi"
+msgstr "Organised from a student's idea"
+
+msgid "Geçmiş"
+msgstr "Past"
+
+msgid "Yaklaşan etkinlikler"
+msgstr "Upcoming events"
+
+msgid "Yaklaşan etkinlik yok"
+msgstr "No upcoming events"
+
+msgid "Birlik yeni bir etkinlik eklediğinde burada göreceksin."
+msgstr "When the Union adds a new event, you'll see it here."
+
+msgid "Bir etkinlik fikrin mi var?"
+msgstr "Got an event idea?"
+
+msgid ""
+"Öner; kabul edilirse takvime girer ve etkinlikte önerinin bir öğrenciden "
+"geldiği yazar."
+msgstr "Suggest it; if accepted, it goes on the calendar and the event shows it came from a student."
+
+msgid "Etkinlik öner"
+msgstr "Suggest an event"
+
+msgid "Geçmiş etkinlik"
+msgstr "Past event"
+
+msgid "Bir öğrenci önerisiyle düzenlendi"
+msgstr "Organised from a student's idea"
+
+msgid "Tarih"
+msgstr "Date"
+
+msgid "Saat"
+msgstr "Time"
+
+msgid "Yer"
+msgstr "Location"
+
+msgid "Bu etkinlik senin önerindi!"
+msgstr "This event was your idea!"
+
+msgid "Önerinin sayfasına git"
+msgstr "Go to your idea"
+
+msgid "İlgili duyurular"
+msgstr "Related announcements"
+
+msgid "Bu etkinlikle ilgili duyuru yok."
+msgstr "No announcements about this event."
 
 msgid "Giriş ya da kayıt"
 msgstr "Sign in or sign up"
@@ -228,53 +702,94 @@ msgstr "Reopen the page and send the form again."
 msgid "Sayfayı yeniden aç"
 msgstr "Reopen the page"
 
-msgid "Ana sayfa"
-msgstr "Home"
-
 #, python-format
 msgid "Merhaba %(name)s"
 msgstr "Hi %(name)s"
 
-msgid "Hesabın hazır."
-msgstr "Your account is ready."
+msgid "Okulda değişmesini istediğin bir şey mi var?"
+msgstr "Something you want to change at school?"
 
 msgid ""
-"Paylaşım formu, Paylaşımlarım, duyurular ve takvim sırayla bu sayfaya "
-"gelecek."
-msgstr "The share form, My posts, announcements and the calendar will arrive on this page one by one."
-
-msgid "Yakında burada"
-msgstr "Coming soon"
+"Sorunlarını, etkinlik ve sponsorluk önerilerini doğrudan Öğrenci Birliğine "
+"ilet. Her paylaşım bir yanıt alır."
+msgstr "Send your issues, event ideas and sponsorship ideas straight to the Student Union. Every post gets an answer."
 
 msgid "Bir şey paylaş"
 msgstr "Share something"
 
-msgid "Sorun, etkinlik ya da sponsorluk önerisi gönder."
-msgstr "Send an issue, an event idea or a sponsorship idea."
+msgid "Özet"
+msgstr "Summary"
 
-msgid "Paylaşımlarım"
-msgstr "My posts"
+msgid "Devam eden paylaşım"
+msgstr "Open posts"
 
-msgid "Paylaşımlarının hangi aşamada olduğunu ve Birliğin yanıtlarını gör."
-msgstr "See where your posts stand and how the Union replied."
+msgid "Sonuçlanan paylaşım"
+msgstr "Resolved posts"
 
-msgid "Duyurular ve takvim"
-msgstr "Announcements and calendar"
+#, python-format
+msgid "Bugün %(n)s paylaşım hakkın kaldı"
+msgid_plural "Bugün %(n)s paylaşım hakkın kaldı"
+msgstr[0] "%(n)s post left today"
+msgstr[1] "%(n)s posts left today"
 
-msgid "Birliğin haberleri ve etkinlikleri."
-msgstr "News and events from the Union."
+msgid "Bugünkü paylaşım hakkın doldu"
+msgstr "You've used today's posts"
+
+msgid "Tüm duyurular"
+msgstr "All announcements"
+
+msgid "Ne paylaşmak istiyorsun?"
+msgstr "What would you like to share?"
+
+msgid "Başla"
+msgstr "Begin"
+
+msgid "Nasıl işler?"
+msgstr "How it works"
+
+msgid "Türünü seç, birkaç satırda anlat. İstersen adın Birliğe görünmez."
+msgstr "Pick a type and explain in a few lines. If you like, the Union won't see your name."
+
+msgid "İzle"
+msgstr "Track"
+
+msgid ""
+"Paylaşımının hangi aşamada olduğunu her an gör. Durum değişince e-posta "
+"gelir."
+msgstr "See where your post stands at any time. You get an email when the status changes."
+
+msgid "Sonucu gör"
+msgstr "See the outcome"
+
+msgid "Her paylaşım Birlikten bir yanıt alır; reddedilenler bile gerekçesiyle."
+msgstr "Every post gets a reply from the Union; even declined ones come with a reason."
+
+msgid "Son paylaşımların"
+msgstr "Your recent posts"
+
+msgid "Tümü"
+msgstr "All"
+
+msgid "Henüz bir şey paylaşmadın"
+msgstr "You haven't shared anything yet"
+
+msgid "İlk paylaşımını gönderdiğinde durumunu burada izleyebileceksin."
+msgstr "Once you send your first post, you can follow it here."
+
+msgid "Yaklaşan etkinlik yok."
+msgstr "No upcoming events."
 
 msgid "Hesabın"
 msgstr "Your account"
+
+msgid "Şifreni değiştir"
+msgstr "Change your password"
 
 msgid "Rol"
 msgstr "Role"
 
 msgid "Öğrenci Birliği"
 msgstr "Student Union"
-
-msgid "Şifreni değiştir"
-msgstr "Change your password"
 
 msgid "Acil ya da kişisel bir durum mu?"
 msgstr "Is it urgent or personal?"
@@ -303,20 +818,11 @@ msgstr "Sent ✓"
 msgid "Merhaba Deniz"
 msgstr "Hi Deniz"
 
-msgid "Okulda değişmesini istediğin bir şey mi var?"
-msgstr "Something you want to change at school?"
-
-msgid "Duyurular"
-msgstr "Announcements"
-
 msgid "Sabitlendi"
 msgstr "Pinned"
 
 msgid "Voice of Students açıldı"
 msgstr "Voice of Students is live"
-
-msgid "Yaklaşan etkinlikler"
-msgstr "Upcoming events"
 
 msgid "ARA"
 msgstr "DEC"
@@ -333,53 +839,17 @@ msgstr "New Year market"
 msgid "Avlu"
 msgstr "Courtyard"
 
-msgid "Paylaş"
-msgstr "Share"
-
-msgid "Ne paylaşmak istiyorsun?"
-msgstr "What would you like to share?"
-
-msgid "Sorun"
-msgstr "Issue"
-
-msgid "Etkinlik önerisi"
-msgstr "Event idea"
-
 msgid "Sponsorluk"
 msgstr "Sponsorship"
-
-msgid "Diğer"
-msgstr "Other"
-
-msgid "Başlık"
-msgstr "Title"
-
-msgid "Ne oluyor?"
-msgstr "What's happening?"
-
-msgid "Adım Birliğe görünmesin"
-msgstr "Hide my name from the Union"
 
 msgid "SORUN · YEMEKHANE"
 msgstr "ISSUE · CAFETERIA"
 
-msgid "Yeni"
-msgstr "New"
-
-msgid "İnceleniyor"
-msgstr "In review"
-
 msgid "İletildi"
 msgstr "Forwarded"
 
-msgid "Tamamlandı"
-msgstr "Done"
-
 msgid "Sistem"
 msgstr "System"
-
-msgid "Paylaşımın Birliğe ulaştı."
-msgstr "Your post reached the Union."
 
 msgid "Kantin işletmesiyle görüşüyoruz."
 msgstr "We're talking to the canteen."
@@ -420,9 +890,6 @@ msgstr "Open-air cinema at the spring festival"
 msgid "Tüm lise için"
 msgstr "For the whole high school"
 
-msgid "Sponsorluk önerisi"
-msgstr "Sponsorship idea"
-
 msgid "Kitap kafe turnuvaya sponsor olabilir"
 msgstr "The book café could sponsor the tournament"
 
@@ -441,14 +908,8 @@ msgstr "School bus · anonymous"
 msgid "Sınıflar arası satranç turnuvası"
 msgstr "Inter-class chess tournament"
 
-msgid "Okul yönetimine iletildi"
-msgstr "Forwarded to the school administration"
-
 msgid "MAYIS"
 msgstr "MAY"
-
-msgid "Bir öğrenci önerisiyle düzenlendi"
-msgstr "Organised from a student's idea"
 
 msgid "Duyuru"
 msgstr "Announcement"
@@ -474,9 +935,6 @@ msgid ""
 "Ne paylaşmak istediğini seç, birkaç satırda anlat, gönder. İstersen adın "
 "Birliğe görünmez."
 msgstr "Pick what you want to share, explain it in a few lines, send. If you like, the Union won't see your name."
-
-msgid "İzle"
-msgstr "Track"
 
 msgid "Her adımı <em>gör.</em>"
 msgstr "See every <em>step.</em>"
@@ -511,9 +969,6 @@ msgstr "Sections"
 
 msgid "Başlangıç"
 msgstr "Start"
-
-msgid "Başla"
-msgstr "Begin"
 
 msgid "Aşağı kaydır"
 msgstr "Scroll down"
@@ -623,3 +1078,978 @@ msgstr "The retention period will be set together with the school administration
 
 msgid "Acil durumlar"
 msgstr "Emergencies"
+
+msgid "isteğe bağlı"
+msgstr "optional"
+
+msgid "Gizli"
+msgstr "Anonymous"
+
+msgid "Günlük paylaşım hakkı"
+msgstr "Daily post allowance"
+
+msgid "Yeni paylaşım"
+msgstr "New post"
+
+msgid ""
+"Bir tür seç; form ona göre birkaç kısa soru soracak. Paylaşımını yalnızca "
+"sen ve Öğrenci Birliği görürsünüz."
+msgstr "Pick a type; the form will ask a few short questions to match. Only you and the Student Union see your post."
+
+msgid "Seç"
+msgstr "Choose"
+
+msgid "Gizli gönderebilirsin"
+msgstr "You can post anonymously"
+
+msgid ""
+"Formdaki “Adım Birliğe görünmesin” seçeneğini işaretlersen Birlik üyeleri "
+"kim olduğunu göremez. Kimliğin yalnızca ciddi bir güvenlik durumunda site "
+"yöneticisi tarafından açılabilir ve bu işlem kayda geçer."
+msgstr "If you tick “Hide my name from the Union” in the form, Union members can't see who you are. Your identity can only be revealed by the site administrator in a serious safety situation, and that action is logged."
+
+msgid "Ayrıntılar"
+msgstr "Details"
+
+msgid "Adın Birliğe gizli"
+msgstr "Your name is hidden from the Union"
+
+#, python-format
+msgid "Takvime alındı: %(title)s"
+msgstr "On the calendar: %(title)s"
+
+msgid "Paylaşımın aşamaları"
+msgstr "Stages of your post"
+
+msgid "Ne zaman"
+msgstr "When"
+
+msgid "Kimlere yönelik"
+msgstr "Audience"
+
+msgid "Düzenlemeye yardım"
+msgstr "Help organising"
+
+msgid "Evet, yardım etmek istiyorum"
+msgstr "Yes, I'd like to help"
+
+msgid "Hayır"
+msgstr "No"
+
+msgid "İşletme"
+msgstr "Business"
+
+msgid "Neden uygun"
+msgstr "Why it fits"
+
+msgid "İletişim"
+msgstr "Contact"
+
+msgid "Yalnızca sen ve Birlik görürsünüz"
+msgstr "Only you and the Union can see this"
+
+msgid "Paylaşımdaki fotoğraf"
+msgstr "Photo attached to the post"
+
+msgid "Birliğin yanıtları"
+msgstr "Replies from the Union"
+
+msgid "Sen"
+msgstr "You"
+
+msgid "Gerekçe:"
+msgstr "Reason:"
+
+msgid "Durum her değiştiğinde okul e-postana bildirim gelir."
+msgstr "You get an email at your school address whenever the status changes."
+
+msgid ""
+"Birlik incelemeye başlamadan önce paylaşımını geri çekebilirsin. Geri "
+"çekilen paylaşım kapanır ve Birlik onu işleme almaz."
+msgstr "You can withdraw your post before the Union starts reviewing it. A withdrawn post is closed and the Union won't act on it."
+
+msgid "Bu paylaşımı geri çekmek istediğine emin misin? Bu işlem geri alınamaz."
+msgstr "Are you sure you want to withdraw this post? This can't be undone."
+
+msgid "Paylaşımı geri çek"
+msgstr "Withdraw post"
+
+msgid "Tür seçimine dön"
+msgstr "Back to types"
+
+msgid "Paylaşım türü"
+msgstr "Post type"
+
+msgid "Bugünkü paylaşım hakkın doldu. Yarın yeniden paylaşabilirsin."
+msgstr "You've used today's posts. You can share again tomorrow."
+
+msgid "Formda düzeltilmesi gereken alanlar var."
+msgstr "Some fields in the form need fixing."
+
+msgid "Fotoğraf seç"
+msgstr "Choose a photo"
+
+msgid ""
+"JPG ya da PNG, en fazla 5 MB. Konum bilgisi otomatik silinir; fotoğrafta "
+"kimsenin yüzü görünmesin."
+msgstr "JPG or PNG, up to 5 MB. Location data is removed automatically; make sure no one's face is visible."
+
+msgid "Birlik, etkinlik planlanırken seninle iletişime geçebilir."
+msgstr "The Union may contact you while planning the event."
+
+msgid "Yalnızca Birlik görür, hiçbir yerde herkese açık gösterilmez."
+msgstr "Only the Union sees this; it's never shown publicly."
+
+msgid ""
+"Birlik üyeleri kim olduğunu göremez. Kimliğin yalnızca ciddi bir güvenlik "
+"durumunda site yöneticisi tarafından açılabilir ve bu işlem kayda geçer."
+msgstr "Union members can't see who you are. Your identity can only be revealed by the site administrator in a serious safety situation, and that action is logged."
+
+msgid "Gönderiliyor…"
+msgstr "Sending…"
+
+msgid "İyi bir paylaşım için"
+msgstr "Tips for a good post"
+
+msgid ""
+"Sorunun ne zaman ve nerede olduğunu yaz: “öğle arası, B blok kantini” gibi."
+msgstr "Say when and where it happens, e.g. “lunch break, B block canteen”."
+
+msgid "Bir çözüm önerin varsa ekle; Birliğin işini kolaylaştırır."
+msgstr "If you have a fix in mind, add it; it makes the Union's job easier."
+
+msgid "Bir fotoğraf çoğu zaman uzun bir açıklamadan iyidir."
+msgstr "A photo is often better than a long description."
+
+msgid "Etkinliği bir cümlede anlatabiliyor musun? Başlık o cümle olsun."
+msgstr "Can you describe the event in one sentence? Make that the title."
+
+msgid "Neden iyi bir fikir olduğunu ve kimlerin katılacağını yaz."
+msgstr "Explain why it's a good idea and who would take part."
+
+msgid ""
+"Kabul edilen öneriler takvime girer; etkinlikte önerinin bir öğrenciden "
+"geldiği yazar."
+msgstr "Accepted ideas go on the calendar, and the event shows it came from a student."
+
+msgid "İşletmenin tam adını yaz ki Birlik kolayca bulabilsin."
+msgstr "Write the business's full name so the Union can find it easily."
+
+msgid "Hangi etkinlik ya da ihtiyaç için uygun olduğunu anlat."
+msgstr "Explain which event or need it would suit."
+
+msgid "Bir tanıdığın varsa yaz; bu bilgiyi yalnızca Birlik görür."
+msgstr "If you know someone there, mention it; only the Union sees this."
+
+msgid "Konuyu kısa bir başlıkla özetle."
+msgstr "Sum up the topic in a short title."
+
+msgid "Ne istediğini ve neden önemli olduğunu açıkça yaz."
+msgstr "Say clearly what you want and why it matters."
+
+msgid "Bir kişiyi hedef alan içerikler yerine konulara odaklan."
+msgstr "Focus on topics rather than targeting a person."
+
+msgid "Gönderdikten sonra"
+msgstr "After you send it"
+
+msgid ""
+"Paylaşımın “Yeni” olarak Birliğe ulaşır. Durumunu Paylaşımlarım sayfasından "
+"izlersin; Birlik incelemeye başlamadan önce istersen geri çekebilirsin."
+msgstr "Your post reaches the Union as “New”. You follow it on My posts, and you can withdraw it before the Union starts reviewing it."
+
+msgid "Paylaştıkların ve Birliğin yanıtları"
+msgstr "What you've shared and the Union's replies"
+
+msgid ""
+"Her paylaşımın hangi aşamada olduğunu buradan izlersin. Ayrıntı için birine "
+"tıkla."
+msgstr "Follow where each post stands. Click one for details."
+
+msgid ""
+"Okulda değişmesini istediğin bir şey varsa Birliğe ilet. Durumunu buradan "
+"izleyebilirsin."
+msgstr "If there's something you want to change at school, tell the Union. You can follow it here."
+
+msgid "Devam edenler"
+msgstr "In progress"
+
+msgid "Devam eden paylaşımın yok."
+msgstr "You have no posts in progress."
+
+msgid "Sonuçlananlar"
+msgstr "Resolved"
+
+msgid "Henüz sonuçlanan paylaşımın yok."
+msgstr "None of your posts have been resolved yet."
+
+#| msgid "öğrenci önerisi"
+msgid "Öğrenci önerisi"
+msgstr "Student idea"
+
+#, python-format
+#| msgid "duyuru"
+msgid "%(n)s duyuru"
+msgid_plural "%(n)s duyuru"
+msgstr[0] "%(n)s announcement"
+msgstr[1] "%(n)s announcements"
+
+msgid "Düzenle"
+msgstr "Edit"
+
+#| msgid "öğrenci önerisi"
+msgid "Öğrenci görünümü"
+msgstr "Student view"
+
+msgid ""
+"Bu etkinlik bir öğrenci önerisinden doğdu. Silinirse öğrencinin "
+"paylaşımındaki takvim bağlantısı da kalkar. Silinsin mi?"
+msgstr "This event came from a student's idea. Deleting it also removes the calendar link from the student's post. Delete it?"
+
+#| msgid "Bu etkinlik senin önerindi!"
+msgid "Bu etkinlik takvimden silinsin mi?"
+msgstr "Remove this event from the calendar?"
+
+#| msgid "Dil"
+msgid "Sil"
+msgstr "Delete"
+
+#| msgid "Birlik etkinliği"
+msgid "Birlik yöneticisi"
+msgstr "Union admin"
+
+#| msgid "Birlik paneli"
+msgid "Birlik üyesi"
+msgstr "Union member"
+
+#| msgid "Bölümler"
+msgid "Panel bölümleri"
+msgstr "Panel sections"
+
+msgid "Genel bakış"
+msgstr "Overview"
+
+#| msgid "etkinlikler"
+msgid "Etkinlikler"
+msgstr "Events"
+
+msgid "Ekip"
+msgstr "Team"
+
+msgid "İşlem kaydı"
+msgstr "Activity log"
+
+#| msgid "Etkinlik önerilerini takvime yalnızca Birlik yöneticisi ekleyebilir."
+msgid "Duyuru ve etkinlik yönetimi Birlik yöneticisindedir."
+msgstr "Announcements and events are managed by Union admins."
+
+msgid "Duyuruyu düzenle"
+msgstr "Edit announcement"
+
+#| msgid "Yeni durum"
+msgid "Yeni duyuru"
+msgstr "New announcement"
+
+#| msgid "Önerinin sayfasına git"
+msgid "Öğrencilerin ana sayfasında görünür."
+msgstr "Shown on students' home page."
+
+#| msgid "en üste sabitle"
+msgid "En üste sabitle"
+msgstr "Pin to top"
+
+msgid "Önemli duyurular için. Arşive alınan duyurunun sabitlemesi kalkar."
+msgstr "For important announcements. Archiving removes the pin."
+
+#| msgid "Arşivde"
+msgid "Arşive al"
+msgstr "Archive"
+
+msgid "Arşivdeki duyuru ana sayfadan kalkar, Arşiv sekmesinde görünür."
+msgstr "Archived announcements leave the home page and appear under Archive."
+
+msgid "Vazgeç"
+msgstr "Cancel"
+
+msgid "Kaydediliyor…"
+msgstr "Saving…"
+
+msgid "Kaydet"
+msgstr "Save"
+
+#| msgid "Yayında"
+msgid "Yayımla"
+msgstr "Publish"
+
+#| msgid "İyi bir paylaşım için"
+msgid "İyi bir duyuru için"
+msgstr "Tips for a good announcement"
+
+msgid "Başlık tek başına anlaşılsın: ne, ne zaman, nerede."
+msgstr "The title should stand on its own: what, when, where."
+
+msgid ""
+"Bir etkinlikle ilgiliyse etkinliği bağla; öğrenciler tek tıkla ayrıntıya "
+"geçer."
+msgstr "If it's about an event, link it so students can jump to the details."
+
+msgid ""
+"Bir öğrenci önerisinin sonucunu duyuruyorsan bunu söyle; sitenin işe "
+"yaradığını gösterir."
+msgstr "If you're announcing the outcome of a student's idea, say so; it shows the site works."
+
+msgid ""
+"Duyurular şimdilik yalnızca sitede görünür; öğrencilere e-posta gönderilmez."
+msgstr "For now, announcements only appear on the site; no email is sent to students."
+
+#| msgid "Okul yönetiminde"
+msgid "Duyuru yönetimi"
+msgstr "Manage announcements"
+
+msgid ""
+"Öğrenciler yayındaki duyuruları ana sayfada ve Tüm duyurular sayfasında "
+"görür. Sabitlenen en üstte durur."
+msgstr "Students see live announcements on the home page and on All announcements. Pinned ones stay on top."
+
+#, python-format
+#| msgid "Planlandı"
+msgid "Planlandı · %(when)s"
+msgstr "Scheduled · %(when)s"
+
+msgid "Sabitlemeyi kaldır"
+msgstr "Unpin"
+
+#| msgid "Sabitlendi"
+msgid "Sabitle"
+msgstr "Pin"
+
+#| msgid "Arşivde"
+msgid "Arşivden çıkar"
+msgstr "Unarchive"
+
+#| msgid "Arşivde"
+msgid "Arşivle"
+msgstr "Archive"
+
+msgid ""
+"Bu duyuru kalıcı olarak silinsin mi? Bunun yerine arşivlemeyi düşünebilirsin."
+msgstr "Delete this announcement permanently? You could archive it instead."
+
+msgid "İlk duyuruyu yayımla; öğrenciler ana sayfada görecek."
+msgstr "Publish the first announcement; students will see it on the home page."
+
+msgid "Panelde yapılan her şey"
+msgstr "Everything done in the panel"
+
+msgid "Kayıtlar değiştirilemez ve silinemez. Öğrenciler bu sayfayı görmez."
+msgstr "Entries can't be changed or deleted. Students can't see this page."
+
+#| msgid "İşletme"
+msgid "İşlem"
+msgstr "Action"
+
+#| msgid "Tüm türler"
+msgid "Tüm işlemler"
+msgstr "All actions"
+
+msgid "Kişi"
+msgstr "Person"
+
+msgid "Herkes"
+msgstr "Everyone"
+
+msgid "Uygula"
+msgstr "Apply"
+
+msgid "Sayfalar"
+msgstr "Pages"
+
+msgid "Önceki"
+msgstr "Previous"
+
+#, python-format
+msgid "Sayfa %(n)s / %(total)s"
+msgstr "Page %(n)s of %(total)s"
+
+msgid "Sonraki"
+msgstr "Next"
+
+msgid "Kayıt yok"
+msgstr "No entries"
+
+msgid "Panelde işlem yapıldıkça burada görünür."
+msgstr "Actions taken in the panel will appear here."
+
+#, python-format
+#| msgid "Bugün %(n)s paylaşım hakkın kaldı"
+#| msgid_plural "Bugün %(n)s paylaşım hakkın kaldı"
+msgid "Bugün %(n)s paylaşım yanıt bekliyor."
+msgid_plural "Bugün %(n)s paylaşım yanıt bekliyor."
+msgstr[0] "%(n)s post is waiting for a reply today."
+msgstr[1] "%(n)s posts are waiting for a reply today."
+
+#| msgid "Yanıt bekleyen paylaşım kalmadı. Güzel iş!"
+msgid "Yanıt bekleyen paylaşım yok. Güzel iş!"
+msgstr "No posts are waiting for a reply. Nice work!"
+
+msgid "Bekleyenleri yanıtla"
+msgstr "Reply to waiting posts"
+
+#| msgid "Yanıt bekleyen (Yeni)"
+msgid "Yanıt bekleyen"
+msgstr "Awaiting reply"
+
+#, python-format
+msgid "%(n)s günden uzun bekleyen"
+msgstr "Waiting more than %(n)s days"
+
+msgid "Ortalama ilk yanıt (30 gün)"
+msgstr "Average first reply (30 days)"
+
+#| msgid "Sonuçlananlar"
+msgid "Bu ay sonuçlanan"
+msgstr "Resolved this month"
+
+#, python-format
+msgid ""
+"Son 30 günde yanıtlanan %(b)s paylaşımın %(a)s tanesine %(n)s gün içinde ilk "
+"yanıt verildi."
+msgstr "Of %(b)s posts answered in the last 30 days, %(a)s got a first reply within %(n)s days."
+
+msgid "Hedef süre, Birliğin yanıt süresi sözü belirlenince güncellenecek."
+msgstr "The target will be updated once the Union sets its response-time promise."
+
+msgid "Son 8 hafta"
+msgstr "Last 8 weeks"
+
+msgid "Gelen"
+msgstr "Incoming"
+
+#| msgid "Sonuçlananlar"
+msgid "Sonuçlanan"
+msgstr "Resolved"
+
+msgid ""
+"Haftalara göre gelen ve sonuçlanan paylaşımlar. Ayrıntılar aşağıdaki tabloda."
+msgstr "Incoming and resolved posts by week. Details are in the table below."
+
+#| msgid "formda göster"
+msgid "Tablo olarak göster"
+msgstr "Show as table"
+
+msgid "Hafta"
+msgstr "Week"
+
+msgid "Türlere göre"
+msgstr "By type"
+
+msgid "Son 90 gün"
+msgstr "Last 90 days"
+
+#| msgid "sorun konuları"
+msgid "En çok sorun gelen konular"
+msgstr "Topics with the most issues"
+
+#| msgid "Son paylaşımların"
+msgid "Son 90 günde sorun paylaşılmadı."
+msgstr "No issues were posted in the last 90 days."
+
+#| msgid "En eski bekleyen"
+msgid "En uzun bekleyenler"
+msgstr "Waiting longest"
+
+#, python-format
+msgid "%(n)s gün"
+msgid_plural "%(n)s gün"
+msgstr[0] "%(n)s day"
+msgstr[1] "%(n)s days"
+
+#| msgid "Yanıt bekleyen yeni paylaşım"
+msgid "Yanıt bekleyen paylaşım yok."
+msgstr "No posts are waiting for a reply."
+
+#| msgid "işlem"
+msgid "Son işlemler"
+msgstr "Recent activity"
+
+#, python-format
+msgid "%(ago)s önce"
+msgstr "%(ago)s ago"
+
+msgid "Henüz işlem yapılmadı."
+msgstr "No actions yet."
+
+#| msgid "etkinlik"
+msgid "Yeni etkinlik"
+msgstr "New event"
+
+#| msgid "İlgili duyurular"
+msgid "Yayındaki duyurular"
+msgstr "Live announcements"
+
+msgid "Yönet"
+msgstr "Manage"
+
+#| msgid "Henüz duyuru yok"
+msgid "Yayında duyuru yok."
+msgstr "No live announcements."
+
+msgid "Gelen paylaşımlar"
+msgstr "Incoming posts"
+
+msgid "Rehberlik servisine aktarıldı"
+msgstr "Referred to the counselling service"
+
+msgid "Öğrenci yardım etmek istiyor"
+msgstr "Student wants to help"
+
+msgid "Yalnızca Birlik görür; paylaşmayın."
+msgstr "Only the Union sees this; don't share it."
+
+msgid ""
+"Uygun bulunan sponsorluk önerileri KoçBenefits'teki sponsorluk sürecine elle "
+"aktarılır."
+msgstr "Suitable sponsorship ideas are moved to the KoçBenefits sponsorship process by hand."
+
+msgid "Öğrenci yanıtları “Öğrenci Birliği” adıyla görür."
+msgstr "Students see replies as coming from the “Student Union”."
+
+msgid "Öğrenci"
+msgstr "Student"
+
+msgid ""
+"Öğrenci adının Birliğe görünmemesini seçti. Kimlik yalnızca ciddi bir "
+"güvenlik durumunda site yöneticisi tarafından açılabilir."
+msgstr "The student chose to hide their name from the Union. Their identity can only be revealed by the site administrator in a serious safety situation."
+
+msgid "Yanıtla ve durumu güncelle"
+msgstr "Reply and update status"
+
+msgid "Hazır yanıtlar:"
+msgstr "Quick replies:"
+
+msgid ""
+"Paylaşımın için teşekkürler. Konuyu inceliyoruz; gelişme olduğunda buradan "
+"haber vereceğiz."
+msgstr "Thanks for your post. We're looking into it and will update you here when there's news."
+
+#| msgid "İnceleniyor"
+msgid "İnceliyoruz"
+msgstr "Looking into it"
+
+#| msgid ""
+#| "Birlik konuyu okul yönetimine iletti; oradan gelecek yanıtı bekliyor."
+msgid ""
+"Konuyu okul yönetimine ilettik. Yanıt geldiğinde seni bilgilendireceğiz."
+msgstr "We've passed this to the school administration and will let you know when they reply."
+
+#| msgid "Okul yönetimine iletildi"
+msgid "Yönetime ilettik"
+msgstr "Sent to admin"
+
+msgid ""
+"Teşekkürler! Konu çözüldü. Başka bir sorun olursa yeniden paylaşabilirsin."
+msgstr "Thanks! This has been resolved. If anything else comes up, post again."
+
+msgid "Çözüldü"
+msgstr "Resolved"
+
+msgid ""
+"Bu konu Öğrenci Birliğinin karar verebileceği bir konu değil. Görüşünü okul "
+"yönetimiyle yaptığımız toplantıda gündeme getireceğiz."
+msgstr "This isn't something the Student Union can decide. We'll raise your view in our meeting with the school administration."
+
+msgid "Yetkimiz dışında"
+msgstr "Outside our remit"
+
+msgid "Gerekçe"
+msgstr "Reason"
+
+msgid "Öğrenciye açıklama"
+msgstr "Note to the student"
+
+msgid "Kaydet ve öğrenciye bildir"
+msgstr "Save and notify the student"
+
+msgid "Öğrenci okul e-postasına bir bildirim alır."
+msgstr "The student gets an email at their school address."
+
+msgid "Öğrenci bu paylaşımı geri çekti; artık güncellenemez."
+msgstr "The student withdrew this post; it can no longer be updated."
+
+msgid "Takvime ekle"
+msgstr "Add to calendar"
+
+msgid ""
+"Öneri kabul edildiyse etkinlik olarak takvime ekle. Öneri “Tamamlandı” olur, "
+"öğrenciye bildirim gider ve etkinlikte “bir öğrenci önerisiyle düzenlendi” "
+"yazar."
+msgstr "If the idea was accepted, add it to the calendar as an event. The idea becomes “Done”, the student is notified and the event shows it came from a student."
+
+msgid "Etkinlik bilgilerini gir"
+msgstr "Enter event details"
+
+msgid "Takvime ekle ve bildir"
+msgstr "Add to calendar and notify"
+
+msgid "Etkinlik önerilerini takvime yalnızca Birlik yöneticisi ekleyebilir."
+msgstr "Only a Union admin can add event ideas to the calendar."
+
+msgid "Hassas içerik mi?"
+msgstr "Sensitive content?"
+
+msgid ""
+"Bu paylaşım rehberlik servisine aktarıldı. Birlik bu konuyu kendi başına ele "
+"almaz."
+msgstr "This post was referred to the counselling service. The Union doesn't handle it on its own."
+
+msgid ""
+"Zorbalık, taciz, kendine zarar verme ya da bir öğrencinin güvenliğiyle "
+"ilgili içerikleri Birlik kendi başına ele almaz; okulun rehberlik servisine "
+"aktarır."
+msgstr "The Union doesn't handle bullying, harassment, self-harm or anything about a student's safety on its own; it refers it to the school counselling service."
+
+msgid ""
+"Bu paylaşımı rehberlik servisine aktarıldı olarak işaretlemek istiyor musun? "
+"Bu işlem kayda geçer."
+msgstr "Mark this post as referred to the counselling service? This action is logged."
+
+msgid "Rehberlik servisine aktar"
+msgstr "Refer to counselling"
+
+msgid "Yalnızca Birlik üyeleri görür."
+msgstr "Only Union members can see this."
+
+#, python-format
+msgid "Öğrenci Birliği “%(title)s” başlıklı paylaşımını güncelledi."
+msgstr "The Student Union updated your post “%(title)s”."
+
+msgid "Durum"
+msgstr "Status"
+
+msgid "Birliğin notu"
+msgstr "Note from the Union"
+
+msgid "Paylaşımının tüm geçmişini buradan görebilirsin:"
+msgstr "You can see the full history of your post here:"
+
+#, python-format
+msgid "Paylaşımına yeni bir not: %(title)s"
+msgstr "New note on your post: %(title)s"
+
+#, python-format
+msgid "Paylaşımının durumu: %(status)s · %(title)s"
+msgstr "Your post is now %(status)s · %(title)s"
+
+#| msgid "Etkinliği anlat"
+msgid "Etkinliği düzenle"
+msgstr "Edit event"
+
+msgid "Öğrencilerin takviminde görünür."
+msgstr "Shown on students' calendar."
+
+#| msgid "Bu etkinlik senin önerindi!"
+msgid "Bu etkinlik bir öğrenci önerisinden doğdu"
+msgstr "This event came from a student's idea"
+
+#| msgid "Önerini anlat"
+msgid "Öneriyi aç"
+msgstr "Open the idea"
+
+msgid "Unutma"
+msgstr "Remember"
+
+msgid ""
+"Bir öğrenci önerisini takvime eklemek için öneriyi Paylaşımlar'dan aç ve "
+"“Takvime ekle”yi kullan; öğrenciye bildirim gider."
+msgstr "To add a student's idea to the calendar, open it from Posts and use “Add to calendar”; the student is notified."
+
+msgid "Yer ve saat net olsun; öğrenciler telefondan bakıyor."
+msgstr "Make the place and time clear; students check on their phones."
+
+#| msgid "Etkinlik önerisi"
+msgid "Etkinlik yönetimi"
+msgstr "Manage events"
+
+msgid ""
+"Öğrenciler etkinlikleri Takvim sayfasında görür. Öğrenci önerisinden "
+"doğanlar yıldızla işaretlenir."
+msgstr "Students see events on the Calendar page. Ones that came from a student's idea are starred."
+
+#| msgid "Yaklaşan etkinlikler"
+msgid "Yaklaşan"
+msgstr "Upcoming"
+
+#| msgid "Geçmiş etkinlik"
+msgid "Geçmiş etkinlik yok."
+msgstr "No past events."
+
+msgid "Öğrencilerden gelen sorun ve öneriler. Her paylaşım bir yanıt almalı."
+msgstr "Issues and ideas from students. Every post should get a reply."
+
+msgid "Başlık ya da metinde ara"
+msgstr "Search titles and text"
+
+msgid "Ara"
+msgstr "Search"
+
+msgid "Tür"
+msgstr "Type"
+
+msgid "Tüm türler"
+msgstr "All types"
+
+msgid "Tüm konular"
+msgstr "All topics"
+
+#| msgid "açıklama"
+msgid "Sıralama"
+msgstr "Sort"
+
+#| msgid "Önceki ay"
+msgid "Önce en yeni"
+msgstr "Newest first"
+
+#| msgid "En eski bekleyen"
+msgid "Önce en uzun bekleyen"
+msgstr "Longest waiting first"
+
+msgid "Paylaşım"
+msgstr "Post"
+
+msgid "Gönderen"
+msgstr "Sender"
+
+msgid "Bekleme"
+msgstr "Waiting"
+
+msgid "Rehberlik"
+msgstr "Counselling"
+
+#, python-format
+msgid "%(n)s günden uzun süredir yanıt bekliyor"
+msgstr "Waiting for a reply for more than %(n)s days"
+
+msgid "Bu filtrelere uyan paylaşım yok"
+msgstr "No posts match these filters"
+
+msgid "Yanıt bekleyen paylaşım kalmadı. Güzel iş!"
+msgstr "No posts are waiting for a reply. Nice work!"
+
+msgid "Filtreleri değiştirip yeniden dene."
+msgstr "Change the filters and try again."
+
+#| msgid "Öğrenci Birliği"
+msgid "Öğrenci Birliği ekibi"
+msgstr "Student Union team"
+
+#, python-format
+msgid "Panelde %(n)s kişi var."
+msgid_plural "Panelde %(n)s kişi var."
+msgstr[0] "There is %(n)s person in the panel."
+msgstr[1] "There are %(n)s people in the panel."
+
+#, python-format
+msgid "%(n)s kişi Birlik yöneticisi."
+msgid_plural "%(n)s kişi Birlik yöneticisi."
+msgstr[0] "%(n)s is a Union admin."
+msgstr[1] "%(n)s are Union admins."
+
+msgid "Yanıt (30 gün)"
+msgstr "Replies (30 days)"
+
+#| msgid "işlem"
+msgid "Son işlem"
+msgstr "Last action"
+
+msgid "Panelde henüz kimse yok"
+msgstr "No one is in the panel yet"
+
+msgid ""
+"Birliğe yeni üye eklemek ya da rol değiştirmek için site yöneticisine "
+"başvur. Roller yönetim panelindeki gruplarla verilir."
+msgstr "To add a member or change a role, contact the site administrator. Roles are given through groups in the admin site."
+
+msgid "Yeni durum"
+msgstr "New status"
+
+msgid "Öğrenciye bir açıklama yaz. Durum değişikliği açıklamasız gönderilemez."
+msgstr "Write a note to the student. A status change can't be sent without one."
+
+msgid "Durumu değiştirme, yalnızca not ekle"
+msgstr "Keep status, just add a note"
+
+msgid ""
+"Öğrenci bunu paylaşımının sayfasında görecek ve e-postayla haberdar olacak."
+msgstr "The student will see this on their post's page and get an email."
+
+msgid "Gerekçe yazmadan reddedemezsin."
+msgstr "You can't decline without giving a reason."
+
+msgid "Etkinlik adı"
+msgstr "Event name"
+
+msgid "Bitiş"
+msgstr "End"
+
+msgid "Boş bırakılırsa öğrenciye “Önerin takvime alındı” yazılır."
+msgstr "If left empty, the student sees “Your idea is on the calendar”."
+
+#| msgid "metin"
+msgid "Metin"
+msgstr "Text"
+
+#| msgid "yayın zamanı"
+msgid "Yayın zamanı"
+msgstr "Publish time"
+
+#| msgid "bağlı etkinlik"
+msgid "Bağlı etkinlik"
+msgstr "Linked event"
+
+#| msgid "İleri bir zaman seçilirse duyuru o an yayımlanır."
+msgid ""
+"Şimdiki zaman bırakılırsa hemen yayımlanır; ileri bir zaman seçilirse o an "
+"yayımlanır."
+msgstr "Leave the current time to publish now; pick a future time to schedule it."
+
+msgid "Yok"
+msgstr "None"
+
+#| msgid "Bu etkinlikle ilgili duyuru yok."
+msgid "Bu etkinlik için duyuru da yayımla"
+msgstr "Also publish an announcement for this event"
+
+msgid "Duyuru etkinliğe bağlanır; öğrenciler ana sayfadan etkinliğe geçebilir."
+msgstr "The announcement is linked to the event; students can jump to it from the home page."
+
+msgid "Durum değiştirdi"
+msgstr "Changed status"
+
+msgid "Not ekledi"
+msgstr "Added a note"
+
+msgid "Takvime dönüştürdü"
+msgstr "Added to calendar"
+
+msgid "Rehberlik servisine aktardı"
+msgstr "Referred to counselling"
+
+msgid "Duyuru yayımladı"
+msgstr "Published an announcement"
+
+#| msgid "Duyuru listesi"
+msgid "Duyuruyu düzenledi"
+msgstr "Edited an announcement"
+
+#| msgid "Duyuru listesi"
+msgid "Duyuruyu sildi"
+msgstr "Deleted an announcement"
+
+#| msgid "Etkinlik adı"
+msgid "Etkinlik ekledi"
+msgstr "Added an event"
+
+#| msgid "Etkinliği anlat"
+msgid "Etkinliği düzenledi"
+msgstr "Edited an event"
+
+#| msgid "Etkinliği anlat"
+msgid "Etkinliği sildi"
+msgstr "Deleted an event"
+
+msgid "yapan"
+msgstr "by"
+
+msgid "işlem"
+msgstr "action"
+
+msgid "ayrıntı"
+msgstr "detail"
+
+msgid "zaman"
+msgstr "time"
+
+msgid "işlem kaydı"
+msgstr "activity entry"
+
+msgid "işlem kayıtları"
+msgstr "activity log"
+
+#, python-format
+msgid "%(n)s saat"
+msgstr "%(n)s h"
+
+#| msgid "Açıklama"
+msgid "Açık"
+msgstr "Open"
+
+msgid "Okul yönetiminde"
+msgstr "With the administration"
+
+msgid "Güncelleme kaydedilmedi; formu kontrol et."
+msgstr "The update wasn't saved; check the form."
+
+msgid "Kaydedildi. Öğrenciye e-postayla bildirildi."
+msgstr "Saved. The student was notified by email."
+
+msgid "Bu paylaşım takvime dönüştürülemez."
+msgstr "This post can't be added to the calendar."
+
+msgid "Etkinlik eklenmedi; formu kontrol et."
+msgstr "The event wasn't added; check the form."
+
+msgid "Önerin takvime alındı! Ayrıntılar etkinlik sayfasında."
+msgstr "Your idea is on the calendar! Details are on the event page."
+
+msgid "Etkinlik takvime eklendi ve öğrenciye bildirildi."
+msgstr "The event was added to the calendar and the student was notified."
+
+msgid ""
+"Rehberlik servisine aktarıldı olarak işaretlendi. Rehberlik servisiyle bugün "
+"iletişime geç."
+msgstr "Marked as referred to counselling. Contact the counselling service today."
+
+#, python-format
+msgid "Duyuru planlandı; %(when)s tarihinde yayımlanacak."
+msgstr "Announcement scheduled; it will go live on %(when)s."
+
+msgid "Duyuru kaydedildi ve yayında."
+msgstr "Announcement saved and live."
+
+#| msgid "Duyuru listesi"
+msgid "Duyuru silindi."
+msgstr "Announcement deleted."
+
+#| msgid "Etkinlik takvimi"
+msgid "Etkinlik kaydedildi."
+msgstr "Event saved."
+
+#| msgid "Etkinlik takvimi"
+msgid "Etkinlik takvimden silindi."
+msgstr "Event removed from the calendar."
+
+#~| msgid "Bugün"
+#~ msgid "gün"
+#~ msgstr "days"
+
+#~| msgid "Açıklama"
+#~ msgid "Açık olanlar"
+#~ msgstr "Open"
+
+#~| msgid "Tüm duyurular"
+#~ msgid "Tüm durumlar"
+#~ msgstr "All statuses"
+
+#~ msgid "Hesabın hazır."
+#~ msgstr "Your account is ready."
+
+#~ msgid ""
+#~ "Paylaşım formu, Paylaşımlarım, duyurular ve takvim sırayla bu sayfaya "
+#~ "gelecek."
+#~ msgstr ""
+#~ "The share form, My posts, announcements and the calendar will arrive on "
+#~ "this page one by one."
+
+#~ msgid "Sorun, etkinlik ya da sponsorluk önerisi gönder."
+#~ msgstr "Send an issue, an event idea or a sponsorship idea."

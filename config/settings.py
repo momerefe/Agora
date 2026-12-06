@@ -42,6 +42,9 @@ INSTALLED_APPS = [
     "allauth.account",
     "accounts",
     "core",
+    "submissions",
+    "board",
+    "union",
 ]
 
 MIDDLEWARE = [
@@ -147,8 +150,18 @@ STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-MEDIA_URL = "media/"
+# Yüklenen dosyalar (paylaşım fotoğrafları). Herkese açık bir adresten sunulmaz;
+# yalnızca yetkili kullanıcıya submissions.views.photo üzerinden gönderilir.
 MEDIA_ROOT = BASE_DIR / "media"
+MEDIA_URL = "/media-yok/"
+FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
+DATA_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024
+
+# Bir öğrencinin bir günde gönderebileceği paylaşım sayısı
+SUBMISSIONS_DAILY_LIMIT = 3
+
+# Birlik panelinde "uzun bekleyen" sayılan süre (gün). Yanıt süresi sözü belirlenince güncellenir.
+UNION_RESPONSE_TARGET_DAYS = 3
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
