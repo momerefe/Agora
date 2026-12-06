@@ -1,5 +1,9 @@
-"""Arayüz yardımcıları: simgeler."""
+"""Arayüz yardımcıları: simgeler ve sürümlü statik dosya adresleri."""
+import os
+
 from django import template
+from django.contrib.staticfiles import finders
+from django.templatetags.static import static
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
 
@@ -48,3 +52,34 @@ def icon(name, size=20, cls=""):
         '<svg class="i {}" width="{}" height="{}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{}</svg>',
         cls, size, size, mark_safe(path),
     )
+
+
+@register.simple_tag
+def vstatic(path):
+    """Statik dosya adresi + değişiklik zamanı (?v=...).
+
+    Dosya değiştiğinde adres de değişir; tarayıcı önbellekteki eski stil ya da
+    betiği kullanmaz, yeni sürümü kendiliğinden indirir.
+    """
+    url = static(path)
+    found = finders.find(path)
+    if found:
+        try:
+            url += f"?v={int(os.path.getmtime(found))}"
+        except OSError:
+            pass
+    return url
+
+
+@register.filter
+def notice_label(label):
+    """Etkinlik bildirimindeki Türkçe satır etiketinin arayüz dilindeki karşılığı."""
+    from django.utils.translation import gettext as _
+
+    return {
+        "Yeni tarih": _("Yeni tarih"),
+        "Eski tarih": _("Eski tarih"),
+        "Planlanan tarih": _("Planlanan tarih"),
+        "Yer": _("Yer"),
+        "Neden": _("Neden"),
+    }.get(label, label)

@@ -1,4 +1,4 @@
-{% load static i18n %}<!doctype html>
+{% load static i18n ui %}<!doctype html>
 {% get_current_language as LANG %}
 <html lang="{{ LANG }}">
 <head>
@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voice of Students · {% translate "Lise Öğrenci Birliği" %}</title>
 <meta name="description" content="{% translate 'Okulda değişmesini istediğin her şeyi doğrudan Öğrenci Birliğine ilet.' %}">
-<link rel="stylesheet" href="{% static 'css/landing.css' %}">
+<link rel="stylesheet" href="{% vstatic 'css/landing.css' %}">
 </head>
 <body>
 {% comment %}Kaynak tasarım: prototip/giris.html{% endcomment %}
@@ -23,7 +23,7 @@
 </header>
 
 {% if messages %}
-<div class="flash" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>
+<div class="flash" role="status">{% for message in messages %}<p><span>{{ message }}</span><button type="button" class="flash-x" aria-label="{% translate 'Kapat' %}">×</button></p>{% endfor %}</div>
 {% endif %}
 
 <!-- ============ KAYDIRMALI HİKÂYE ============ -->
@@ -191,6 +191,6 @@
 
 <footer><span>Voice of Students · {% translate "Lise Öğrenci Birliği" %}</span><a href="{% url 'core:privacy' %}">{% translate "Aydınlatma metni" %}</a></footer>
 
-<script src="{% static 'js/landing.js' %}"></script>
+<script src="{% vstatic 'js/landing.js' %}"></script>
 </body>
 </html>

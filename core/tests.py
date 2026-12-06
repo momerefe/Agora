@@ -86,3 +86,22 @@ def test_expired_form_page_ignores_foreign_referer():
     response = client.post("/hesap/login/", {}, HTTP_REFERER="https://kotu-site.example/")
     assert response.status_code == 403
     assert 'href="/"' in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_logout_notice_can_be_dismissed(client):
+    user = get_user_model().objects.create_user("deniz@stu.koc.k12.tr", "x-guclu-sifre-1", full_name="Deniz Yılmaz")
+    client.force_login(user)
+    html = client.post("/hesap/logout/", follow=True).content.decode()
+    assert '<div class="flash"' in html and 'class="flash-x"' in html
+    # Bildirim bir kez gösterilir; sayfa yenilenince yoktur
+    assert 'class="flash-x"' not in client.get("/").content.decode()
+
+
+@pytest.mark.django_db
+def test_static_assets_are_versioned(client):
+    """Stil ve betik adresleri dosya değişince değişir; tarayıcı eski kopyayı kullanmaz."""
+    import re
+    html = client.get("/").content.decode()
+    assert re.search(r"/static/js/landing\.js\?v=\d+", html)
+    assert re.search(r"/static/css/landing\.css\?v=\d+", html)

@@ -1,3 +1,20 @@
+/* Bildirimler (ör. "Çıkış yaptınız"): × ile hemen, değilse birkaç saniye sonra kapanır.
+   Sayfanın geri kalanından bağımsız çalışsın diye en başta ve ayrı bir blokta. */
+(function () {
+  function close(p) {
+    if (!p || p.classList.contains('out')) return;
+    p.classList.add('out');
+    setTimeout(function () { p.remove(); }, 300);
+  }
+  document.addEventListener('click', function (e) {
+    var x = e.target.closest && e.target.closest('.flash-x');
+    if (x) close(x.closest('p'));
+  });
+  document.querySelectorAll('.flash p').forEach(function (p, i) {
+    setTimeout(function () { close(p); }, 4500 + i * 500);
+  });
+})();
+
 /* Açılış sayfası: kaydırmalı 3D hikâye ve giriş/kayıt kartı. Kaynak: prototip/giris.html */
 
 /* ================= KAYDIRMALI 3D HİKÂYE ================= */
@@ -230,3 +247,4 @@ if (card && card.dataset.focus){
   document.documentElement.style.scrollBehavior = '';
   card.querySelector('[aria-invalid="true"]')?.focus({preventScroll:true});
 }
+

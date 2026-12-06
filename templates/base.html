@@ -15,7 +15,7 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="{% static 'css/site.css' %}">
+<link rel="stylesheet" href="{% vstatic 'css/site.css' %}">
 {% block head %}{% endblock %}
 </head>
 {% with url_name=request.resolver_match.url_name ns=request.resolver_match.namespace %}
@@ -73,7 +73,7 @@
   {% if IS_UNION %}<a href="{% url 'union:dashboard' %}"{% if ns == 'union' %} aria-current="page"{% endif %}><span class="bn-ic">{% icon "inbox" 22 %}{% if UNION_NEW_COUNT %}<span class="badge">{{ UNION_NEW_COUNT }}</span>{% endif %}</span>{% translate "Birlik" %}</a>{% endif %}
 </nav>
 {% endif %}
-<script src="{% static 'js/site.js' %}" defer></script>
+<script src="{% vstatic 'js/site.js' %}" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 {% endwith %}
