@@ -17,7 +17,9 @@ from board.models import Announcement, Event
 from submissions.models import CLOSED, KIND_INFO, Kind, Status, Submission, SubmissionUpdate, Topic
 
 from . import notify
-from .forms import AnnouncementForm, EventForm, EventFromIdeaForm, StatusForm, can_convert_to_event
+from .forms import (
+    AnnouncementForm, EventDeleteForm, EventForm, EventFromIdeaForm, EventPostponeForm, StatusForm, can_convert_to_event,
+)
 from .models import AuditEntry, log
 from .permissions import is_union_admin, union_admin_required, union_required
 
@@ -389,8 +391,12 @@ def announcement_action(request, pk, action):
 @union_admin_required
 def events(request):
     upcoming = list(Event.objects.upcoming().select_related("source_submission").annotate(ann=Count("announcements")))
-    past = Event.objects.exclude(pk__in=[e.pk for e in upcoming]).order_by("-starts_at").annotate(ann=Count("announcements"))[:20]
-    return render(request, "union/events.html", _panel(request, "events", upcoming=upcoming, past=past))
+    tbd = list(Event.objects.date_tbd().annotate(ann=Count("announcements")))
+    past = (
+        Event.objects.filter(date_tbd=False).exclude(pk__in=[e.pk for e in upcoming])
+        .order_by("-starts_at").annotate(ann=Count("announcements"))[:20]
+    )
+    return render(request, "union/events.html", _panel(request, "events", upcoming=upcoming, tbd=tbd, past=past))
 
 
 @union_admin_required
@@ -415,11 +421,132 @@ def event_edit(request, pk=None):
     return render(request, "union/event_form.html", _panel(request, "events", form=form, instance=instance))
 
 
+def _tr_when(dt):
+    """Duyurularda kullanılan Türkçe tarih: 13 Aralık Pazar, 14:00"""
+    from django.utils import dateformat, translation
+
+    with translation.override("tr"):
+        return dateformat.format(timezone.localtime(dt), "j F l, H:i")
+
+
+def _notice_body(*lines):
+    """Bildirim metni: boş olmayan satırlar alt alta ("Etiket: değer")."""
+    return "\n".join(line for line in lines if line)
+
+
+def _cancellation_text(event, reason):
+    """İptal bildirimi: (başlık, metin). Birlik içeriği gibi Türkçe saklanır."""
+    if event.date_tbd:
+        # Ertelenmiş ve yeni tarihi belli olmayan etkinlik: eski tarihi "planlanan" diye yazmayalım.
+        body = _notice_body("Ertelenmişti; yeni bir tarihte de yapılmayacak.", reason and f"Neden: {reason}")
+    else:
+        body = _notice_body(f"Planlanan tarih: {_tr_when(event.starts_at)}", f"Yer: {event.location}", reason and f"Neden: {reason}")
+    return event.title[:120], body
+
+
 @union_admin_required
-@require_POST
 def event_delete(request, pk):
-    e = get_object_or_404(Event, pk=pk)
-    log(request.user, AuditEntry.Action.EVENT_DELETE, e.source_submission, e.title)
-    e.delete()
-    messages.success(request, _("Etkinlik takvimden silindi."))
-    return redirect("union:events")
+    """Silme onayı. Yaklaşan etkinlik silinirse öğrencilere iptal duyurusu yayımlanır,
+    etkinliğe bağlı eski duyurular arşive alınır ve etkinlik bir öğrenci önerisinden
+    doğduysa öneren öğrenciye bildirilir."""
+    event = get_object_or_404(Event.objects.select_related("source_submission__author"), pk=pk)
+    upcoming = not event.is_past
+    form = EventDeleteForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        reason = form.cleaned_data["reason"].strip()
+        announce = upcoming and form.cleaned_data["announce"]
+        source = event.source_submission
+        with transaction.atomic():
+            details = [event.title]
+            if upcoming:
+                archived = event.announcements.filter(is_archived=False).update(is_archived=True, is_pinned=False)
+                if archived:
+                    details.append(f"{archived} bağlı duyuru arşive alındı")
+            if announce:
+                title, body = _cancellation_text(event, reason)
+                Announcement.objects.create(title=title, body=body, kind=Announcement.Kind.CANCELLED, created_by=request.user)
+                details.append("iptal duyurusu yayımlandı")
+                log(request.user, AuditEntry.Action.ANN_CREATE, None, f"İptal edildi: {title}")
+            update = None
+            if upcoming and source:
+                note = f"Önerinden doğan “{event.title}” etkinliği iptal edildi." + (f" Neden: {reason}" if reason else "")
+                update = source.record(source.status, note, actor=request.user)
+            log(request.user, AuditEntry.Action.EVENT_DELETE, source, " · ".join(details))
+            event.delete()
+        if update:
+            notify.status_changed(request, source, update, changed=False)
+        if announce:
+            messages.success(request, _("Etkinlik silindi ve öğrencilere iptal duyurusu yayımlandı."))
+        else:
+            messages.success(request, _("Etkinlik takvimden silindi."))
+        return redirect("union:events")
+    return render(request, "union/event_delete.html", _panel(request, "events", event=event, upcoming=upcoming, form=form))
+
+
+def _postpone_text(event, old_start, was_tbd, reason):
+    """Erteleme bildirimi: (tür, başlık, metin). Türkçe saklanır."""
+    new = "Daha sonra duyurulacak" if event.date_tbd else _tr_when(event.starts_at)
+    if was_tbd:
+        kind = Announcement.Kind.RESCHEDULED
+        body = _notice_body(f"Yeni tarih: {new}", f"Yer: {event.location}", reason and f"Neden: {reason}")
+    else:
+        kind = Announcement.Kind.POSTPONED
+        body = _notice_body(
+            f"Yeni tarih: {new}",
+            f"Eski tarih: {_tr_when(old_start)}",
+            not event.date_tbd and f"Yer: {event.location}",
+            reason and f"Neden: {reason}",
+        )
+    return kind, event.title[:120], body
+
+
+@union_admin_required
+def event_postpone(request, pk):
+    """Etkinliği ertele ya da tarihi belli olmayan ertelenmiş etkinliğe yeni tarih ver.
+    Bağlı eski duyurular arşive alınır, istenirse öğrencilere duyuru gider, etkinlik bir
+    öğrenci önerisinden doğduysa öneren öğrenciye bildirilir."""
+    event = get_object_or_404(Event.objects.select_related("source_submission__author"), pk=pk)
+    if event.is_past:
+        messages.error(request, _("Geçmiş bir etkinlik ertelenemez."))
+        return redirect("union:events")
+    form = EventPostponeForm(request.POST if request.method == "POST" else None, event=event)
+    if request.method == "POST" and form.is_valid():
+        data = form.cleaned_data
+        was_tbd, old_start, old_end = event.date_tbd, event.starts_at, event.ends_at
+        reason = data["reason"].strip()
+        source = event.source_submission
+        with transaction.atomic():
+            if not was_tbd:
+                event.postponed_from = old_start
+            if data["mode"] == EventPostponeForm.DATE:
+                new_start = data["starts_at"]
+                new_end = data["ends_at"] or (new_start + (old_end - old_start) if old_end else None)
+                event.starts_at, event.ends_at, event.date_tbd = new_start, new_end, False
+            else:
+                event.date_tbd = True
+            event.location = data["location"]
+            if reason:
+                event.status_note = reason
+            event.save()
+
+            details = [event.title, "yeni tarih: " + (_tr_when(event.starts_at) if not event.date_tbd else "belli değil")]
+            archived = event.announcements.filter(is_archived=False).update(is_archived=True, is_pinned=False)
+            if archived:
+                details.append(f"{archived} bağlı duyuru arşive alındı")
+            if data["announce"]:
+                kind, title, body = _postpone_text(event, old_start, was_tbd, reason)
+                Announcement.objects.create(title=title, body=body, kind=kind, event=event, created_by=request.user)
+                details.append("duyuru yayımlandı")
+                log(request.user, AuditEntry.Action.ANN_CREATE, None, ("Yeni tarih belli oldu: " if was_tbd else "Ertelendi: ") + title)
+            update = None
+            if source:
+                when = "Yeni tarih daha sonra duyurulacak." if event.date_tbd else f"Yeni tarih: {_tr_when(event.starts_at)}, {event.location}."
+                verb = "etkinliğinin yeni tarihi belli oldu" if was_tbd else "etkinliği ertelendi"
+                note = f"Önerinden doğan “{event.title}” {verb}. {when}" + (f" Neden: {reason}" if reason else "")
+                update = source.record(source.status, note, actor=request.user)
+            log(request.user, AuditEntry.Action.EVENT_POSTPONE, source, " · ".join(details))
+        if update:
+            notify.status_changed(request, source, update, changed=False)
+        messages.success(request, _("Etkinlik güncellendi.") + (" " + _("Öğrencilere duyuru yayımlandı.") if data["announce"] else ""))
+        return redirect("union:events")
+    return render(request, "union/event_postpone.html", _panel(request, "events", event=event, form=form))

@@ -16,6 +16,12 @@
   {% if upcoming %}<ul class="rows manage">{% for e in upcoming %}{% include "union/_event_row.html" %}{% endfor %}</ul>
   {% else %}<p class="muted pad">{% translate "Yaklaşan etkinlik yok." %}</p>{% endif %}
 </section>
+{% if tbd %}
+<section class="card panel-card" style="margin-top:18px">
+  <h2 class="group-title">{% translate "Ertelenen, tarihi belli olmayanlar" %} <span class="muted">({{ tbd|length }})</span></h2>
+  <ul class="rows manage">{% for e in tbd %}{% include "union/_event_row.html" %}{% endfor %}</ul>
+</section>
+{% endif %}
 <section class="card panel-card" style="margin-top:18px">
   <h2 class="group-title">{% translate "Geçmiş" %}</h2>
   {% if past %}<ul class="rows manage">{% for e in past %}{% include "union/_event_row.html" %}{% endfor %}</ul>

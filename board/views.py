@@ -70,6 +70,7 @@ def calendar_view(request):
             "is_current_month": (year, month) == (today.year, today.month),
             "month_events": [e for e in events if timezone.localdate(e.starts_at).month == month],
             "upcoming": Event.objects.upcoming()[:8],
+            "tbd": Event.objects.date_tbd(),
         },
     )
 

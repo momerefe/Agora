@@ -21,6 +21,7 @@ class AuditEntry(models.Model):
         EVENT_CREATE = "etk_ekle", _("Etkinlik ekledi")
         EVENT_UPDATE = "etk_duzen", _("Etkinliği düzenledi")
         EVENT_DELETE = "etk_sil", _("Etkinliği sildi")
+        EVENT_POSTPONE = "etk_ertele", _("Etkinliği erteledi")
 
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name=_("yapan"), null=True, on_delete=models.SET_NULL, related_name="+")
     action = models.CharField(_("işlem"), max_length=12, choices=Action.choices)

@@ -2,10 +2,11 @@
 {% comment %}Etkinlik satırı. Değişken: e (Event){% endcomment %}
 <li>
   <a class="ev-row{% if e.is_past %} past{% endif %}" href="{% url 'board:event' e.pk %}">
-    <span class="datebox{% if e.from_student_idea %} idea{% endif %}"><b>{{ e.starts_at|date:"j" }}</b><span>{{ e.starts_at|date:"M" }}</span></span>
+    {% if e.date_tbd %}<span class="datebox tbd"><b>?</b><span>{% translate "Tarih" %}</span></span>{% else %}<span class="datebox{% if e.from_student_idea %} idea{% endif %}"><b>{{ e.starts_at|date:"j" }}</b><span>{{ e.starts_at|date:"M" }}</span></span>{% endif %}
     <span style="min-width:0">
       <span class="ev-title">{{ e.title }}</span>
-      <span class="ev-meta">{{ e.starts_at|date:"l" }} · {{ e.starts_at|date:"H:i" }}{% if e.ends_at and not e.is_multiday %}–{{ e.ends_at|date:"H:i" }}{% endif %} · {{ e.location }}</span>
+      <span class="ev-meta">{% if e.date_tbd %}{% translate "Tarih belli değil" %}{% else %}{{ e.starts_at|date:"l" }} · {{ e.starts_at|date:"H:i" }}{% if e.ends_at and not e.is_multiday %}–{{ e.ends_at|date:"H:i" }}{% endif %}{% endif %} · {{ e.location }}</span>
+      {% if e.date_tbd %}<span class="postponed-note">{% icon "clock" 13 %}{% translate "Ertelendi · yeni tarih duyurulacak" %}</span>{% elif e.postponed_from %}<span class="postponed-note">{% icon "clock" 13 %}{% blocktranslate trimmed with when=e.postponed_from|date:"j F" %}Ertelendi · eski tarih: {{ when }}{% endblocktranslate %}</span>{% endif %}
       {% if e.from_student_idea %}<span class="idea-note">{% icon "star" 13 %}{% translate "Bir öğrenci önerisiyle düzenlendi" %}</span>{% endif %}
     </span>
     {% icon "arrow-right" 16 "go" %}

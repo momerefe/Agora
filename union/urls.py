@@ -22,4 +22,5 @@ urlpatterns = [
     path("etkinlikler/yeni/", views.event_edit, name="event_new"),
     path("etkinlikler/<int:pk>/", views.event_edit, name="event_edit"),
     path("etkinlikler/<int:pk>/sil/", views.event_delete, name="event_delete"),
+    path("etkinlikler/<int:pk>/ertele/", views.event_postpone, name="event_postpone"),
 ]

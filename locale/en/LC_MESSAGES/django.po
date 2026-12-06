@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 23:47+0300\n"
+"POT-Creation-Date: 2026-12-07 00:22+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,670 +17,1014 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: accounts/adapter.py:15
 #, python-format
 msgid "Yalnızca @%(domain)s ile biten okul e-postasıyla kayıt olunabilir."
 msgstr "You can only sign up with a school email ending in @%(domain)s."
 
+#: accounts/admin.py:18
 msgid "Kişisel bilgiler"
 msgstr "Personal details"
 
+#: accounts/admin.py:20
 msgid "Yetkiler"
 msgstr "Permissions"
 
+#: accounts/admin.py:24
 msgid ""
 "Birlik rolü vermek için hesabı “Birlik üyesi” ya da “Birlik yöneticisi” "
 "grubuna ekle. “Personel” ve “süper kullanıcı” yalnızca site yöneticisi "
 "içindir."
 msgstr "To give someone a Student Union role, add the account to the “Birlik üyesi” (member) or “Birlik yöneticisi” (admin) group. “Staff” and “superuser” are for the site administrator only."
 
+#: accounts/admin.py:29
 msgid "Tarihler"
 msgstr "Dates"
 
+#: accounts/apps.py:8
 msgid "Hesaplar"
 msgstr "Accounts"
 
+#: accounts/forms.py:17 templates/core/_auth_card.html:40
 msgid "Ad soyad"
 msgstr "Full name"
 
+#: accounts/forms.py:22 templates/core/_auth_card.html:50
+#: templates/core/home.html:78
 msgid "Sınıf"
 msgstr "Grade"
 
+#: accounts/forms.py:23 submissions/forms.py:77
+#: templates/core/_auth_card.html:52
 msgid "Seç…"
 msgstr "Choose…"
 
+#: accounts/forms.py:26
 msgid "Aydınlatma metnini okudum ve kabul ediyorum."
 msgstr "I have read and accept the privacy notice."
 
+#: accounts/forms.py:27
 msgid "Devam etmek için aydınlatma metnini onaylamalısın."
 msgstr "You need to accept the privacy notice to continue."
 
+#: accounts/forms.py:33
 msgid "Adını ve soyadını yaz."
 msgstr "Enter your first and last name."
 
+#: accounts/models.py:8 templates/core/landing.html:111
 msgid "Hazırlık"
 msgstr "Prep year"
 
+#: accounts/models.py:9
 msgid "9. sınıf"
 msgstr "Grade 9"
 
+#: accounts/models.py:10
 msgid "10. sınıf"
 msgstr "Grade 10"
 
+#: accounts/models.py:11
 msgid "11. sınıf"
 msgstr "Grade 11"
 
+#: accounts/models.py:12 templates/core/landing.html:109
 msgid "12. sınıf"
 msgstr "Grade 12"
 
+#: accounts/models.py:47
 msgid "e-posta"
 msgstr "email"
 
+#: accounts/models.py:48
 msgid "ad soyad"
 msgstr "full name"
 
+#: accounts/models.py:49
 msgid "sınıf"
 msgstr "grade"
 
+#: accounts/models.py:51
 msgid "aydınlatma metni onayı"
 msgstr "privacy notice consent"
 
+#: accounts/models.py:54
 msgid "Öğrencinin kayıt sırasında aydınlatma metnini onayladığı an."
 msgstr "When the student accepted the privacy notice during sign-up."
 
+#: accounts/models.py:64
 msgid "hesap"
 msgstr "account"
 
+#: accounts/models.py:65
 msgid "hesaplar"
 msgstr "accounts"
 
+#: board/admin.py:23
 msgid "öğrenci önerisi"
 msgstr "student idea"
 
+#: board/admin.py:38 submissions/models.py:126 submissions/models.py:228
 msgid "durum"
 msgstr "status"
 
+#: board/admin.py:41 templates/union/announcements.html:21
 msgid "Arşivde"
 msgstr "Archived"
 
+#: board/admin.py:42 templates/union/announcements.html:23
 msgid "Yayında"
 msgstr "Live"
 
+#: board/admin.py:42
 msgid "Planlandı"
 msgstr "Scheduled"
 
+#: board/apps.py:8
 msgid "Duyurular ve takvim"
 msgstr "Announcements and calendar"
 
+#: board/models.py:28
 msgid "etkinlik adı"
 msgstr "event name"
 
+#: board/models.py:29 submissions/models.py:120 submissions/models.py:229
 msgid "açıklama"
 msgstr "description"
 
+#: board/models.py:30
 msgid "yer"
 msgstr "location"
 
+#: board/models.py:31
 msgid "başlangıç"
 msgstr "starts"
 
+#: board/models.py:32
 msgid "bitiş"
 msgstr "ends"
 
+#: board/models.py:35
 msgid "kaynak öneri"
 msgstr "source idea"
 
+#: board/models.py:40
 msgid ""
 "Etkinlik bir öğrenci önerisinden doğduysa. Etkinlikte “bir öğrenci "
 "önerisiyle düzenlendi” notu görünür."
 msgstr "If the event came from a student's idea. The event then shows “organised from a student's idea”."
 
+#: board/models.py:44
+msgid "ertelenmeden önceki tarih"
+msgstr "date before postponement"
+
+#: board/models.py:46
+msgid "yeni tarih belli değil"
+msgstr "new date not set"
+
+#: board/models.py:46
+msgid "Ertelendi; yeni tarih daha sonra duyurulacak."
+msgstr "Postponed; the new date will be announced later."
+
+#: board/models.py:48
+msgid "erteleme nedeni"
+msgstr "postponement reason"
+
+#: board/models.py:57
 msgid "etkinlik"
 msgstr "event"
 
+#: board/models.py:58
 msgid "etkinlikler"
 msgstr "events"
 
+#: board/models.py:66 union/forms.py:82 union/forms.py:223
 msgid "Bitiş, başlangıçtan sonra olmalı."
 msgstr "The end must be after the start."
 
+#: board/models.py:100 templates/core/landing.html:119
+msgid "Duyuru"
+msgstr "Announcement"
+
+#: board/models.py:101
+#| msgid "İptal nedeni"
+msgid "İptal edildi"
+msgstr "Cancelled"
+
+#: board/models.py:102 templates/board/calendar.html:29
+#: templates/board/calendar.html:42
+msgid "Ertelendi"
+msgstr "Postponed"
+
+#: board/models.py:103 union/forms.py:187 union/forms.py:210
+msgid "Yeni tarih belli"
+msgstr "New date known"
+
+#: board/models.py:109 submissions/models.py:119
 msgid "başlık"
 msgstr "title"
 
+#: board/models.py:110
 msgid "metin"
 msgstr "text"
 
-msgid "yayın zamanı"
-msgstr "publish time"
-
-msgid "İleri bir zaman seçilirse duyuru o an yayımlanır."
-msgstr "If you pick a future time, the announcement goes live then."
-
-msgid "en üste sabitle"
-msgstr "pin to top"
-
-msgid "arşivde"
-msgstr "archived"
-
-msgid "bağlı etkinlik"
-msgstr "linked event"
-
-msgid "duyuru"
-msgstr "announcement"
-
-msgid "duyurular"
-msgstr "announcements"
-
-msgid "gönderen"
-msgstr "sender"
-
-msgid "Gizli gönderen"
-msgstr "Anonymous sender"
-
-msgid "Paylaşımlar"
-msgstr "Posts"
-
-msgid "Örn. Öğle arası kantin sırası çok uzun"
-msgstr "E.g. The canteen line at lunch is too long"
-
-msgid "Ne zaman, nerede oluyor? Bir çözüm önerin varsa onu da yaz."
-msgstr "When and where does it happen? If you have a fix in mind, add it too."
-
-msgid "Örn. Bahar şenliğinde açık hava sineması"
-msgstr "E.g. Open-air cinema at the spring festival"
-
-msgid "Nasıl bir etkinlik? Neden iyi bir fikir?"
-msgstr "What kind of event? Why is it a good idea?"
-
-msgid "Örn. Okulun yakınındaki kafe sponsor olabilir"
-msgstr "E.g. The café near school could be a sponsor"
-
-msgid "Bu işletme Birliğe nasıl destek olabilir?"
-msgstr "How could this business support the Union?"
-
-msgid "Kısaca konusu"
-msgstr "What it's about, briefly"
-
-msgid "Fikrini ya da talebini anlat."
-msgstr "Describe your idea or request."
-
-msgid "Ne oluyor?"
-msgstr "What's happening?"
-
-msgid "Etkinliği anlat"
-msgstr "Describe the event"
-
-msgid "Önerini anlat"
-msgstr "Describe your idea"
-
-msgid "Açıklama"
-msgstr "Description"
-
-msgid "Başlık"
-msgstr "Title"
-
-msgid "Adım Birliğe görünmesin"
-msgstr "Hide my name from the Union"
-
-msgid "Konu"
-msgstr "Topic"
-
-msgid "Fotoğraf"
-msgstr "Photo"
-
-msgid "Ne zaman olabilir?"
-msgstr "When could it happen?"
-
-msgid "Kimlere yönelik?"
-msgstr "Who is it for?"
-
-msgid "Düzenlemeye yardım etmek isterim"
-msgstr "I'd like to help organise it"
-
-msgid "İşletmenin adı"
-msgstr "Business name"
-
-msgid "Neden uygun?"
-msgstr "Why is it a good fit?"
-
-msgid "Tanıdık ya da iletişim bilgisi"
-msgstr "Contact or someone you know there"
-
-msgid "Örn. Mayıs, bahar şenliği haftası"
-msgstr "E.g. May, spring festival week"
-
-msgid "Örn. Öğrencilerin sık gittiği bir yer, turnuvaya ödül verebilir."
-msgstr "E.g. Students go there a lot; they could give a prize for the tournament."
-
-msgid "Fotoğraf en fazla 5 MB olabilir."
-msgstr "The photo can be at most 5 MB."
-
-msgid "Bu dosya bir fotoğraf değil ya da bozuk. JPG ya da PNG yükle."
-msgstr "This file isn't a photo or is damaged. Upload a JPG or PNG."
-
-msgid "Yalnızca JPG ve PNG fotoğraflar yüklenebilir."
-msgstr "Only JPG and PNG photos can be uploaded."
-
-msgid "Fotoğrafın çözünürlüğü çok yüksek."
-msgstr "The photo's resolution is too high."
-
-msgid "ad (Türkçe)"
-msgstr "name (Turkish)"
-
-msgid "ad (İngilizce)"
-msgstr "name (English)"
-
-msgid "sıra"
-msgstr "order"
-
-msgid "formda göster"
-msgstr "show in form"
-
-msgid "sorun konusu"
-msgstr "issue topic"
-
-msgid "sorun konuları"
-msgstr "issue topics"
-
-msgid "Sorun"
-msgstr "Issue"
-
-msgid "Etkinlik önerisi"
-msgstr "Event idea"
-
-msgid "Sponsorluk önerisi"
-msgstr "Sponsorship idea"
-
-msgid "Diğer"
-msgstr "Other"
-
-msgid "Okulda aksayan bir şey"
-msgstr "Something that isn't working at school"
-
-msgid "Yapılmasını istediğin bir etkinlik"
-msgstr "An event you'd like to see"
-
-msgid "Birliğe sponsor olabilecek bir işletme"
-msgstr "A business that could sponsor the Union"
-
-msgid "Bunlara uymayan fikir ve talepler"
-msgstr "Ideas and requests that don't fit the others"
-
-msgid "Yeni"
-msgstr "New"
-
-msgid "İnceleniyor"
-msgstr "In review"
-
-msgid "Okul yönetimine iletildi"
-msgstr "Forwarded to the school administration"
-
-msgid "Tamamlandı"
-msgstr "Done"
-
-msgid "Yanıtlandı"
-msgstr "Answered"
-
-msgid "Reddedildi"
-msgstr "Declined"
-
-msgid "Geri çekildi"
-msgstr "Withdrawn"
-
-msgid "Paylaşımın Birliğe ulaştı. Birlik en kısa sürede inceleyecek."
-msgstr "Your post reached the Union. They'll review it as soon as possible."
-
-msgid "Birlik paylaşımını inceliyor."
-msgstr "The Union is reviewing your post."
-
-msgid "Birlik konuyu okul yönetimine iletti; oradan gelecek yanıtı bekliyor."
-msgstr "The Union forwarded this to the school administration and is waiting for their answer."
-
-msgid "Paylaşımın sonuçlandı."
-msgstr "Your post has been resolved."
-
-msgid "Birlik paylaşımına yanıt verdi."
-msgstr "The Union replied to your post."
-
-msgid "Birlik bu paylaşımı gerekçesini yazarak kapattı."
-msgstr "The Union closed this post and explained why."
-
-msgid "Paylaşımını geri çektin."
-msgstr "You withdrew your post."
-
-msgid "Tüm lise"
-msgstr "Whole high school"
-
+#: board/models.py:111 submissions/models.py:118
 msgid "tür"
 msgstr "type"
 
+#: board/models.py:113
+msgid "yayın zamanı"
+msgstr "publish time"
+
+#: board/models.py:113
+msgid "İleri bir zaman seçilirse duyuru o an yayımlanır."
+msgstr "If you pick a future time, the announcement goes live then."
+
+#: board/models.py:115
+msgid "en üste sabitle"
+msgstr "pin to top"
+
+#: board/models.py:116
+msgid "arşivde"
+msgstr "archived"
+
+#: board/models.py:118
+msgid "bağlı etkinlik"
+msgstr "linked event"
+
+#: board/models.py:128
+msgid "duyuru"
+msgstr "announcement"
+
+#: board/models.py:129
+msgid "duyurular"
+msgstr "announcements"
+
+#: core/templatetags/ui.py:80 union/forms.py:186
+msgid "Yeni tarih"
+msgstr "New date"
+
+#: core/templatetags/ui.py:81
+#| msgid "Yeni tarih"
+msgid "Eski tarih"
+msgstr "Original date"
+
+#: core/templatetags/ui.py:82
+msgid "Planlanan tarih"
+msgstr "Planned date"
+
+#: core/templatetags/ui.py:83 templates/board/event_detail.html:31
+#: union/forms.py:60 union/forms.py:154 union/forms.py:196
+msgid "Yer"
+msgstr "Location"
+
+#: core/templatetags/ui.py:84
+#| msgid "Neden uygun"
+msgid "Neden"
+msgstr "Reason"
+
+#: submissions/admin.py:44 submissions/models.py:116
+msgid "gönderen"
+msgstr "sender"
+
+#: submissions/admin.py:46 templates/union/dashboard.html:76
+#: templates/union/detail.html:75 templates/union/inbox.html:39
+msgid "Gizli gönderen"
+msgstr "Anonymous sender"
+
+#: submissions/apps.py:8 templates/union/_shell.html:14
+#: templates/union/inbox.html:3 templates/union/inbox.html:7
+msgid "Paylaşımlar"
+msgstr "Posts"
+
+#: submissions/forms.py:22
+msgid "Örn. Öğle arası kantin sırası çok uzun"
+msgstr "E.g. The canteen line at lunch is too long"
+
+#: submissions/forms.py:22
+msgid "Ne zaman, nerede oluyor? Bir çözüm önerin varsa onu da yaz."
+msgstr "When and where does it happen? If you have a fix in mind, add it too."
+
+#: submissions/forms.py:23
+msgid "Örn. Bahar şenliğinde açık hava sineması"
+msgstr "E.g. Open-air cinema at the spring festival"
+
+#: submissions/forms.py:23
+msgid "Nasıl bir etkinlik? Neden iyi bir fikir?"
+msgstr "What kind of event? Why is it a good idea?"
+
+#: submissions/forms.py:24
+msgid "Örn. Okulun yakınındaki kafe sponsor olabilir"
+msgstr "E.g. The café near school could be a sponsor"
+
+#: submissions/forms.py:24
+msgid "Bu işletme Birliğe nasıl destek olabilir?"
+msgstr "How could this business support the Union?"
+
+#: submissions/forms.py:25
+msgid "Kısaca konusu"
+msgstr "What it's about, briefly"
+
+#: submissions/forms.py:25
+msgid "Fikrini ya da talebini anlat."
+msgstr "Describe your idea or request."
+
+#: submissions/forms.py:28 templates/core/landing.html:72
+msgid "Ne oluyor?"
+msgstr "What's happening?"
+
+#: submissions/forms.py:29
+msgid "Etkinliği anlat"
+msgstr "Describe the event"
+
+#: submissions/forms.py:30
+msgid "Önerini anlat"
+msgstr "Describe your idea"
+
+#: submissions/forms.py:31 union/forms.py:61 union/forms.py:155
+msgid "Açıklama"
+msgstr "Description"
+
+#: submissions/forms.py:42 templates/core/landing.html:70 union/forms.py:117
+msgid "Başlık"
+msgstr "Title"
+
+#: submissions/forms.py:43 templates/core/landing.html:74
+#: templates/submissions/form.html:68
+msgid "Adım Birliğe görünmesin"
+msgstr "Hide my name from the Union"
+
+#: submissions/forms.py:44 templates/union/inbox.html:22
+msgid "Konu"
+msgstr "Topic"
+
+#: submissions/forms.py:45 templates/submissions/form.html:36
+msgid "Fotoğraf"
+msgstr "Photo"
+
+#: submissions/forms.py:46
+msgid "Ne zaman olabilir?"
+msgstr "When could it happen?"
+
+#: submissions/forms.py:47
+msgid "Kimlere yönelik?"
+msgstr "Who is it for?"
+
+#: submissions/forms.py:48 templates/submissions/form.html:53
+msgid "Düzenlemeye yardım etmek isterim"
+msgstr "I'd like to help organise it"
+
+#: submissions/forms.py:49
+msgid "İşletmenin adı"
+msgstr "Business name"
+
+#: submissions/forms.py:50
+msgid "Neden uygun?"
+msgstr "Why is it a good fit?"
+
+#: submissions/forms.py:51
+msgid "Tanıdık ya da iletişim bilgisi"
+msgstr "Contact or someone you know there"
+
+#: submissions/forms.py:82
+msgid "Örn. Mayıs, bahar şenliği haftası"
+msgstr "E.g. May, spring festival week"
+
+#: submissions/forms.py:85
+msgid "Örn. Öğrencilerin sık gittiği bir yer, turnuvaya ödül verebilir."
+msgstr "E.g. Students go there a lot; they could give a prize for the tournament."
+
+#: submissions/images.py:23
+msgid "Fotoğraf en fazla 5 MB olabilir."
+msgstr "The photo can be at most 5 MB."
+
+#: submissions/images.py:30
+msgid "Bu dosya bir fotoğraf değil ya da bozuk. JPG ya da PNG yükle."
+msgstr "This file isn't a photo or is damaged. Upload a JPG or PNG."
+
+#: submissions/images.py:32
+msgid "Yalnızca JPG ve PNG fotoğraflar yüklenebilir."
+msgstr "Only JPG and PNG photos can be uploaded."
+
+#: submissions/images.py:34
+msgid "Fotoğrafın çözünürlüğü çok yüksek."
+msgstr "The photo's resolution is too high."
+
+#: submissions/models.py:25
+msgid "ad (Türkçe)"
+msgstr "name (Turkish)"
+
+#: submissions/models.py:26
+msgid "ad (İngilizce)"
+msgstr "name (English)"
+
+#: submissions/models.py:27
+msgid "sıra"
+msgstr "order"
+
+#: submissions/models.py:28
+msgid "formda göster"
+msgstr "show in form"
+
+#: submissions/models.py:32
+msgid "sorun konusu"
+msgstr "issue topic"
+
+#: submissions/models.py:33
+msgid "sorun konuları"
+msgstr "issue topics"
+
+#: submissions/models.py:40 templates/core/landing.html:65
+#: templates/core/landing.html:106 templates/core/landing.html:110
+msgid "Sorun"
+msgstr "Issue"
+
+#: submissions/models.py:41 templates/core/landing.html:66
+#: templates/core/landing.html:107 templates/core/landing.html:111
+msgid "Etkinlik önerisi"
+msgstr "Event idea"
+
+#: submissions/models.py:42 templates/core/landing.html:108
+msgid "Sponsorluk önerisi"
+msgstr "Sponsorship idea"
+
+#: submissions/models.py:43 templates/core/landing.html:68
+#: templates/core/landing.html:109
+msgid "Diğer"
+msgstr "Other"
+
+#: submissions/models.py:47
+msgid "Okulda aksayan bir şey"
+msgstr "Something that isn't working at school"
+
+#: submissions/models.py:48
+msgid "Yapılmasını istediğin bir etkinlik"
+msgstr "An event you'd like to see"
+
+#: submissions/models.py:49
+msgid "Birliğe sponsor olabilecek bir işletme"
+msgstr "A business that could sponsor the Union"
+
+#: submissions/models.py:50
+msgid "Bunlara uymayan fikir ve talepler"
+msgstr "Ideas and requests that don't fit the others"
+
+#: submissions/models.py:55 templates/core/landing.html:82
+#: templates/core/landing.html:113 templates/partials/_announcement.html:10
+msgid "Yeni"
+msgstr "New"
+
+#: submissions/models.py:56 templates/core/landing.html:82
+#: templates/core/landing.html:114
+msgid "İnceleniyor"
+msgstr "In review"
+
+#: submissions/models.py:57 templates/core/landing.html:115
+msgid "Okul yönetimine iletildi"
+msgstr "Forwarded to the school administration"
+
+#: submissions/models.py:58 templates/core/landing.html:82
+#: templates/core/landing.html:116
+msgid "Tamamlandı"
+msgstr "Done"
+
+#: submissions/models.py:59
+msgid "Yanıtlandı"
+msgstr "Answered"
+
+#: submissions/models.py:60
+msgid "Reddedildi"
+msgstr "Declined"
+
+#: submissions/models.py:61
+msgid "Geri çekildi"
+msgstr "Withdrawn"
+
+#: submissions/models.py:69
+msgid "Paylaşımın Birliğe ulaştı. Birlik en kısa sürede inceleyecek."
+msgstr "Your post reached the Union. They'll review it as soon as possible."
+
+#: submissions/models.py:70
+msgid "Birlik paylaşımını inceliyor."
+msgstr "The Union is reviewing your post."
+
+#: submissions/models.py:71
+msgid "Birlik konuyu okul yönetimine iletti; oradan gelecek yanıtı bekliyor."
+msgstr "The Union forwarded this to the school administration and is waiting for their answer."
+
+#: submissions/models.py:72
+msgid "Paylaşımın sonuçlandı."
+msgstr "Your post has been resolved."
+
+#: submissions/models.py:73
+msgid "Birlik paylaşımına yanıt verdi."
+msgstr "The Union replied to your post."
+
+#: submissions/models.py:74
+msgid "Birlik bu paylaşımı gerekçesini yazarak kapattı."
+msgstr "The Union closed this post and explained why."
+
+#: submissions/models.py:75 submissions/models.py:258
+msgid "Paylaşımını geri çektin."
+msgstr "You withdrew your post."
+
+#: submissions/models.py:80
+msgid "Tüm lise"
+msgstr "Whole high school"
+
+#: submissions/models.py:122
 msgid "adı Birliğe gizli"
 msgstr "name hidden from the Union"
 
+#: submissions/models.py:124
 msgid "İşaretliyse Birlik üyeleri gönderenin kim olduğunu göremez."
 msgstr "If ticked, Union members can't see who sent it."
 
+#: submissions/models.py:129
 msgid "konu"
 msgstr "topic"
 
+#: submissions/models.py:130
 msgid "fotoğraf"
 msgstr "photo"
 
+#: submissions/models.py:132
 msgid "ne zaman olabilir"
 msgstr "when it could happen"
 
+#: submissions/models.py:133
 msgid "kimlere yönelik"
 msgstr "audience"
 
+#: submissions/models.py:134
 msgid "düzenlemeye yardım etmek istiyor"
 msgstr "wants to help organise"
 
+#: submissions/models.py:136
 msgid "işletmenin adı"
 msgstr "business name"
 
+#: submissions/models.py:137
 msgid "neden uygun"
 msgstr "why it fits"
 
+#: submissions/models.py:139
 msgid "tanıdık ya da iletişim bilgisi"
 msgstr "contact"
 
+#: submissions/models.py:142
 msgid "Yalnızca Birlik görür; hiçbir yerde herkese açık gösterilmez."
 msgstr "Only the Union sees this; it's never shown publicly."
 
+#: submissions/models.py:146
 msgid "rehberliğe aktarıldı"
 msgstr "referred to counselling"
 
+#: submissions/models.py:148
 msgid "aktaran"
 msgstr "referred by"
 
+#: submissions/models.py:151
 msgid "gönderildi"
 msgstr "sent"
 
+#: submissions/models.py:152
 msgid "son değişiklik"
 msgstr "last change"
 
+#: submissions/models.py:158 union/models.py:29
 msgid "paylaşım"
 msgstr "post"
 
+#: submissions/models.py:159
 msgid "paylaşımlar"
 msgstr "posts"
 
+#: submissions/models.py:232
 msgid "yazan"
 msgstr "written by"
 
+#: submissions/models.py:238
 msgid "durum değişikliği"
 msgstr "status change"
 
+#: submissions/models.py:239
 msgid "durum değişiklikleri"
 msgstr "status changes"
 
+#: submissions/models.py:257 templates/core/landing.html:84
 msgid "Paylaşımın Birliğe ulaştı."
 msgstr "Your post reached the Union."
 
+#: submissions/views.py:51
 msgid "Paylaşımın Birliğe ulaştı. Durumunu bu sayfadan izleyebilirsin."
 msgstr "Your post reached the Union. You can follow its status on this page."
 
+#: submissions/views.py:98
 msgid "Paylaşımın geri çekildi."
 msgstr "Your post was withdrawn."
 
+#: submissions/views.py:100
 msgid "Birlik incelemeye başladığı için bu paylaşım artık geri çekilemez."
 msgstr "This post can no longer be withdrawn because the Union has started reviewing it."
 
+#: templates/_language_switch.html:2
 msgid "Dil"
 msgstr "Language"
 
+#: templates/account/email/account_already_exists_message.txt:3
 #, python-format
 msgid ""
 "Birisi %(email)s adresiyle Voice of Students'a kayıt olmaya çalıştı, ama bu "
 "adresle zaten bir hesabın var."
 msgstr "Someone tried to sign up for Voice of Students with %(email)s, but you already have an account with this address."
 
+#: templates/account/email/account_already_exists_message.txt:5
 msgid "Şifreni hatırlamıyorsan buradan yenisini belirleyebilirsin:"
 msgstr "If you don't remember your password, you can set a new one here:"
 
+#: templates/account/email/account_already_exists_message.txt:9
 msgid "Bu denemeyi sen yapmadıysan bir şey yapmana gerek yok."
 msgstr "If this wasn't you, you don't need to do anything."
 
+#: templates/account/email/account_already_exists_subject.txt:1
 msgid "Bu e-postayla zaten bir hesabın var"
 msgstr "You already have an account with this email"
 
+#: templates/account/email/base_message.txt:1
+#: templates/union/email/status_message.txt:1
 msgid "Merhaba,"
 msgstr "Hi,"
 
+#: templates/account/email/base_message.txt:5
+#: templates/union/email/status_message.txt:13
 msgid "Voice of Students · Lise Öğrenci Birliği"
 msgstr "Voice of Students · High School Student Union"
 
+#: templates/account/email/base_message.txt:6
+#: templates/union/email/status_message.txt:14
 msgid "Bu e-posta otomatik gönderildi; yanıtlamana gerek yok."
 msgstr "This email was sent automatically; no need to reply."
 
+#: templates/account/email/email_confirmation_message.txt:3
 msgid ""
 "Voice of Students hesabını açmak için okul e-postanı doğrula. Aşağıdaki "
 "bağlantıya tıkla:"
 msgstr "Verify your school email to open your Voice of Students account. Click the link below:"
 
+#: templates/account/email/email_confirmation_message.txt:7
 msgid ""
 "Bağlantı 3 gün geçerlidir. Bu hesabı sen oluşturmadıysan bu e-postayı "
 "görmezden gelebilirsin; hesap açılmaz."
 msgstr "The link is valid for 3 days. If you didn't create this account, you can ignore this email; no account will be opened."
 
+#: templates/account/email/email_confirmation_signup_subject.txt:1
+#: templates/account/email/email_confirmation_subject.txt:1
 msgid "E-posta adresini doğrula"
 msgstr "Verify your email address"
 
+#: templates/account/email/password_reset_key_message.txt:3
 msgid ""
 "Voice of Students hesabın için şifre sıfırlama istendi. Yeni şifre "
 "belirlemek için aşağıdaki bağlantıya tıkla:"
 msgstr "A password reset was requested for your Voice of Students account. Click the link below to set a new password:"
 
+#: templates/account/email/password_reset_key_message.txt:7
 msgid ""
 "Bunu sen istemediysen bu e-postayı görmezden gelebilirsin; şifren değişmez."
 msgstr "If you didn't ask for this, you can ignore this email; your password won't change."
 
+#: templates/account/email/password_reset_key_subject.txt:1
 msgid "Şifre sıfırlama"
 msgstr "Password reset"
 
+#: templates/account/verification_sent.html:3
+#: templates/account/verification_sent.html:7
 msgid "E-postanı kontrol et"
 msgstr "Check your email"
 
+#: templates/account/verification_sent.html:8
 msgid ""
 "Okul e-postana bir doğrulama bağlantısı gönderdik. Bağlantıya tıkladığında "
 "hesabın açılır. Bağlantı 3 gün geçerlidir."
 msgstr "We sent a verification link to your school email. Your account opens when you click it. The link is valid for 3 days."
 
+#: templates/account/verification_sent.html:9
 msgid ""
 "E-posta birkaç dakika içinde gelmezse istenmeyen e-postalar klasörüne bak."
 msgstr "If the email doesn't arrive within a few minutes, check your spam folder."
 
+#: templates/account/verification_sent.html:11
 msgid ""
 "Geliştirme ortamı: e-postalar gönderilmez. Doğrulama bağlantısı, sunucunun "
 "çalıştığı terminal penceresinde görünür."
 msgstr "Development mode: emails are not sent. The verification link appears in the terminal window where the server is running."
 
+#: templates/account/verification_sent.html:13
 msgid "Ana sayfaya dön"
 msgstr "Back to home"
 
+#: templates/base.html:23
 msgid "İçeriğe geç"
 msgstr "Skip to content"
 
+#: templates/base.html:28 templates/base.html:64 templates/core/landing.html:7
+#: templates/core/landing.html:17 templates/core/landing.html:124
+#: templates/core/landing.html:193
 msgid "Lise Öğrenci Birliği"
 msgstr "High School Student Union"
 
+#: templates/base.html:31
 msgid "Ana menü"
 msgstr "Main menu"
 
+#: templates/base.html:32 templates/base.html:69
+#: templates/board/announcements.html:5 templates/core/home.html:3
 msgid "Ana sayfa"
 msgstr "Home"
 
+#: templates/base.html:33 templates/base.html:70 templates/core/home.html:45
+#: templates/core/landing.html:62 templates/core/landing.html:129
+#: templates/core/landing.html:153 templates/submissions/choose.html:3
 msgid "Paylaş"
 msgstr "Share"
 
+#: templates/base.html:34 templates/base.html:71 templates/core/home.html:12
+#: templates/core/landing.html:79 templates/submissions/detail.html:5
+#: templates/submissions/list.html:3 templates/submissions/list.html:7
 msgid "Paylaşımlarım"
 msgstr "My posts"
 
+#: templates/base.html:35 templates/base.html:72
+#: templates/board/calendar.html:7 templates/board/event_detail.html:5
+#: templates/core/home.html:67
 msgid "Takvim"
 msgstr "Calendar"
 
+#: templates/base.html:36 templates/union/_shell.html:10
+#: templates/union/announcement_form.html:3
+#: templates/union/announcements.html:3 templates/union/audit.html:3
+#: templates/union/dashboard.html:3 templates/union/detail.html:3
+#: templates/union/event_delete.html:3 templates/union/event_form.html:3
+#: templates/union/event_postpone.html:3 templates/union/events.html:3
+#: templates/union/inbox.html:3 templates/union/team.html:3 union/apps.py:8
 msgid "Birlik paneli"
 msgstr "Union panel"
 
+#: templates/base.html:36
 msgid "Yanıt bekleyen yeni paylaşım"
 msgstr "New posts awaiting a reply"
 
+#: templates/base.html:40
 msgid "Açık ya da koyu tema"
 msgstr "Light or dark theme"
 
+#: templates/base.html:49
 msgid "Çıkış yap"
 msgstr "Sign out"
 
+#: templates/base.html:52 templates/core/_auth_card.html:9
+#: templates/core/_auth_card.html:32 templates/core/landing.html:21
+#: templates/core/landing.html:147
 msgid "Giriş yap"
 msgstr "Sign in"
 
+#: templates/base.html:65 templates/core/landing.html:193
+#: templates/core/privacy.html:3 templates/core/privacy.html:7
 msgid "Aydınlatma metni"
 msgstr "Privacy notice"
 
+#: templates/base.html:68
 msgid "Alt menü"
 msgstr "Bottom menu"
 
+#: templates/base.html:73
 msgid "Birlik"
 msgstr "Union"
 
+#: templates/board/announcements.html:3 templates/board/announcements.html:8
+#: templates/core/home.html:23 templates/core/landing.html:54
+#: templates/union/_shell.html:16 templates/union/announcement_form.html:5
+#: templates/union/announcements.html:3 templates/union/announcements.html:7
 msgid "Duyurular"
 msgstr "Announcements"
 
+#: templates/board/announcements.html:9
 msgid "Öğrenci Birliğinden haberler"
 msgstr "News from the Student Union"
 
+#: templates/board/announcements.html:10
 msgid "Birliğin duyuruları, kararları ve etkinlik haberleri."
 msgstr "The Union's announcements, decisions and event news."
 
+#: templates/board/announcements.html:12
 msgid "Duyuru listesi"
 msgstr "Announcement list"
 
+#: templates/board/announcements.html:13
 msgid "Güncel"
 msgstr "Current"
 
+#: templates/board/announcements.html:14
 msgid "Arşiv"
 msgstr "Archive"
 
+#: templates/board/announcements.html:24
 msgid "Arşiv boş"
 msgstr "The archive is empty"
 
+#: templates/board/announcements.html:24 templates/core/home.html:27
+#: templates/union/announcements.html:43
 msgid "Henüz duyuru yok"
 msgstr "No announcements yet"
 
+#: templates/board/announcements.html:25 templates/core/home.html:27
 msgid "Öğrenci Birliği bir duyuru yayımladığında burada göreceksin."
 msgstr "When the Student Union posts an announcement, you'll see it here."
 
+#: templates/board/calendar.html:3 templates/board/calendar.html:8
 msgid "Etkinlik takvimi"
 msgstr "Event calendar"
 
+#: templates/board/calendar.html:9
 msgid ""
 "Öğrenci Birliği etkinlikleri. Yıldızlı olanlar bir öğrencinin önerisiyle "
 "düzenlendi."
 msgstr "Student Union events. Starred ones were organised from a student's idea."
 
+#: templates/board/calendar.html:16
 msgid "Önceki ay"
 msgstr "Previous month"
 
+#: templates/board/calendar.html:18
 msgid "Sonraki ay"
 msgstr "Next month"
 
+#: templates/board/calendar.html:20
 #, python-format
 msgid "Bu ay %(n)s etkinlik"
 msgid_plural "Bu ay %(n)s etkinlik"
 msgstr[0] "%(n)s event this month"
 msgstr[1] "%(n)s events this month"
 
+#: templates/board/calendar.html:21 templates/union/inbox.html:41
 msgid "Bugün"
 msgstr "Today"
 
+#: templates/board/calendar.html:36
 msgid "Bu ay etkinlik yok."
 msgstr "No events this month."
 
+#: templates/board/calendar.html:39
 msgid "Birlik etkinliği"
 msgstr "Union event"
 
+#: templates/board/calendar.html:40
 msgid "Öğrenci önerisiyle düzenlendi"
 msgstr "Organised from a student's idea"
 
+#: templates/board/calendar.html:41 templates/union/detail.html:55
+#: templates/union/events.html:26
 msgid "Geçmiş"
 msgstr "Past"
 
+#: templates/board/calendar.html:48 templates/core/home.html:67
+#: templates/core/landing.html:56 templates/union/dashboard.html:97
 msgid "Yaklaşan etkinlikler"
 msgstr "Upcoming events"
 
+#: templates/board/calendar.html:54
 msgid "Yaklaşan etkinlik yok"
 msgstr "No upcoming events"
 
+#: templates/board/calendar.html:55
 msgid "Birlik yeni bir etkinlik eklediğinde burada göreceksin."
 msgstr "When the Union adds a new event, you'll see it here."
 
+#: templates/board/calendar.html:61 templates/union/events.html:21
+msgid "Ertelenen, tarihi belli olmayanlar"
+msgstr "Postponed, date to be announced"
+
+#: templates/board/calendar.html:63
+msgid "Yeni tarih belli olunca takvime eklenir ve duyurulur."
+msgstr "Once a new date is set, it's added to the calendar and announced."
+
+#: templates/board/calendar.html:68
 msgid "Bir etkinlik fikrin mi var?"
 msgstr "Got an event idea?"
 
+#: templates/board/calendar.html:69
 msgid ""
 "Öner; kabul edilirse takvime girer ve etkinlikte önerinin bir öğrenciden "
 "geldiği yazar."
 msgstr "Suggest it; if accepted, it goes on the calendar and the event shows it came from a student."
 
+#: templates/board/calendar.html:70
 msgid "Etkinlik öner"
 msgstr "Suggest an event"
 
-msgid "Geçmiş etkinlik"
-msgstr "Past event"
-
-msgid "Bir öğrenci önerisiyle düzenlendi"
-msgstr "Organised from a student's idea"
-
+#: templates/board/event_detail.html:10 templates/board/event_detail.html:26
+#: templates/board/event_detail.html:28
+#: templates/partials/_announcement.html:24
+#: templates/partials/_event_item.html:6 templates/union/_event_row.html:3
+#: templates/union/event_delete.html:12 templates/union/event_postpone.html:15
+#: union/forms.py:57
 msgid "Tarih"
 msgstr "Date"
 
+#: templates/board/event_detail.html:12
+msgid "Geçmiş etkinlik"
+msgstr "Past event"
+
+#: templates/board/event_detail.html:14 templates/core/landing.html:118
+#: templates/partials/_event_item.html:11
+msgid "Bir öğrenci önerisiyle düzenlendi"
+msgstr "Organised from a student's idea"
+
+#: templates/board/event_detail.html:20
+msgid "Bu etkinlik ertelendi; yeni tarih daha sonra duyurulacak."
+msgstr "This event has been postponed; the new date will be announced later."
+
+#: templates/board/event_detail.html:20
+msgid "Bu etkinlik ertelendi."
+msgstr "This event has been postponed."
+
+#: templates/board/event_detail.html:21
+#, python-format
+msgid "Eski tarih: %(when)s"
+msgstr "Original date: %(when)s"
+
+#: templates/board/event_detail.html:21
+#, python-format
+msgid "Neden: %(reason)s"
+msgstr "Reason: %(reason)s"
+
+#: templates/board/event_detail.html:26
+msgid "Daha sonra duyurulacak"
+msgstr "To be announced"
+
+#: templates/board/event_detail.html:29
 msgid "Saat"
 msgstr "Time"
 
-msgid "Yer"
-msgstr "Location"
-
+#: templates/board/event_detail.html:35
 msgid "Bu etkinlik senin önerindi!"
 msgstr "This event was your idea!"
 
+#: templates/board/event_detail.html:35
 msgid "Önerinin sayfasına git"
 msgstr "Go to your idea"
 
+#: templates/board/event_detail.html:41
 msgid "İlgili duyurular"
 msgstr "Related announcements"
 
+#: templates/board/event_detail.html:42
 msgid "Bu etkinlikle ilgili duyuru yok."
 msgstr "No announcements about this event."
 
+#: templates/core/_auth_card.html:8
 msgid "Giriş ya da kayıt"
 msgstr "Sign in or sign up"
 
+#: templates/core/_auth_card.html:10 templates/core/_auth_card.html:76
+#: templates/core/landing.html:22 templates/core/landing.html:147
 msgid "Hesap oluştur"
 msgstr "Create account"
 
+#: templates/core/_auth_card.html:18 templates/core/_auth_card.html:45
+#: templates/core/home.html:77
 msgid "Okul e-postası"
 msgstr "School email"
 
+#: templates/core/_auth_card.html:23 templates/core/_auth_card.html:59
 msgid "Şifre"
 msgstr "Password"
 
+#: templates/core/_auth_card.html:24 templates/core/_auth_card.html:60
 msgid "Göster"
 msgstr "Show"
 
+#: templates/core/_auth_card.html:24 templates/core/_auth_card.html:60
 msgid "Gizle"
 msgstr "Hide"
 
+#: templates/core/_auth_card.html:28
 msgid "Beni hatırla"
 msgstr "Remember me"
 
+#: templates/core/_auth_card.html:29
 msgid "Şifremi unuttum"
 msgstr "Forgot password"
 
+#: templates/core/_auth_card.html:64
 msgid "Şifre tekrar"
 msgstr "Repeat password"
 
+#: templates/core/_auth_card.html:69
 msgid "En az 8 karakter; yalnızca rakam ya da çok yaygın bir şifre olamaz."
 msgstr "At least 8 characters; it can't be only digits or a very common password."
 
+#: templates/core/_auth_card.html:72
 #, python-format
 msgid ""
 "<a href=\"%(privacy_url)s\" target=\"_blank\" rel=\"noopener\">Aydınlatma "
@@ -688,1346 +1032,1924 @@ msgid ""
 "kullanılmasını kabul ediyorum."
 msgstr "I have read the <a href=\"%(privacy_url)s\" target=\"_blank\" rel=\"noopener\">privacy notice</a> and agree that my name, school email and grade are used for this site."
 
+#: templates/core/csrf_failure.html:3 templates/core/csrf_failure.html:7
 msgid "Sayfanın süresi doldu"
 msgstr "This page has expired"
 
+#: templates/core/csrf_failure.html:8
 msgid ""
 "Form gönderilemedi, çünkü sayfa uzun süre açık kaldı ya da başka bir sekmede "
 "giriş veya çıkış yapıldı. Bilgilerin kaydedilmedi."
 msgstr "The form couldn't be sent because the page was open for a long time, or you signed in or out in another tab. Nothing was saved."
 
+#: templates/core/csrf_failure.html:9
 msgid "Sayfayı yeniden açıp formu tekrar gönder."
 msgstr "Reopen the page and send the form again."
 
+#: templates/core/csrf_failure.html:10
 msgid "Sayfayı yeniden aç"
 msgstr "Reopen the page"
 
+#: templates/core/home.html:7 templates/union/dashboard.html:8
 #, python-format
 msgid "Merhaba %(name)s"
 msgstr "Hi %(name)s"
 
+#: templates/core/home.html:8 templates/core/landing.html:52
 msgid "Okulda değişmesini istediğin bir şey mi var?"
 msgstr "Something you want to change at school?"
 
+#: templates/core/home.html:9
 msgid ""
 "Sorunlarını, etkinlik ve sponsorluk önerilerini doğrudan Öğrenci Birliğine "
 "ilet. Her paylaşım bir yanıt alır."
 msgstr "Send your issues, event ideas and sponsorship ideas straight to the Student Union. Every post gets an answer."
 
+#: templates/core/home.html:11 templates/core/home.html:60
+#: templates/core/landing.html:53 templates/submissions/list.html:19
 msgid "Bir şey paylaş"
 msgstr "Share something"
 
+#: templates/core/home.html:15
 msgid "Özet"
 msgstr "Summary"
 
+#: templates/core/home.html:16
 msgid "Devam eden paylaşım"
 msgstr "Open posts"
 
+#: templates/core/home.html:17
 msgid "Sonuçlanan paylaşım"
 msgstr "Resolved posts"
 
+#: templates/core/home.html:18 templates/submissions/_quota.html:6
 #, python-format
 msgid "Bugün %(n)s paylaşım hakkın kaldı"
 msgid_plural "Bugün %(n)s paylaşım hakkın kaldı"
 msgstr[0] "%(n)s post left today"
 msgstr[1] "%(n)s posts left today"
 
+#: templates/core/home.html:18 templates/submissions/_quota.html:6
 msgid "Bugünkü paylaşım hakkın doldu"
 msgstr "You've used today's posts"
 
+#: templates/core/home.html:23
 msgid "Tüm duyurular"
 msgstr "All announcements"
 
+#: templates/core/home.html:31 templates/core/landing.html:63
+#: templates/submissions/choose.html:8
 msgid "Ne paylaşmak istiyorsun?"
 msgstr "What would you like to share?"
 
+#: templates/core/home.html:38 templates/core/landing.html:156
 msgid "Başla"
 msgstr "Begin"
 
+#: templates/core/home.html:43
 msgid "Nasıl işler?"
 msgstr "How it works"
 
+#: templates/core/home.html:45
 msgid "Türünü seç, birkaç satırda anlat. İstersen adın Birliğe görünmez."
 msgstr "Pick a type and explain in a few lines. If you like, the Union won't see your name."
 
+#: templates/core/home.html:46 templates/core/landing.html:134
+#: templates/core/landing.html:154
 msgid "İzle"
 msgstr "Track"
 
+#: templates/core/home.html:46
 msgid ""
 "Paylaşımının hangi aşamada olduğunu her an gör. Durum değişince e-posta "
 "gelir."
 msgstr "See where your post stands at any time. You get an email when the status changes."
 
+#: templates/core/home.html:47
 msgid "Sonucu gör"
 msgstr "See the outcome"
 
+#: templates/core/home.html:47
 msgid "Her paylaşım Birlikten bir yanıt alır; reddedilenler bile gerekçesiyle."
 msgstr "Every post gets a reply from the Union; even declined ones come with a reason."
 
+#: templates/core/home.html:52
 msgid "Son paylaşımların"
 msgstr "Your recent posts"
 
+#: templates/core/home.html:52 templates/union/dashboard.html:70
+#: templates/union/dashboard.html:84 union/views.py:140
 msgid "Tümü"
 msgstr "All"
 
+#: templates/core/home.html:58 templates/submissions/list.html:17
 msgid "Henüz bir şey paylaşmadın"
 msgstr "You haven't shared anything yet"
 
+#: templates/core/home.html:59
 msgid "İlk paylaşımını gönderdiğinde durumunu burada izleyebileceksin."
 msgstr "Once you send your first post, you can follow it here."
 
+#: templates/core/home.html:71 templates/union/dashboard.html:98
+#: templates/union/events.html:17
 msgid "Yaklaşan etkinlik yok."
 msgstr "No upcoming events."
 
+#: templates/core/home.html:75
 msgid "Hesabın"
 msgstr "Your account"
 
+#: templates/core/home.html:75
 msgid "Şifreni değiştir"
 msgstr "Change your password"
 
+#: templates/core/home.html:79 templates/union/team.html:15
 msgid "Rol"
 msgstr "Role"
 
+#: templates/core/home.html:79 templates/core/landing.html:85
+#: templates/core/landing.html:86 templates/core/landing.html:87
+#: templates/submissions/detail.html:65
 msgid "Öğrenci Birliği"
 msgstr "Student Union"
 
+#: templates/core/home.html:86 templates/submissions/choose.html:31
+#: templates/submissions/form.html:105
 msgid "Acil ya da kişisel bir durum mu?"
 msgstr "Is it urgent or personal?"
 
+#: templates/core/home.html:87
 msgid ""
 "Zorbalık, taciz ya da kendini kötü hissetme gibi konular için bu site doğru "
 "yer değil. Okulun rehberlik servisine doğrudan başvur; acil bir durumda "
 "hemen bir öğretmene ya da okul yönetimine haber ver."
 msgstr "This site isn't the right place for bullying, harassment or feeling unwell. Go directly to the school counselling service; in an emergency, tell a teacher or the school administration right away."
 
+#: templates/core/landing.html:8
 msgid "Okulda değişmesini istediğin her şeyi doğrudan Öğrenci Birliğine ilet."
 msgstr "Tell the Student Union directly about anything you want to change at school."
 
+#: templates/core/landing.html:27
+msgid "Kapat"
+msgstr "Close"
+
+#: templates/core/landing.html:31
 msgid "Voice of Students nedir?"
 msgstr "What is Voice of Students?"
 
+#: templates/core/landing.html:32 templates/core/landing.html:80
+#: templates/core/landing.html:106
 msgid "Kantin sırası çok uzun"
 msgstr "The canteen line is too long"
 
+#: templates/core/landing.html:32 templates/core/landing.html:75
+#: templates/submissions/form.html:73
 msgid "Birliğe gönder"
 msgstr "Send to the Union"
 
+#: templates/core/landing.html:32
 msgid "Gönderildi ✓"
 msgstr "Sent ✓"
 
+#: templates/core/landing.html:51
 msgid "Merhaba Deniz"
 msgstr "Hi Deniz"
 
+#: templates/core/landing.html:55 templates/partials/_announcement.html:9
+#: templates/union/announcements.html:25 templates/union/dashboard.html:103
 msgid "Sabitlendi"
 msgstr "Pinned"
 
+#: templates/core/landing.html:55
 msgid "Voice of Students açıldı"
 msgstr "Voice of Students is live"
 
+#: templates/core/landing.html:57 templates/core/landing.html:58
 msgid "ARA"
 msgstr "DEC"
 
+#: templates/core/landing.html:57
 msgid "Birlik açık oturumu"
 msgstr "Union open session"
 
+#: templates/core/landing.html:57
 msgid "Konferans salonu"
 msgstr "Conference hall"
 
+#: templates/core/landing.html:58
 msgid "Yılbaşı pazarı"
 msgstr "New Year market"
 
+#: templates/core/landing.html:58
 msgid "Avlu"
 msgstr "Courtyard"
 
+#: templates/core/landing.html:67
 msgid "Sponsorluk"
 msgstr "Sponsorship"
 
+#: templates/core/landing.html:80
 msgid "SORUN · YEMEKHANE"
 msgstr "ISSUE · CAFETERIA"
 
+#: templates/core/landing.html:82
 msgid "İletildi"
 msgstr "Forwarded"
 
+#: templates/core/landing.html:84 templates/submissions/detail.html:65
+#: templates/union/detail.html:60
 msgid "Sistem"
 msgstr "System"
 
+#: templates/core/landing.html:85
 msgid "Kantin işletmesiyle görüşüyoruz."
 msgstr "We're talking to the canteen."
 
+#: templates/core/landing.html:86
 msgid "Konu okul yönetimine iletildi."
 msgstr "Forwarded to the school administration."
 
+#: templates/core/landing.html:87
 msgid "Öğle arası ikinci kasa açıldı!"
 msgstr "A second till is now open at lunch!"
 
+#: templates/core/landing.html:92
 msgid "Önerin takvime alındı!"
 msgstr "Your idea is on the calendar!"
 
+#: templates/core/landing.html:93
 msgid "Öğrenci Birliği · az önce"
 msgstr "Student Union · just now"
 
+#: templates/core/landing.html:94
 msgid "MAY"
 msgstr "MAY"
 
+#: templates/core/landing.html:94 templates/core/landing.html:118
 msgid "Açık hava sineması"
 msgstr "Open-air cinema"
 
+#: templates/core/landing.html:94 templates/core/landing.html:118
 msgid "Cuma · 20:00 · Avlu"
 msgstr "Friday · 20:00 · Courtyard"
 
+#: templates/core/landing.html:94
 msgid "Bir öğrenci önerisiyle"
 msgstr "Suggested by a student"
 
+#: templates/core/landing.html:100
 msgid "Okulun sesi sensin."
 msgstr "You are the voice of the school."
 
+#: templates/core/landing.html:106
 msgid "Yemekhane · 10. sınıf"
 msgstr "Cafeteria · Grade 10"
 
+#: templates/core/landing.html:107
 msgid "Bahar şenliğinde açık hava sineması"
 msgstr "Open-air cinema at the spring festival"
 
+#: templates/core/landing.html:107
 msgid "Tüm lise için"
 msgstr "For the whole high school"
 
+#: templates/core/landing.html:108
 msgid "Kitap kafe turnuvaya sponsor olabilir"
 msgstr "The book café could sponsor the tournament"
 
+#: templates/core/landing.html:108
 msgid "Münazara turnuvası"
 msgstr "Debate tournament"
 
+#: templates/core/landing.html:109
 msgid "Kütüphane sınav haftası geç kapansın"
 msgstr "Keep the library open late in exam week"
 
+#: templates/core/landing.html:110
 msgid "Servis sabahları geç kalıyor"
 msgstr "The school bus is late in the mornings"
 
+#: templates/core/landing.html:110
 msgid "Servis · gizli gönderen"
 msgstr "School bus · anonymous"
 
+#: templates/core/landing.html:111
 msgid "Sınıflar arası satranç turnuvası"
 msgstr "Inter-class chess tournament"
 
+#: templates/core/landing.html:118
 msgid "MAYIS"
 msgstr "MAY"
 
-msgid "Duyuru"
-msgstr "Announcement"
-
+#: templates/core/landing.html:119
 msgid "Kantine ikinci kasa açıldı"
 msgstr "A second till opened at the canteen"
 
+#: templates/core/landing.html:119
 msgid "Paylaşımlarınız sayesinde öğle arası sıralar kısalıyor."
 msgstr "Thanks to your posts, lunch lines are getting shorter."
 
+#: templates/core/landing.html:125
 msgid "Sesin okulda <em>duyulsun.</em>"
 msgstr "Make your voice <em>heard.</em>"
 
+#: templates/core/landing.html:126
 msgid ""
 "Okulda değişmesini istediğin her şeyi doğrudan Öğrenci Birliğine ilet: "
 "yaşadığın sorunları, etkinlik fikirlerini, sponsorluk önerilerini."
 msgstr "Tell the Student Union directly about anything you want to change at school: problems you run into, event ideas, sponsorship ideas."
 
+#: templates/core/landing.html:130
 msgid "İki dakikada <em>paylaş.</em>"
 msgstr "Share in <em>two minutes.</em>"
 
+#: templates/core/landing.html:131
 msgid ""
 "Ne paylaşmak istediğini seç, birkaç satırda anlat, gönder. İstersen adın "
 "Birliğe görünmez."
 msgstr "Pick what you want to share, explain it in a few lines, send. If you like, the Union won't see your name."
 
+#: templates/core/landing.html:135
 msgid "Her adımı <em>gör.</em>"
 msgstr "See every <em>step.</em>"
 
+#: templates/core/landing.html:136
 msgid ""
 "Paylaşımın Birliğe ulaştığı andan sonuçlandığı ana kadar hangi aşamada "
 "olduğunu görürsün. Durum değiştikçe okul e-postana haber gelir."
 msgstr "From the moment your post reaches the Union until it's resolved, you can see where it stands. You get an email whenever the status changes."
 
+#: templates/core/landing.html:139 templates/core/landing.html:155
 msgid "Sonuç"
 msgstr "Outcome"
 
+#: templates/core/landing.html:140
 msgid "Yanıtsız <em>kalmaz.</em>"
 msgstr "Every post gets <em>an answer.</em>"
 
+#: templates/core/landing.html:141
 msgid ""
 "Her paylaşım Birlikten bir yanıt alır. Kabul edilen etkinlik önerileri "
 "takvime girer, Birliğin duyuruları da hep burada."
 msgstr "Every post gets a reply from the Union. Accepted event ideas go on the calendar, and the Union's announcements are always here."
 
+#: templates/core/landing.html:144
 msgid "Hazır mısın?"
 msgstr "Ready?"
 
+#: templates/core/landing.html:145
 msgid "Okulun sesi <em>sensin.</em>"
 msgstr "You are the voice of <em>the school.</em>"
 
+#: templates/core/landing.html:146
 msgid "Okul e-postanla hesabını oluştur ya da giriş yap."
 msgstr "Create your account with your school email, or sign in."
 
+#: templates/core/landing.html:151
 msgid "Bölümler"
 msgstr "Sections"
 
+#: templates/core/landing.html:152 union/forms.py:58 union/forms.py:152
 msgid "Başlangıç"
 msgstr "Start"
 
+#: templates/core/landing.html:158
 msgid "Aşağı kaydır"
 msgstr "Scroll down"
 
+#: templates/core/landing.html:164
 msgid "Öğrenciyle Birlik arasında kısa, açık bir yol."
 msgstr "A short, open path between students and the Union."
 
+#: templates/core/landing.html:165
 msgid ""
 "Talep toplamak kolaydır. Bu siteyi farklı kılan, her paylaşımın görünür "
 "biçimde sonuçlanması."
 msgstr "Collecting requests is easy. What makes this site different is that every post visibly gets resolved."
 
+#: templates/core/landing.html:167
 msgid "İki dakika yeter"
 msgstr "Two minutes is enough"
 
+#: templates/core/landing.html:167
 msgid "Türünü seç, birkaç satır yaz, gönder. Uzun formlar yok."
 msgstr "Pick a type, write a few lines, send. No long forms."
 
+#: templates/core/landing.html:168
 msgid "Her zaman görünür"
 msgstr "Always visible"
 
+#: templates/core/landing.html:168
 msgid "Paylaşımının hangi aşamada olduğunu her an görürsün."
 msgstr "You can always see where your post stands."
 
+#: templates/core/landing.html:169
 msgid "Yanıtsız kalmaz"
 msgstr "Always answered"
 
+#: templates/core/landing.html:169
 msgid "Her paylaşım bir yanıt alır. Reddedilenler bile gerekçesiyle."
 msgstr "Every post gets a reply. Even declined ones come with a reason."
 
+#: templates/core/landing.html:170
 msgid "Gizliliğin korunur"
 msgstr "Your privacy is protected"
 
+#: templates/core/landing.html:170
 msgid ""
 "Paylaşımlarını yalnızca sen ve Birlik görürsünüz. İstersen adın Birliğe de "
 "görünmez."
 msgstr "Only you and the Union see your posts. If you like, the Union won't see your name either."
 
+#: templates/core/landing.html:177
 msgid "Hadi <em>başlayalım.</em>"
 msgstr "Let's <em>get started.</em>"
 
+#: templates/core/landing.html:178
 msgid ""
 "Voice of Students, Koç Okulu lise öğrencileri içindir. Hesabını okul e-"
 "postanla oluşturursun."
 msgstr "Voice of Students is for Koç School high school students. You create your account with your school email."
 
+#: templates/core/landing.html:180
 #, python-format
 msgid "<b>Yalnızca okul e-postası.</b> Adresin <b>@%(domain)s</b> ile bitmeli."
 msgstr "<b>School email only.</b> Your address must end in <b>@%(domain)s</b>."
 
+#: templates/core/landing.html:181
 msgid "<b>E-postanı doğruladığın anda</b> hesabın açılır."
 msgstr "Your account opens <b>as soon as you verify your email</b>."
 
+#: templates/core/landing.html:182
 msgid "<b>Az bilgi:</b> yalnızca adın, okul e-postan ve sınıf düzeyin."
 msgstr "<b>Minimal data:</b> only your name, school email and grade."
 
+#: templates/core/landing.html:185 templates/core/privacy.html:29
+#: templates/submissions/choose.html:32 templates/submissions/form.html:106
 msgid ""
 "Bu site bir acil durum kanalı değildir. Zorbalık, taciz ya da kendini kötü "
 "hissetme gibi durumlarda okulun rehberlik servisine başvur."
 msgstr "This site is not an emergency channel. For bullying, harassment or feeling unwell, go to the school counselling service."
 
+#: templates/core/privacy.html:6
 msgid "Taslak"
 msgstr "Draft"
 
+#: templates/core/privacy.html:8
 msgid ""
 "Resmî aydınlatma metni okul yönetimiyle birlikte hazırlanacak ve bu sayfanın "
 "yerini alacak. Aşağıdaki özet, sitenin bugün nasıl çalıştığını anlatır."
 msgstr "The official privacy notice will be prepared with the school administration and will replace this page. The summary below explains how the site works today."
 
+#: templates/core/privacy.html:10
 msgid "Hangi bilgileri topluyoruz?"
 msgstr "What do we collect?"
 
+#: templates/core/privacy.html:12
 msgid "Okul e-postan (giriş ve bildirimler için)"
 msgstr "Your school email (for sign-in and notifications)"
 
+#: templates/core/privacy.html:13
 msgid "Adın ve soyadın"
 msgstr "Your first and last name"
 
+#: templates/core/privacy.html:14
 msgid "Sınıf düzeyin"
 msgstr "Your grade"
 
+#: templates/core/privacy.html:15
 msgid "Gönderdiğin paylaşımlar ve Birliğin yanıtları"
 msgstr "The posts you send and the Union's replies"
 
+#: templates/core/privacy.html:18
 msgid "Kim görür?"
 msgstr "Who can see it?"
 
+#: templates/core/privacy.html:20
 msgid "Paylaşımlarını yalnızca sen ve Öğrenci Birliği görürsünüz."
 msgstr "Only you and the Student Union see your posts."
 
+#: templates/core/privacy.html:21
 msgid ""
 "“Adım Birliğe görünmesin” seçeneğini işaretlersen Birlik üyeleri kim "
 "olduğunu göremez. Kimliğin yalnızca ciddi bir güvenlik durumunda site "
 "yöneticisi tarafından açılabilir ve bu işlem kayda geçer."
 msgstr "If you tick “Hide my name from the Union”, Union members can't see who you are. Your identity can only be revealed by the site administrator in a serious safety situation, and that action is logged."
 
+#: templates/core/privacy.html:22
 msgid ""
 "Sponsorluk önerilerine yazdığın iletişim bilgileri yalnızca Birlik "
 "tarafından görülür."
 msgstr "Contact details you add to sponsorship ideas are only seen by the Union."
 
+#: templates/core/privacy.html:25
 msgid "Ne kadar süre saklanır?"
 msgstr "How long is it kept?"
 
+#: templates/core/privacy.html:26
 msgid "Saklama süresi okul yönetimiyle birlikte belirlenecek."
 msgstr "The retention period will be set together with the school administration."
 
+#: templates/core/privacy.html:28
 msgid "Acil durumlar"
 msgstr "Emergencies"
 
+#: templates/partials/_announcement.html:19
+#| msgid "Etkinlik adı"
+msgid "Etkinlik sayfası"
+msgstr "Event page"
+
+#: templates/partials/_announcement.html:25
+#: templates/partials/_event_item.html:9
+msgid "Tarih belli değil"
+msgstr "Date not set"
+
+#: templates/partials/_event_item.html:10
+msgid "Ertelendi · yeni tarih duyurulacak"
+msgstr "Postponed · new date TBA"
+
+#: templates/partials/_event_item.html:10
+#, python-format
+msgid "Ertelendi · eski tarih: %(when)s"
+msgstr "Postponed · was %(when)s"
+
+#: templates/partials/_field.html:6 templates/submissions/form.html:36
+#: templates/submissions/form.html:60
 msgid "isteğe bağlı"
 msgstr "optional"
 
+#: templates/partials/_submission_row.html:13
 msgid "Gizli"
 msgstr "Anonymous"
 
+#: templates/submissions/_quota.html:4
 msgid "Günlük paylaşım hakkı"
 msgstr "Daily post allowance"
 
+#: templates/submissions/choose.html:7 templates/submissions/list.html:11
 msgid "Yeni paylaşım"
 msgstr "New post"
 
+#: templates/submissions/choose.html:9
 msgid ""
 "Bir tür seç; form ona göre birkaç kısa soru soracak. Paylaşımını yalnızca "
 "sen ve Öğrenci Birliği görürsünüz."
 msgstr "Pick a type; the form will ask a few short questions to match. Only you and the Student Union see your post."
 
+#: templates/submissions/choose.html:20
 msgid "Seç"
 msgstr "Choose"
 
+#: templates/submissions/choose.html:27
 msgid "Gizli gönderebilirsin"
 msgstr "You can post anonymously"
 
+#: templates/submissions/choose.html:28
 msgid ""
 "Formdaki “Adım Birliğe görünmesin” seçeneğini işaretlersen Birlik üyeleri "
 "kim olduğunu göremez. Kimliğin yalnızca ciddi bir güvenlik durumunda site "
 "yöneticisi tarafından açılabilir ve bu işlem kayda geçer."
 msgstr "If you tick “Hide my name from the Union” in the form, Union members can't see who you are. Your identity can only be revealed by the site administrator in a serious safety situation, and that action is logged."
 
+#: templates/submissions/choose.html:28
 msgid "Ayrıntılar"
 msgstr "Details"
 
+#: templates/submissions/detail.html:15
 msgid "Adın Birliğe gizli"
 msgstr "Your name is hidden from the Union"
 
+#: templates/submissions/detail.html:28 templates/union/detail.html:27
 #, python-format
 msgid "Takvime alındı: %(title)s"
 msgstr "On the calendar: %(title)s"
 
+#: templates/submissions/detail.html:31 templates/union/detail.html:30
 msgid "Paylaşımın aşamaları"
 msgstr "Stages of your post"
 
+#: templates/submissions/detail.html:42 templates/union/detail.html:39
 msgid "Ne zaman"
 msgstr "When"
 
+#: templates/submissions/detail.html:43 templates/union/detail.html:40
 msgid "Kimlere yönelik"
 msgstr "Audience"
 
+#: templates/submissions/detail.html:44 templates/union/detail.html:41
 msgid "Düzenlemeye yardım"
 msgstr "Help organising"
 
+#: templates/submissions/detail.html:44
 msgid "Evet, yardım etmek istiyorum"
 msgstr "Yes, I'd like to help"
 
+#: templates/submissions/detail.html:44 templates/union/detail.html:41
 msgid "Hayır"
 msgstr "No"
 
+#: templates/submissions/detail.html:46 templates/union/detail.html:43
 msgid "İşletme"
 msgstr "Business"
 
+#: templates/submissions/detail.html:47 templates/union/detail.html:44
 msgid "Neden uygun"
 msgstr "Why it fits"
 
+#: templates/submissions/detail.html:48 templates/union/detail.html:45
 msgid "İletişim"
 msgstr "Contact"
 
+#: templates/submissions/detail.html:48
 msgid "Yalnızca sen ve Birlik görürsünüz"
 msgstr "Only you and the Union can see this"
 
+#: templates/submissions/detail.html:54 templates/union/detail.html:51
 msgid "Paylaşımdaki fotoğraf"
 msgstr "Photo attached to the post"
 
+#: templates/submissions/detail.html:60
 msgid "Birliğin yanıtları"
 msgstr "Replies from the Union"
 
+#: templates/submissions/detail.html:65
 msgid "Sen"
 msgstr "You"
 
+#: templates/submissions/detail.html:66
 msgid "Gerekçe:"
 msgstr "Reason:"
 
+#: templates/submissions/detail.html:70
 msgid "Durum her değiştiğinde okul e-postana bildirim gelir."
 msgstr "You get an email at your school address whenever the status changes."
 
+#: templates/submissions/detail.html:75
 msgid ""
 "Birlik incelemeye başlamadan önce paylaşımını geri çekebilirsin. Geri "
 "çekilen paylaşım kapanır ve Birlik onu işleme almaz."
 msgstr "You can withdraw your post before the Union starts reviewing it. A withdrawn post is closed and the Union won't act on it."
 
+#: templates/submissions/detail.html:76
 msgid "Bu paylaşımı geri çekmek istediğine emin misin? Bu işlem geri alınamaz."
 msgstr "Are you sure you want to withdraw this post? This can't be undone."
 
+#: templates/submissions/detail.html:78
 msgid "Paylaşımı geri çek"
 msgstr "Withdraw post"
 
+#: templates/submissions/form.html:5
 msgid "Tür seçimine dön"
 msgstr "Back to types"
 
+#: templates/submissions/form.html:7
 msgid "Paylaşım türü"
 msgstr "Post type"
 
+#: templates/submissions/form.html:22
 msgid "Bugünkü paylaşım hakkın doldu. Yarın yeniden paylaşabilirsin."
 msgstr "You've used today's posts. You can share again tomorrow."
 
+#: templates/submissions/form.html:25 templates/union/announcement_form.html:10
+#: templates/union/event_form.html:11 templates/union/event_postpone.html:19
 msgid "Formda düzeltilmesi gereken alanlar var."
 msgstr "Some fields in the form need fixing."
 
+#: templates/submissions/form.html:40
 msgid "Fotoğraf seç"
 msgstr "Choose a photo"
 
+#: templates/submissions/form.html:40
 msgid ""
 "JPG ya da PNG, en fazla 5 MB. Konum bilgisi otomatik silinir; fotoğrafta "
 "kimsenin yüzü görünmesin."
 msgstr "JPG or PNG, up to 5 MB. Location data is removed automatically; make sure no one's face is visible."
 
+#: templates/submissions/form.html:53
 msgid "Birlik, etkinlik planlanırken seninle iletişime geçebilir."
 msgstr "The Union may contact you while planning the event."
 
+#: templates/submissions/form.html:62
 msgid "Yalnızca Birlik görür, hiçbir yerde herkese açık gösterilmez."
 msgstr "Only the Union sees this; it's never shown publicly."
 
+#: templates/submissions/form.html:69
 msgid ""
 "Birlik üyeleri kim olduğunu göremez. Kimliğin yalnızca ciddi bir güvenlik "
 "durumunda site yöneticisi tarafından açılabilir ve bu işlem kayda geçer."
 msgstr "Union members can't see who you are. Your identity can only be revealed by the site administrator in a serious safety situation, and that action is logged."
 
+#: templates/submissions/form.html:73
 msgid "Gönderiliyor…"
 msgstr "Sending…"
 
+#: templates/submissions/form.html:79
 msgid "İyi bir paylaşım için"
 msgstr "Tips for a good post"
 
+#: templates/submissions/form.html:82
 msgid ""
 "Sorunun ne zaman ve nerede olduğunu yaz: “öğle arası, B blok kantini” gibi."
 msgstr "Say when and where it happens, e.g. “lunch break, B block canteen”."
 
+#: templates/submissions/form.html:83
 msgid "Bir çözüm önerin varsa ekle; Birliğin işini kolaylaştırır."
 msgstr "If you have a fix in mind, add it; it makes the Union's job easier."
 
+#: templates/submissions/form.html:84
 msgid "Bir fotoğraf çoğu zaman uzun bir açıklamadan iyidir."
 msgstr "A photo is often better than a long description."
 
+#: templates/submissions/form.html:86
 msgid "Etkinliği bir cümlede anlatabiliyor musun? Başlık o cümle olsun."
 msgstr "Can you describe the event in one sentence? Make that the title."
 
+#: templates/submissions/form.html:87
 msgid "Neden iyi bir fikir olduğunu ve kimlerin katılacağını yaz."
 msgstr "Explain why it's a good idea and who would take part."
 
+#: templates/submissions/form.html:88
 msgid ""
 "Kabul edilen öneriler takvime girer; etkinlikte önerinin bir öğrenciden "
 "geldiği yazar."
 msgstr "Accepted ideas go on the calendar, and the event shows it came from a student."
 
+#: templates/submissions/form.html:90
 msgid "İşletmenin tam adını yaz ki Birlik kolayca bulabilsin."
 msgstr "Write the business's full name so the Union can find it easily."
 
+#: templates/submissions/form.html:91
 msgid "Hangi etkinlik ya da ihtiyaç için uygun olduğunu anlat."
 msgstr "Explain which event or need it would suit."
 
+#: templates/submissions/form.html:92
 msgid "Bir tanıdığın varsa yaz; bu bilgiyi yalnızca Birlik görür."
 msgstr "If you know someone there, mention it; only the Union sees this."
 
+#: templates/submissions/form.html:94
 msgid "Konuyu kısa bir başlıkla özetle."
 msgstr "Sum up the topic in a short title."
 
+#: templates/submissions/form.html:95
 msgid "Ne istediğini ve neden önemli olduğunu açıkça yaz."
 msgstr "Say clearly what you want and why it matters."
 
+#: templates/submissions/form.html:96
 msgid "Bir kişiyi hedef alan içerikler yerine konulara odaklan."
 msgstr "Focus on topics rather than targeting a person."
 
+#: templates/submissions/form.html:101
 msgid "Gönderdikten sonra"
 msgstr "After you send it"
 
+#: templates/submissions/form.html:102
 msgid ""
 "Paylaşımın “Yeni” olarak Birliğe ulaşır. Durumunu Paylaşımlarım sayfasından "
 "izlersin; Birlik incelemeye başlamadan önce istersen geri çekebilirsin."
 msgstr "Your post reaches the Union as “New”. You follow it on My posts, and you can withdraw it before the Union starts reviewing it."
 
+#: templates/submissions/list.html:8
 msgid "Paylaştıkların ve Birliğin yanıtları"
 msgstr "What you've shared and the Union's replies"
 
+#: templates/submissions/list.html:9
 msgid ""
 "Her paylaşımın hangi aşamada olduğunu buradan izlersin. Ayrıntı için birine "
 "tıkla."
 msgstr "Follow where each post stands. Click one for details."
 
+#: templates/submissions/list.html:18
 msgid ""
 "Okulda değişmesini istediğin bir şey varsa Birliğe ilet. Durumunu buradan "
 "izleyebilirsin."
 msgstr "If there's something you want to change at school, tell the Union. You can follow it here."
 
+#: templates/submissions/list.html:24
 msgid "Devam edenler"
 msgstr "In progress"
 
+#: templates/submissions/list.html:28
 msgid "Devam eden paylaşımın yok."
 msgstr "You have no posts in progress."
 
+#: templates/submissions/list.html:32
 msgid "Sonuçlananlar"
 msgstr "Resolved"
 
+#: templates/submissions/list.html:36
 msgid "Henüz sonuçlanan paylaşımın yok."
 msgstr "None of your posts have been resolved yet."
 
-#| msgid "öğrenci önerisi"
+#: templates/union/_event_row.html:6
+msgid "Yeni tarih belli değil"
+msgstr "New date not set"
+
+#: templates/union/_event_row.html:6 templates/union/event_postpone.html:16
+#, python-format
+msgid "eski tarih: %(when)s"
+msgstr "original date: %(when)s"
+
+#: templates/union/_event_row.html:8
+msgid "Ertelendi · tarih belli değil"
+msgstr "Postponed · date not set"
+
+#: templates/union/_event_row.html:8
+#, python-format
+msgid "Ertelendi · eski: %(when)s"
+msgstr "Postponed · was %(when)s"
+
+#: templates/union/_event_row.html:9
 msgid "Öğrenci önerisi"
 msgstr "Student idea"
 
+#: templates/union/_event_row.html:10
 #, python-format
-#| msgid "duyuru"
 msgid "%(n)s duyuru"
 msgid_plural "%(n)s duyuru"
 msgstr[0] "%(n)s announcement"
 msgstr[1] "%(n)s announcements"
 
+#: templates/union/_event_row.html:14 templates/union/announcements.html:32
 msgid "Düzenle"
 msgstr "Edit"
 
-#| msgid "öğrenci önerisi"
+#: templates/union/_event_row.html:15 templates/union/event_postpone.html:3
+#: templates/union/event_postpone.html:10
+msgid "Yeni tarih belirle"
+msgstr "Set new date"
+
+#: templates/union/_event_row.html:15
+msgid "Ertele"
+msgstr "Postpone"
+
+#: templates/union/_event_row.html:16
 msgid "Öğrenci görünümü"
 msgstr "Student view"
 
-msgid ""
-"Bu etkinlik bir öğrenci önerisinden doğdu. Silinirse öğrencinin "
-"paylaşımındaki takvim bağlantısı da kalkar. Silinsin mi?"
-msgstr "This event came from a student's idea. Deleting it also removes the calendar link from the student's post. Delete it?"
-
-#| msgid "Bu etkinlik senin önerindi!"
-msgid "Bu etkinlik takvimden silinsin mi?"
-msgstr "Remove this event from the calendar?"
-
-#| msgid "Dil"
+#: templates/union/_event_row.html:17 templates/union/announcements.html:37
+#: templates/union/event_delete.html:31
 msgid "Sil"
 msgstr "Delete"
 
-#| msgid "Birlik etkinliği"
+#: templates/union/_shell.html:10 templates/union/team.html:19
 msgid "Birlik yöneticisi"
 msgstr "Union admin"
 
-#| msgid "Birlik paneli"
+#: templates/union/_shell.html:10 templates/union/team.html:19
 msgid "Birlik üyesi"
 msgstr "Union member"
 
-#| msgid "Bölümler"
+#: templates/union/_shell.html:12
 msgid "Panel bölümleri"
 msgstr "Panel sections"
 
+#: templates/union/_shell.html:13 templates/union/dashboard.html:3
+#: templates/union/dashboard.html:7
 msgid "Genel bakış"
 msgstr "Overview"
 
-#| msgid "etkinlikler"
+#: templates/union/_shell.html:17 templates/union/event_delete.html:5
+#: templates/union/event_form.html:5 templates/union/event_postpone.html:5
+#: templates/union/events.html:3 templates/union/events.html:7
 msgid "Etkinlikler"
 msgstr "Events"
 
+#: templates/union/_shell.html:19 templates/union/team.html:3
+#: templates/union/team.html:7
 msgid "Ekip"
 msgstr "Team"
 
+#: templates/union/_shell.html:20 templates/union/audit.html:3
+#: templates/union/audit.html:7 templates/union/detail.html:145
 msgid "İşlem kaydı"
 msgstr "Activity log"
 
-#| msgid "Etkinlik önerilerini takvime yalnızca Birlik yöneticisi ekleyebilir."
+#: templates/union/_shell.html:22
 msgid "Duyuru ve etkinlik yönetimi Birlik yöneticisindedir."
 msgstr "Announcements and events are managed by Union admins."
 
+#: templates/union/announcement_form.html:3
+#: templates/union/announcement_form.html:9
 msgid "Duyuruyu düzenle"
 msgstr "Edit announcement"
 
-#| msgid "Yeni durum"
+#: templates/union/announcement_form.html:3
+#: templates/union/announcement_form.html:9
+#: templates/union/announcements.html:11 templates/union/announcements.html:43
+#: templates/union/dashboard.html:13
 msgid "Yeni duyuru"
 msgstr "New announcement"
 
-#| msgid "Önerinin sayfasına git"
+#: templates/union/announcement_form.html:9
 msgid "Öğrencilerin ana sayfasında görünür."
 msgstr "Shown on students' home page."
 
-#| msgid "en üste sabitle"
+#: templates/union/announcement_form.html:17 union/forms.py:121
 msgid "En üste sabitle"
 msgstr "Pin to top"
 
+#: templates/union/announcement_form.html:17
 msgid "Önemli duyurular için. Arşive alınan duyurunun sabitlemesi kalkar."
 msgstr "For important announcements. Archiving removes the pin."
 
-#| msgid "Arşivde"
+#: templates/union/announcement_form.html:18 union/forms.py:122
 msgid "Arşive al"
 msgstr "Archive"
 
+#: templates/union/announcement_form.html:18
 msgid "Arşivdeki duyuru ana sayfadan kalkar, Arşiv sekmesinde görünür."
 msgstr "Archived announcements leave the home page and appear under Archive."
 
+#: templates/union/announcement_form.html:20
+#: templates/union/event_delete.html:30 templates/union/event_form.html:21
+#: templates/union/event_postpone.html:46
 msgid "Vazgeç"
 msgstr "Cancel"
 
+#: templates/union/announcement_form.html:21 templates/union/detail.html:101
+#: templates/union/event_form.html:22 templates/union/event_postpone.html:47
 msgid "Kaydediliyor…"
 msgstr "Saving…"
 
+#: templates/union/announcement_form.html:21 templates/union/event_form.html:22
 msgid "Kaydet"
 msgstr "Save"
 
-#| msgid "Yayında"
+#: templates/union/announcement_form.html:21
 msgid "Yayımla"
 msgstr "Publish"
 
-#| msgid "İyi bir paylaşım için"
+#: templates/union/announcement_form.html:26
 msgid "İyi bir duyuru için"
 msgstr "Tips for a good announcement"
 
+#: templates/union/announcement_form.html:28
 msgid "Başlık tek başına anlaşılsın: ne, ne zaman, nerede."
 msgstr "The title should stand on its own: what, when, where."
 
+#: templates/union/announcement_form.html:29
 msgid ""
 "Bir etkinlikle ilgiliyse etkinliği bağla; öğrenciler tek tıkla ayrıntıya "
 "geçer."
 msgstr "If it's about an event, link it so students can jump to the details."
 
+#: templates/union/announcement_form.html:30
 msgid ""
 "Bir öğrenci önerisinin sonucunu duyuruyorsan bunu söyle; sitenin işe "
 "yaradığını gösterir."
 msgstr "If you're announcing the outcome of a student's idea, say so; it shows the site works."
 
+#: templates/union/announcement_form.html:33
 msgid ""
 "Duyurular şimdilik yalnızca sitede görünür; öğrencilere e-posta gönderilmez."
 msgstr "For now, announcements only appear on the site; no email is sent to students."
 
-#| msgid "Okul yönetiminde"
+#: templates/union/announcements.html:8
 msgid "Duyuru yönetimi"
 msgstr "Manage announcements"
 
+#: templates/union/announcements.html:9
 msgid ""
 "Öğrenciler yayındaki duyuruları ana sayfada ve Tüm duyurular sayfasında "
 "görür. Sabitlenen en üstte durur."
 msgstr "Students see live announcements on the home page and on All announcements. Pinned ones stay on top."
 
+#: templates/union/announcements.html:22
 #, python-format
-#| msgid "Planlandı"
 msgid "Planlandı · %(when)s"
 msgstr "Scheduled · %(when)s"
 
+#: templates/union/announcements.html:34
 msgid "Sabitlemeyi kaldır"
 msgstr "Unpin"
 
-#| msgid "Sabitlendi"
+#: templates/union/announcements.html:34
 msgid "Sabitle"
 msgstr "Pin"
 
-#| msgid "Arşivde"
+#: templates/union/announcements.html:36
 msgid "Arşivden çıkar"
 msgstr "Unarchive"
 
-#| msgid "Arşivde"
+#: templates/union/announcements.html:36
 msgid "Arşivle"
 msgstr "Archive"
 
+#: templates/union/announcements.html:37
 msgid ""
 "Bu duyuru kalıcı olarak silinsin mi? Bunun yerine arşivlemeyi düşünebilirsin."
 msgstr "Delete this announcement permanently? You could archive it instead."
 
+#: templates/union/announcements.html:43
 msgid "İlk duyuruyu yayımla; öğrenciler ana sayfada görecek."
 msgstr "Publish the first announcement; students will see it on the home page."
 
+#: templates/union/audit.html:8
 msgid "Panelde yapılan her şey"
 msgstr "Everything done in the panel"
 
+#: templates/union/audit.html:9
 msgid "Kayıtlar değiştirilemez ve silinemez. Öğrenciler bu sayfayı görmez."
 msgstr "Entries can't be changed or deleted. Students can't see this page."
 
-#| msgid "İşletme"
+#: templates/union/audit.html:15
 msgid "İşlem"
 msgstr "Action"
 
-#| msgid "Tüm türler"
+#: templates/union/audit.html:15
 msgid "Tüm işlemler"
 msgstr "All actions"
 
+#: templates/union/audit.html:16 templates/union/team.html:15
 msgid "Kişi"
 msgstr "Person"
 
+#: templates/union/audit.html:16
 msgid "Herkes"
 msgstr "Everyone"
 
+#: templates/union/audit.html:17 templates/union/inbox.html:27
 msgid "Uygula"
 msgstr "Apply"
 
+#: templates/union/audit.html:31 templates/union/inbox.html:46
 msgid "Sayfalar"
 msgstr "Pages"
 
+#: templates/union/audit.html:32 templates/union/inbox.html:47
 msgid "Önceki"
 msgstr "Previous"
 
+#: templates/union/audit.html:33 templates/union/inbox.html:48
 #, python-format
 msgid "Sayfa %(n)s / %(total)s"
 msgstr "Page %(n)s of %(total)s"
 
+#: templates/union/audit.html:34 templates/union/inbox.html:49
 msgid "Sonraki"
 msgstr "Next"
 
+#: templates/union/audit.html:38
 msgid "Kayıt yok"
 msgstr "No entries"
 
+#: templates/union/audit.html:38
 msgid "Panelde işlem yapıldıkça burada görünür."
 msgstr "Actions taken in the panel will appear here."
 
+#: templates/union/dashboard.html:9
 #, python-format
-#| msgid "Bugün %(n)s paylaşım hakkın kaldı"
-#| msgid_plural "Bugün %(n)s paylaşım hakkın kaldı"
 msgid "Bugün %(n)s paylaşım yanıt bekliyor."
 msgid_plural "Bugün %(n)s paylaşım yanıt bekliyor."
 msgstr[0] "%(n)s post is waiting for a reply today."
 msgstr[1] "%(n)s posts are waiting for a reply today."
 
-#| msgid "Yanıt bekleyen paylaşım kalmadı. Güzel iş!"
+#: templates/union/dashboard.html:9
 msgid "Yanıt bekleyen paylaşım yok. Güzel iş!"
 msgstr "No posts are waiting for a reply. Nice work!"
 
+#: templates/union/dashboard.html:12
 msgid "Bekleyenleri yanıtla"
 msgstr "Reply to waiting posts"
 
-#| msgid "Yanıt bekleyen (Yeni)"
+#: templates/union/dashboard.html:18
 msgid "Yanıt bekleyen"
 msgstr "Awaiting reply"
 
+#: templates/union/dashboard.html:19
 #, python-format
 msgid "%(n)s günden uzun bekleyen"
 msgstr "Waiting more than %(n)s days"
 
+#: templates/union/dashboard.html:20
 msgid "Ortalama ilk yanıt (30 gün)"
 msgstr "Average first reply (30 days)"
 
-#| msgid "Sonuçlananlar"
+#: templates/union/dashboard.html:21
 msgid "Bu ay sonuçlanan"
 msgstr "Resolved this month"
 
+#: templates/union/dashboard.html:23
 #, python-format
 msgid ""
 "Son 30 günde yanıtlanan %(b)s paylaşımın %(a)s tanesine %(n)s gün içinde ilk "
 "yanıt verildi."
 msgstr "Of %(b)s posts answered in the last 30 days, %(a)s got a first reply within %(n)s days."
 
+#: templates/union/dashboard.html:23
 msgid "Hedef süre, Birliğin yanıt süresi sözü belirlenince güncellenecek."
 msgstr "The target will be updated once the Union sets its response-time promise."
 
+#: templates/union/dashboard.html:27
 msgid "Son 8 hafta"
 msgstr "Last 8 weeks"
 
+#: templates/union/dashboard.html:28 templates/union/dashboard.html:35
+#: templates/union/dashboard.html:43
 msgid "Gelen"
 msgstr "Incoming"
 
-#| msgid "Sonuçlananlar"
+#: templates/union/dashboard.html:28 templates/union/dashboard.html:35
+#: templates/union/dashboard.html:43 union/views.py:139
 msgid "Sonuçlanan"
 msgstr "Resolved"
 
+#: templates/union/dashboard.html:30
 msgid ""
 "Haftalara göre gelen ve sonuçlanan paylaşımlar. Ayrıntılar aşağıdaki tabloda."
 msgstr "Incoming and resolved posts by week. Details are in the table below."
 
-#| msgid "formda göster"
+#: templates/union/dashboard.html:41
 msgid "Tablo olarak göster"
 msgstr "Show as table"
 
+#: templates/union/dashboard.html:43
 msgid "Hafta"
 msgstr "Week"
 
+#: templates/union/dashboard.html:51
 msgid "Türlere göre"
 msgstr "By type"
 
+#: templates/union/dashboard.html:51 templates/union/dashboard.html:59
 msgid "Son 90 gün"
 msgstr "Last 90 days"
 
-#| msgid "sorun konuları"
+#: templates/union/dashboard.html:59
 msgid "En çok sorun gelen konular"
 msgstr "Topics with the most issues"
 
-#| msgid "Son paylaşımların"
+#: templates/union/dashboard.html:64
 msgid "Son 90 günde sorun paylaşılmadı."
 msgstr "No issues were posted in the last 90 days."
 
-#| msgid "En eski bekleyen"
+#: templates/union/dashboard.html:70
 msgid "En uzun bekleyenler"
 msgstr "Waiting longest"
 
+#: templates/union/dashboard.html:77 templates/union/inbox.html:41
+#: union/views.py:48
 #, python-format
 msgid "%(n)s gün"
 msgid_plural "%(n)s gün"
 msgstr[0] "%(n)s day"
 msgstr[1] "%(n)s days"
 
-#| msgid "Yanıt bekleyen yeni paylaşım"
+#: templates/union/dashboard.html:81
 msgid "Yanıt bekleyen paylaşım yok."
 msgstr "No posts are waiting for a reply."
 
-#| msgid "işlem"
+#: templates/union/dashboard.html:84
 msgid "Son işlemler"
 msgstr "Recent activity"
 
+#: templates/union/dashboard.html:88 templates/union/detail.html:19
+#: templates/union/team.html:21
 #, python-format
 msgid "%(ago)s önce"
 msgstr "%(ago)s ago"
 
+#: templates/union/dashboard.html:91 templates/union/detail.html:148
 msgid "Henüz işlem yapılmadı."
 msgstr "No actions yet."
 
-#| msgid "etkinlik"
+#: templates/union/dashboard.html:97 templates/union/event_form.html:3
+#: templates/union/event_form.html:9 templates/union/events.html:11
 msgid "Yeni etkinlik"
 msgstr "New event"
 
-#| msgid "İlgili duyurular"
+#: templates/union/dashboard.html:101
 msgid "Yayındaki duyurular"
 msgstr "Live announcements"
 
+#: templates/union/dashboard.html:101
 msgid "Yönet"
 msgstr "Manage"
 
-#| msgid "Henüz duyuru yok"
+#: templates/union/dashboard.html:104
 msgid "Yayında duyuru yok."
 msgstr "No live announcements."
 
+#: templates/union/detail.html:5 templates/union/inbox.html:8
 msgid "Gelen paylaşımlar"
 msgstr "Incoming posts"
 
+#: templates/union/detail.html:24
 msgid "Rehberlik servisine aktarıldı"
 msgstr "Referred to the counselling service"
 
+#: templates/union/detail.html:41
 msgid "Öğrenci yardım etmek istiyor"
 msgstr "Student wants to help"
 
+#: templates/union/detail.html:45
 msgid "Yalnızca Birlik görür; paylaşmayın."
 msgstr "Only the Union sees this; don't share it."
 
+#: templates/union/detail.html:49
 msgid ""
 "Uygun bulunan sponsorluk önerileri KoçBenefits'teki sponsorluk sürecine elle "
 "aktarılır."
 msgstr "Suitable sponsorship ideas are moved to the KoçBenefits sponsorship process by hand."
 
+#: templates/union/detail.html:55
 msgid "Öğrenci yanıtları “Öğrenci Birliği” adıyla görür."
 msgstr "Students see replies as coming from the “Student Union”."
 
+#: templates/union/detail.html:60
 msgid "Öğrenci"
 msgstr "Student"
 
+#: templates/union/detail.html:75
 msgid ""
 "Öğrenci adının Birliğe görünmemesini seçti. Kimlik yalnızca ciddi bir "
 "güvenlik durumunda site yöneticisi tarafından açılabilir."
 msgstr "The student chose to hide their name from the Union. Their identity can only be revealed by the site administrator in a serious safety situation."
 
+#: templates/union/detail.html:82
 msgid "Yanıtla ve durumu güncelle"
 msgstr "Reply and update status"
 
+#: templates/union/detail.html:91
 msgid "Hazır yanıtlar:"
 msgstr "Quick replies:"
 
+#: templates/union/detail.html:92
 msgid ""
 "Paylaşımın için teşekkürler. Konuyu inceliyoruz; gelişme olduğunda buradan "
 "haber vereceğiz."
 msgstr "Thanks for your post. We're looking into it and will update you here when there's news."
 
-#| msgid "İnceleniyor"
+#: templates/union/detail.html:92
 msgid "İnceliyoruz"
 msgstr "Looking into it"
 
-#| msgid ""
-#| "Birlik konuyu okul yönetimine iletti; oradan gelecek yanıtı bekliyor."
+#: templates/union/detail.html:93
 msgid ""
 "Konuyu okul yönetimine ilettik. Yanıt geldiğinde seni bilgilendireceğiz."
 msgstr "We've passed this to the school administration and will let you know when they reply."
 
-#| msgid "Okul yönetimine iletildi"
+#: templates/union/detail.html:93
 msgid "Yönetime ilettik"
 msgstr "Sent to admin"
 
+#: templates/union/detail.html:94
 msgid ""
 "Teşekkürler! Konu çözüldü. Başka bir sorun olursa yeniden paylaşabilirsin."
 msgstr "Thanks! This has been resolved. If anything else comes up, post again."
 
+#: templates/union/detail.html:94
 msgid "Çözüldü"
 msgstr "Resolved"
 
+#: templates/union/detail.html:95
 msgid ""
 "Bu konu Öğrenci Birliğinin karar verebileceği bir konu değil. Görüşünü okul "
 "yönetimiyle yaptığımız toplantıda gündeme getireceğiz."
 msgstr "This isn't something the Student Union can decide. We'll raise your view in our meeting with the school administration."
 
+#: templates/union/detail.html:95
 msgid "Yetkimiz dışında"
 msgstr "Outside our remit"
 
+#: templates/union/detail.html:97 templates/union/email/status_message.txt:7
 msgid "Gerekçe"
 msgstr "Reason"
 
+#: templates/union/detail.html:97 union/forms.py:17 union/forms.py:63
 msgid "Öğrenciye açıklama"
 msgstr "Note to the student"
 
+#: templates/union/detail.html:101
 msgid "Kaydet ve öğrenciye bildir"
 msgstr "Save and notify the student"
 
+#: templates/union/detail.html:102
 msgid "Öğrenci okul e-postasına bir bildirim alır."
 msgstr "The student gets an email at their school address."
 
+#: templates/union/detail.html:105 union/forms.py:42
 msgid "Öğrenci bu paylaşımı geri çekti; artık güncellenemez."
 msgstr "The student withdrew this post; it can no longer be updated."
 
+#: templates/union/detail.html:110 templates/union/event_form.html:22
 msgid "Takvime ekle"
 msgstr "Add to calendar"
 
+#: templates/union/detail.html:112
 msgid ""
 "Öneri kabul edildiyse etkinlik olarak takvime ekle. Öneri “Tamamlandı” olur, "
 "öğrenciye bildirim gider ve etkinlikte “bir öğrenci önerisiyle düzenlendi” "
 "yazar."
 msgstr "If the idea was accepted, add it to the calendar as an event. The idea becomes “Done”, the student is notified and the event shows it came from a student."
 
+#: templates/union/detail.html:114
 msgid "Etkinlik bilgilerini gir"
 msgstr "Enter event details"
 
+#: templates/union/detail.html:122
 msgid "Takvime ekle ve bildir"
 msgstr "Add to calendar and notify"
 
+#: templates/union/detail.html:126
 msgid "Etkinlik önerilerini takvime yalnızca Birlik yöneticisi ekleyebilir."
 msgstr "Only a Union admin can add event ideas to the calendar."
 
+#: templates/union/detail.html:132
 msgid "Hassas içerik mi?"
 msgstr "Sensitive content?"
 
+#: templates/union/detail.html:134
 msgid ""
 "Bu paylaşım rehberlik servisine aktarıldı. Birlik bu konuyu kendi başına ele "
 "almaz."
 msgstr "This post was referred to the counselling service. The Union doesn't handle it on its own."
 
+#: templates/union/detail.html:136
 msgid ""
 "Zorbalık, taciz, kendine zarar verme ya da bir öğrencinin güvenliğiyle "
 "ilgili içerikleri Birlik kendi başına ele almaz; okulun rehberlik servisine "
 "aktarır."
 msgstr "The Union doesn't handle bullying, harassment, self-harm or anything about a student's safety on its own; it refers it to the school counselling service."
 
+#: templates/union/detail.html:137
 msgid ""
 "Bu paylaşımı rehberlik servisine aktarıldı olarak işaretlemek istiyor musun? "
 "Bu işlem kayda geçer."
 msgstr "Mark this post as referred to the counselling service? This action is logged."
 
+#: templates/union/detail.html:139
 msgid "Rehberlik servisine aktar"
 msgstr "Refer to counselling"
 
+#: templates/union/detail.html:149
 msgid "Yalnızca Birlik üyeleri görür."
 msgstr "Only Union members can see this."
 
+#: templates/union/email/status_message.txt:3
 #, python-format
 msgid "Öğrenci Birliği “%(title)s” başlıklı paylaşımını güncelledi."
 msgstr "The Student Union updated your post “%(title)s”."
 
+#: templates/union/email/status_message.txt:5 templates/union/inbox.html:13
+#: templates/union/inbox.html:32
 msgid "Durum"
 msgstr "Status"
 
+#: templates/union/email/status_message.txt:7
 msgid "Birliğin notu"
 msgstr "Note from the Union"
 
+#: templates/union/email/status_message.txt:10
 msgid "Paylaşımının tüm geçmişini buradan görebilirsin:"
 msgstr "You can see the full history of your post here:"
 
+#: templates/union/email/status_subject.txt:1
 #, python-format
 msgid "Paylaşımına yeni bir not: %(title)s"
 msgstr "New note on your post: %(title)s"
 
+#: templates/union/email/status_subject.txt:1
 #, python-format
 msgid "Paylaşımının durumu: %(status)s · %(title)s"
 msgstr "Your post is now %(status)s · %(title)s"
 
-#| msgid "Etkinliği anlat"
+#: templates/union/event_delete.html:3 templates/union/event_delete.html:9
+msgid "Etkinliği sil"
+msgstr "Delete event"
+
+#: templates/union/event_delete.html:9
+msgid "Etkinlik takvimden kalkar. Bu işlem geri alınamaz."
+msgstr "The event is removed from the calendar. This can't be undone."
+
+#: templates/union/event_delete.html:13 templates/union/event_postpone.html:16
+msgid "Ertelendi, yeni tarih belli değil"
+msgstr "Postponed, new date not set"
+
+#: templates/union/event_delete.html:19 union/forms.py:177
+msgid "Öğrencilere iptal duyurusu yayımla"
+msgstr "Publish a cancellation announcement for students"
+
+#: templates/union/event_delete.html:20
+msgid ""
+"Ana sayfada “İptal edildi” başlıklı bir duyuru yayımlanır. Etkinlik "
+"yanlışlıkla eklendiyse işareti kaldırabilirsin."
+msgstr "An announcement titled “Cancelled” is published on the home page. If the event was added by mistake, untick this."
+
+#: templates/union/event_delete.html:22
+msgid ""
+"Bu etkinliğe bağlı eski duyurular arşive alınır; öğrenciler iptal edilen "
+"etkinliğin davetini görmez."
+msgstr "Earlier announcements linked to this event are archived, so students don't see an invitation to a cancelled event."
+
+#: templates/union/event_delete.html:23
+msgid ""
+"Etkinlik bir öğrenci önerisinden doğdu: öneren öğrencinin paylaşımına iptal "
+"notu düşer ve kendisine e-posta gider."
+msgstr "This event came from a student's idea: a cancellation note is added to their post and they get an email."
+
+#: templates/union/event_delete.html:26
+msgid "Bu etkinlik geçmişte kaldığı için öğrencilere iptal duyurusu gitmez."
+msgstr "This event is in the past, so no cancellation announcement is sent."
+
+#: templates/union/event_delete.html:31
+msgid "Siliniyor…"
+msgstr "Deleting…"
+
+#: templates/union/event_delete.html:31
+msgid "Sil ve bildir"
+msgstr "Delete and notify"
+
+#: templates/union/event_delete.html:36
+msgid "Sadece tarih ya da yer mi değişti?"
+msgstr "Only the date or place changed?"
+
+#: templates/union/event_delete.html:37
+msgid ""
+"Silmek yerine etkinliği düzenle ve değişikliği bir duyuruyla bildir; "
+"öğrenciler yeni bilgiyi takvimde görür."
+msgstr "Instead of deleting, edit the event and announce the change; students will see the new details on the calendar."
+
+#: templates/union/event_delete.html:38 templates/union/event_form.html:3
+#: templates/union/event_form.html:9
 msgid "Etkinliği düzenle"
 msgstr "Edit event"
 
+#: templates/union/event_form.html:9
 msgid "Öğrencilerin takviminde görünür."
 msgstr "Shown on students' calendar."
 
-#| msgid "Bu etkinlik senin önerindi!"
+#: templates/union/event_form.html:10
 msgid "Bu etkinlik bir öğrenci önerisinden doğdu"
 msgstr "This event came from a student's idea"
 
-#| msgid "Önerini anlat"
+#: templates/union/event_form.html:10
 msgid "Öneriyi aç"
 msgstr "Open the idea"
 
+#: templates/union/event_form.html:27
 msgid "Unutma"
 msgstr "Remember"
 
+#: templates/union/event_form.html:29
 msgid ""
 "Bir öğrenci önerisini takvime eklemek için öneriyi Paylaşımlar'dan aç ve "
 "“Takvime ekle”yi kullan; öğrenciye bildirim gider."
 msgstr "To add a student's idea to the calendar, open it from Posts and use “Add to calendar”; the student is notified."
 
+#: templates/union/event_form.html:30
 msgid "Yer ve saat net olsun; öğrenciler telefondan bakıyor."
 msgstr "Make the place and time clear; students check on their phones."
 
-#| msgid "Etkinlik önerisi"
+#: templates/union/event_postpone.html:3 templates/union/event_postpone.html:10
+msgid "Etkinliği ertele"
+msgstr "Postpone event"
+
+#: templates/union/event_postpone.html:11
+msgid "Ertelenen etkinliğin yeni tarihi belli olduğunda buradan gir."
+msgstr "When the postponed event has a new date, enter it here."
+
+#: templates/union/event_postpone.html:11
+msgid ""
+"Etkinlik yeni tarihine taşınır ya da tarihi belli olana kadar takvimden "
+"çekilir."
+msgstr "The event moves to its new date, or comes off the calendar until a date is set."
+
+#: templates/union/event_postpone.html:26
+msgid ""
+"Etkinlik takvimde yeni tarihine taşınır ve “Ertelendi” etiketiyle görünür."
+msgstr "The event moves to its new date on the calendar and shows a “Postponed” label."
+
+#: templates/union/event_postpone.html:26
+msgid ""
+"Etkinlik takvimden çekilir; Takvim sayfasında “Ertelenen, tarihi belli "
+"olmayanlar” bölümünde durur."
+msgstr "The event comes off the calendar and is listed under “Postponed, date to be announced” on the Calendar page."
+
+#: templates/union/event_postpone.html:38 union/forms.py:202
+msgid "Öğrencilere duyuru yayımla"
+msgstr "Publish an announcement for students"
+
+#: templates/union/event_postpone.html:39
+msgid "Ana sayfada “Yeni tarih belli oldu” duyurusu yayımlanır."
+msgstr "A “New date set” announcement is published on the home page."
+
+#: templates/union/event_postpone.html:39
+msgid "Ana sayfada “Ertelendi” duyurusu yayımlanır; eski ve yeni tarih yazar."
+msgstr "A “Postponed” announcement is published on the home page, showing the original and new dates."
+
+#: templates/union/event_postpone.html:41
+msgid ""
+"Bu etkinliğe bağlı eski duyurular arşive alınır; öğrenciler eski tarihli "
+"daveti görmez."
+msgstr "Earlier announcements linked to this event are archived, so students don't see the invitation with the old date."
+
+#: templates/union/event_postpone.html:42
+msgid ""
+"Etkinlik bir öğrenci önerisinden doğdu: öneren öğrencinin paylaşımına not "
+"düşer ve kendisine e-posta gider."
+msgstr "This event came from a student's idea: a note is added to their post and they get an email."
+
+#: templates/union/event_postpone.html:47
+msgid "Yeni tarihi kaydet"
+msgstr "Save new date"
+
+#: templates/union/event_postpone.html:47
+msgid "Ertele ve bildir"
+msgstr "Postpone and notify"
+
+#: templates/union/event_postpone.html:52
+msgid "Erteleme mi, iptal mi?"
+msgstr "Postpone or cancel?"
+
+#: templates/union/event_postpone.html:53
+msgid ""
+"Etkinlik yapılmayacaksa ertelemek yerine sil; öğrencilere “İptal edildi” "
+"duyurusu gider. Yalnızca saat ya da yer küçük bir değişiklikse etkinliği "
+"düzenlemek de yeterli olabilir."
+msgstr "If the event won't happen, delete it instead of postponing; students get a “Cancelled” announcement. If only the time or place changes slightly, editing the event may be enough."
+
+#: templates/union/events.html:8
 msgid "Etkinlik yönetimi"
 msgstr "Manage events"
 
+#: templates/union/events.html:9
 msgid ""
 "Öğrenciler etkinlikleri Takvim sayfasında görür. Öğrenci önerisinden "
 "doğanlar yıldızla işaretlenir."
 msgstr "Students see events on the Calendar page. Ones that came from a student's idea are starred."
 
-#| msgid "Yaklaşan etkinlikler"
+#: templates/union/events.html:15
 msgid "Yaklaşan"
 msgstr "Upcoming"
 
-#| msgid "Geçmiş etkinlik"
+#: templates/union/events.html:28
 msgid "Geçmiş etkinlik yok."
 msgstr "No past events."
 
+#: templates/union/inbox.html:9
 msgid "Öğrencilerden gelen sorun ve öneriler. Her paylaşım bir yanıt almalı."
 msgstr "Issues and ideas from students. Every post should get a reply."
 
+#: templates/union/inbox.html:20
 msgid "Başlık ya da metinde ara"
 msgstr "Search titles and text"
 
+#: templates/union/inbox.html:20
 msgid "Ara"
 msgstr "Search"
 
+#: templates/union/inbox.html:21
 msgid "Tür"
 msgstr "Type"
 
+#: templates/union/inbox.html:21
 msgid "Tüm türler"
 msgstr "All types"
 
+#: templates/union/inbox.html:22
 msgid "Tüm konular"
 msgstr "All topics"
 
-#| msgid "açıklama"
+#: templates/union/inbox.html:23
 msgid "Sıralama"
 msgstr "Sort"
 
-#| msgid "Önceki ay"
+#: templates/union/inbox.html:24
 msgid "Önce en yeni"
 msgstr "Newest first"
 
-#| msgid "En eski bekleyen"
+#: templates/union/inbox.html:25
 msgid "Önce en uzun bekleyen"
 msgstr "Longest waiting first"
 
+#: templates/union/inbox.html:32
 msgid "Paylaşım"
 msgstr "Post"
 
+#: templates/union/inbox.html:32
 msgid "Gönderen"
 msgstr "Sender"
 
+#: templates/union/inbox.html:32
 msgid "Bekleme"
 msgstr "Waiting"
 
+#: templates/union/inbox.html:37
 msgid "Rehberlik"
 msgstr "Counselling"
 
+#: templates/union/inbox.html:41
 #, python-format
 msgid "%(n)s günden uzun süredir yanıt bekliyor"
 msgstr "Waiting for a reply for more than %(n)s days"
 
+#: templates/union/inbox.html:55
 msgid "Bu filtrelere uyan paylaşım yok"
 msgstr "No posts match these filters"
 
+#: templates/union/inbox.html:56
 msgid "Yanıt bekleyen paylaşım kalmadı. Güzel iş!"
 msgstr "No posts are waiting for a reply. Nice work!"
 
+#: templates/union/inbox.html:56
 msgid "Filtreleri değiştirip yeniden dene."
 msgstr "Change the filters and try again."
 
-#| msgid "Öğrenci Birliği"
+#: templates/union/team.html:8
 msgid "Öğrenci Birliği ekibi"
 msgstr "Student Union team"
 
+#: templates/union/team.html:9
 #, python-format
 msgid "Panelde %(n)s kişi var."
 msgid_plural "Panelde %(n)s kişi var."
 msgstr[0] "There is %(n)s person in the panel."
 msgstr[1] "There are %(n)s people in the panel."
 
+#: templates/union/team.html:9
 #, python-format
 msgid "%(n)s kişi Birlik yöneticisi."
 msgid_plural "%(n)s kişi Birlik yöneticisi."
 msgstr[0] "%(n)s is a Union admin."
 msgstr[1] "%(n)s are Union admins."
 
+#: templates/union/team.html:15
 msgid "Yanıt (30 gün)"
 msgstr "Replies (30 days)"
 
-#| msgid "işlem"
+#: templates/union/team.html:15
 msgid "Son işlem"
 msgstr "Last action"
 
+#: templates/union/team.html:24
 msgid "Panelde henüz kimse yok"
 msgstr "No one is in the panel yet"
 
+#: templates/union/team.html:28
 msgid ""
 "Birliğe yeni üye eklemek ya da rol değiştirmek için site yöneticisine "
 "başvur. Roller yönetim panelindeki gruplarla verilir."
 msgstr "To add a member or change a role, contact the site administrator. Roles are given through groups in the admin site."
 
+#: union/forms.py:15
 msgid "Yeni durum"
 msgstr "New status"
 
+#: union/forms.py:20
 msgid "Öğrenciye bir açıklama yaz. Durum değişikliği açıklamasız gönderilemez."
 msgstr "Write a note to the student. A status change can't be sent without one."
 
+#: union/forms.py:26
 msgid "Durumu değiştirme, yalnızca not ekle"
 msgstr "Keep status, just add a note"
 
+#: union/forms.py:30
 msgid ""
 "Öğrenci bunu paylaşımının sayfasında görecek ve e-postayla haberdar olacak."
 msgstr "The student will see this on their post's page and get an email."
 
+#: union/forms.py:44
 msgid "Gerekçe yazmadan reddedemezsin."
 msgstr "You can't decline without giving a reason."
 
+#: union/forms.py:56 union/forms.py:151
 msgid "Etkinlik adı"
 msgstr "Event name"
 
+#: union/forms.py:59 union/forms.py:153
 msgid "Bitiş"
 msgstr "End"
 
+#: union/forms.py:66
 msgid "Boş bırakılırsa öğrenciye “Önerin takvime alındı” yazılır."
 msgstr "If left empty, the student sees “Your idea is on the calendar”."
 
-#| msgid "metin"
+#: union/forms.py:118
 msgid "Metin"
 msgstr "Text"
 
-#| msgid "yayın zamanı"
+#: union/forms.py:119
 msgid "Yayın zamanı"
 msgstr "Publish time"
 
-#| msgid "bağlı etkinlik"
+#: union/forms.py:120
 msgid "Bağlı etkinlik"
 msgstr "Linked event"
 
-#| msgid "İleri bir zaman seçilirse duyuru o an yayımlanır."
+#: union/forms.py:129
 msgid ""
 "Şimdiki zaman bırakılırsa hemen yayımlanır; ileri bir zaman seçilirse o an "
 "yayımlanır."
 msgstr "Leave the current time to publish now; pick a future time to schedule it."
 
+#: union/forms.py:132
 msgid "Yok"
 msgstr "None"
 
-#| msgid "Bu etkinlikle ilgili duyuru yok."
+#: union/forms.py:142
 msgid "Bu etkinlik için duyuru da yayımla"
 msgstr "Also publish an announcement for this event"
 
+#: union/forms.py:144
 msgid "Duyuru etkinliğe bağlanır; öğrenciler ana sayfadan etkinliğe geçebilir."
 msgstr "The announcement is linked to the event; students can jump to it from the home page."
 
+#: union/forms.py:171
+msgid "İptal nedeni"
+msgstr "Reason for cancelling"
+
+#: union/forms.py:175
+msgid ""
+"İsteğe bağlı. Yazarsan duyuruya eklenir; örneğin “Hava koşulları nedeniyle”."
+msgstr "Optional. If you add one, it's included in the announcement, e.g. “Due to the weather”."
+
+#: union/forms.py:187
+msgid "Yeni tarih daha sonra duyurulacak"
+msgstr "New date to be announced later"
+
+#: union/forms.py:191
+msgid "Yeni başlangıç"
+msgstr "New start"
+
+#: union/forms.py:193
+msgid "Yeni bitiş"
+msgstr "New end"
+
+#: union/forms.py:194
+msgid "Boş bırakılırsa etkinliğin süresi korunur."
+msgstr "If left empty, the event keeps its original length."
+
+#: union/forms.py:198
+msgid "Erteleme nedeni"
+msgstr "Reason for postponing"
+
+#: union/forms.py:200
+msgid "İsteğe bağlı. Yazarsan duyuruya ve etkinlik sayfasına eklenir."
+msgstr "Optional. If you add one, it's shown in the announcement and on the event page."
+
+#: union/forms.py:217
+msgid "Yeni başlangıç zamanını gir."
+msgstr "Enter the new start time."
+
+#: union/forms.py:219
+msgid "Yeni tarih ileride olmalı."
+msgstr "The new date must be in the future."
+
+#: union/forms.py:221
+msgid "Yeni tarih eskisiyle aynı."
+msgstr "The new date is the same as the old one."
+
+#: union/models.py:14
 msgid "Durum değiştirdi"
 msgstr "Changed status"
 
+#: union/models.py:15
 msgid "Not ekledi"
 msgstr "Added a note"
 
+#: union/models.py:16
 msgid "Takvime dönüştürdü"
 msgstr "Added to calendar"
 
+#: union/models.py:17
 msgid "Rehberlik servisine aktardı"
 msgstr "Referred to counselling"
 
+#: union/models.py:18
 msgid "Duyuru yayımladı"
 msgstr "Published an announcement"
 
-#| msgid "Duyuru listesi"
+#: union/models.py:19
 msgid "Duyuruyu düzenledi"
 msgstr "Edited an announcement"
 
-#| msgid "Duyuru listesi"
+#: union/models.py:20
 msgid "Duyuruyu sildi"
 msgstr "Deleted an announcement"
 
-#| msgid "Etkinlik adı"
+#: union/models.py:21
 msgid "Etkinlik ekledi"
 msgstr "Added an event"
 
-#| msgid "Etkinliği anlat"
+#: union/models.py:22
 msgid "Etkinliği düzenledi"
 msgstr "Edited an event"
 
-#| msgid "Etkinliği anlat"
+#: union/models.py:23
 msgid "Etkinliği sildi"
 msgstr "Deleted an event"
 
+#: union/models.py:24
+msgid "Etkinliği erteledi"
+msgstr "Postponed an event"
+
+#: union/models.py:26
 msgid "yapan"
 msgstr "by"
 
+#: union/models.py:27
 msgid "işlem"
 msgstr "action"
 
+#: union/models.py:31
 msgid "ayrıntı"
 msgstr "detail"
 
+#: union/models.py:32
 msgid "zaman"
 msgstr "time"
 
+#: union/models.py:36
 msgid "işlem kaydı"
 msgstr "activity entry"
 
+#: union/models.py:37
 msgid "işlem kayıtları"
 msgstr "activity log"
 
+#: union/views.py:46
 #, python-format
 msgid "%(n)s saat"
 msgstr "%(n)s h"
 
-#| msgid "Açıklama"
+#: union/views.py:135
 msgid "Açık"
 msgstr "Open"
 
+#: union/views.py:138
 msgid "Okul yönetiminde"
 msgstr "With the administration"
 
+#: union/views.py:237
 msgid "Güncelleme kaydedilmedi; formu kontrol et."
 msgstr "The update wasn't saved; check the form."
 
+#: union/views.py:249
 msgid "Kaydedildi. Öğrenciye e-postayla bildirildi."
 msgstr "Saved. The student was notified by email."
 
+#: union/views.py:260
 msgid "Bu paylaşım takvime dönüştürülemez."
 msgstr "This post can't be added to the calendar."
 
+#: union/views.py:264
 msgid "Etkinlik eklenmedi; formu kontrol et."
 msgstr "The event wasn't added; check the form."
 
+#: union/views.py:267
 msgid "Önerin takvime alındı! Ayrıntılar etkinlik sayfasında."
 msgstr "Your idea is on the calendar! Details are on the event page."
 
+#: union/views.py:281
 msgid "Etkinlik takvime eklendi ve öğrenciye bildirildi."
 msgstr "The event was added to the calendar and the student was notified."
 
+#: union/views.py:294
 msgid ""
 "Rehberlik servisine aktarıldı olarak işaretlendi. Rehberlik servisiyle bugün "
 "iletişime geç."
 msgstr "Marked as referred to counselling. Contact the counselling service today."
 
+#: union/views.py:359
 #, python-format
 msgid "Duyuru planlandı; %(when)s tarihinde yayımlanacak."
 msgstr "Announcement scheduled; it will go live on %(when)s."
 
+#: union/views.py:361
 msgid "Duyuru kaydedildi ve yayında."
 msgstr "Announcement saved and live."
 
-#| msgid "Duyuru listesi"
+#: union/views.py:383
 msgid "Duyuru silindi."
 msgstr "Announcement deleted."
 
-#| msgid "Etkinlik takvimi"
+#: union/views.py:419
 msgid "Etkinlik kaydedildi."
 msgstr "Event saved."
 
-#| msgid "Etkinlik takvimi"
+#: union/views.py:479
+msgid "Etkinlik silindi ve öğrencilere iptal duyurusu yayımlandı."
+msgstr "Event deleted and a cancellation announcement was published for students."
+
+#: union/views.py:481
 msgid "Etkinlik takvimden silindi."
 msgstr "Event removed from the calendar."
+
+#: union/views.py:510
+msgid "Geçmiş bir etkinlik ertelenemez."
+msgstr "A past event can't be postponed."
+
+#: union/views.py:550
+msgid "Etkinlik güncellendi."
+msgstr "Event updated."
+
+#: union/views.py:550
+msgid "Öğrencilere duyuru yayımlandı."
+msgstr "An announcement was published for students."
+
+#~ msgid "Bu etkinlik takvimden silinsin mi?"
+#~ msgstr "Remove this event from the calendar?"
 
 #~| msgid "Bugün"
 #~ msgid "gün"

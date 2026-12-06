@@ -25,6 +25,16 @@
     pnav.scrollLeft = pcur.offsetLeft - pnav.offsetLeft - 16;
   }
 
+  // Erteleme formu: "tarih sonra duyurulacak" seçilince tarih alanları gizlenir
+  document.querySelectorAll('form[data-postpone]').forEach(function (form) {
+    var sync = function () {
+      var picked = form.querySelector('input[name="mode"]:checked');
+      form.classList.toggle('is-tbd', !!picked && picked.value === 'belirsiz');
+    };
+    form.querySelectorAll('input[name="mode"]').forEach(function (r) { r.addEventListener('change', sync); });
+    sync();
+  });
+
   // Filtre formları: seçim değişince kendiliğinden uygula
   document.querySelectorAll('form[data-autosubmit] select').forEach(function (sel) {
     sel.addEventListener('change', function () { sel.form.submit(); });

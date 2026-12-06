@@ -162,3 +162,63 @@ class EventForm(forms.ModelForm):
             self.fields[name].input_formats = [DT_FORMAT]
         if self.instance.pk:
             self.fields.pop("announce")
+
+
+class EventDeleteForm(forms.Form):
+    """Etkinlik silme onayı. Yaklaşan bir etkinlik silinirse öğrencilere iptal duyurusu gider."""
+
+    reason = forms.CharField(
+        label=_("İptal nedeni"),
+        required=False,
+        max_length=300,
+        widget=forms.Textarea(attrs={"rows": 3, "maxlength": 300}),
+        help_text=_("İsteğe bağlı. Yazarsan duyuruya eklenir; örneğin “Hava koşulları nedeniyle”."),
+    )
+    announce = forms.BooleanField(label=_("Öğrencilere iptal duyurusu yayımla"), required=False, initial=True)
+
+
+class EventPostponeForm(forms.Form):
+    """Etkinliği ertele: yeni tarih belliyse taşınır, değilse "tarih belli değil" olur.
+    Tarihi belli olmayan bir etkinlik için aynı form yeni tarihi belirlemekte kullanılır."""
+
+    DATE, TBD = "tarih", "belirsiz"
+    mode = forms.ChoiceField(
+        label=_("Yeni tarih"),
+        choices=[(DATE, _("Yeni tarih belli")), (TBD, _("Yeni tarih daha sonra duyurulacak"))],
+        widget=forms.RadioSelect,
+        initial=DATE,
+    )
+    starts_at = forms.DateTimeField(label=_("Yeni başlangıç"), required=False, widget=_dt_widget(), input_formats=[DT_FORMAT])
+    ends_at = forms.DateTimeField(
+        label=_("Yeni bitiş"), required=False, widget=_dt_widget(), input_formats=[DT_FORMAT],
+        help_text=_("Boş bırakılırsa etkinliğin süresi korunur."),
+    )
+    location = forms.CharField(label=_("Yer"), max_length=100)
+    reason = forms.CharField(
+        label=_("Erteleme nedeni"), required=False, max_length=300,
+        widget=forms.Textarea(attrs={"rows": 3, "maxlength": 300}),
+        help_text=_("İsteğe bağlı. Yazarsan duyuruya ve etkinlik sayfasına eklenir."),
+    )
+    announce = forms.BooleanField(label=_("Öğrencilere duyuru yayımla"), required=False, initial=True)
+
+    def __init__(self, *args, event, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.event = event
+        self.fields["location"].initial = event.location
+        if event.date_tbd:
+            # Tarihi belli olmayan etkinlik: tek seçenek yeni tarihi girmek
+            self.fields["mode"].choices = [(self.DATE, _("Yeni tarih belli"))]
+
+    def clean(self):
+        data = super().clean()
+        if data.get("mode") == self.DATE:
+            start, end = data.get("starts_at"), data.get("ends_at")
+            if not start:
+                self.add_error("starts_at", _("Yeni başlangıç zamanını gir."))
+            elif start <= timezone.now():
+                self.add_error("starts_at", _("Yeni tarih ileride olmalı."))
+            elif not self.event.date_tbd and start == self.event.starts_at:
+                self.add_error("starts_at", _("Yeni tarih eskisiyle aynı."))
+            if start and end and end <= start:
+                self.add_error("ends_at", _("Bitiş, başlangıçtan sonra olmalı."))
+        return data

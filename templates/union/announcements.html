@@ -21,10 +21,11 @@
           {% if a.is_archived %}<span class="chip s-geri_cekildi">{% translate "Arşivde" %}</span>
           {% elif a.publish_at > now %}<span class="chip s-inceleniyor">{% icon "clock" 12 %}{% blocktranslate trimmed with when=a.publish_at|date:"j M, H:i" %}Planlandı · {{ when }}{% endblocktranslate %}</span>
           {% else %}<span class="chip s-tamamlandi">{% translate "Yayında" %}</span>{% endif %}
+          {% if a.is_notice %}<span class="chip ann-kind k-{{ a.kind }}">{{ a.get_kind_display }}</span>{% endif %}
           {% if a.is_pinned and not a.is_archived %}<span class="pin">{% icon "pin" 13 %}{% translate "Sabitlendi" %}</span>{% endif %}
         </div>
         <h3><a href="{% url 'union:announcement_edit' a.pk %}">{{ a.title }}</a></h3>
-        <p>{{ a.body|truncatewords:30 }}</p>
+        <p>{{ a.summary|truncatewords:30 }}</p>
         <small class="muted">{{ a.publish_at|date:"j F Y, H:i" }}{% if a.event %} · {% icon "cal" 12 %} {{ a.event.title }}{% endif %}</small>
       </div>
       <div class="mg-actions">

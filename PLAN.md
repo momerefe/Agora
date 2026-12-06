@@ -41,6 +41,10 @@ Koç Okulu lise öğrencileri ile Öğrenci Birliği arasındaki bağı güçlen
   - Genel bakışta haftalık grafik, türlere/konulara göre dağılım, ortalama ilk yanıt süresi ve hedefi aşan paylaşımlar.
   - "Uzun bekleyen" eşiği şimdilik 3 gün (bölüm 9, soru 5 yanıtlanınca güncellenecek).
   - Duyuru ve etkinlik yönetimi panelde, yalnızca Birlik yöneticisinde; duyurular öğrencilere e-postayla gitmez (soru 11 açık).
+- **İptal ve erteleme** (7 Aralık 2026):
+  - Yaklaşan bir etkinlik silinirse öğrencilere "İptal edildi" duyurusu yayımlanır (yönetici isterse kapatabilir).
+  - Ertelemenin iki yolu var: yeni tarih belliyse etkinlik o tarihe taşınır ve "Ertelendi" etiketiyle görünür; belli değilse takvimden çekilir, "Ertelenen, tarihi belli olmayanlar" listesinde durur ve tarih sonradan girilir.
+  - Her iki durumda etkinliğe bağlı eski duyurular arşive alınır. Etkinlik bir öğrenci önerisinden doğduysa öneren öğrencinin paylaşımına not düşer ve kendisine Türkçe e-posta gider.
 
 Sitenin öğrenciye verdiği söz üç cümledir:
 
@@ -98,6 +102,7 @@ Paylaşımlar öğrenciden Birliğe giden yöndür; bu iki sayfa Birlikten öğr
 
 - Kabul edilen bir etkinlik önerisi, panelde tek adımla takvim etkinliğine dönüştürülür. Öneren öğrenci "önerin takvime alındı" bildirimi alır ve etkinlik sayfasında "bir öğrenci önerisiyle düzenlendi" notu görünür. Bu, sitenin işe yaradığının en görünür kanıtıdır.
 - Bir duyuru bir etkinliğe bağlanabilir; duyurudan etkinliğin ayrıntı sayfasına geçilir.
+- Etkinlik iptal edilir ya da ertelenirse öğrenciler bunu ana sayfadaki duyurudan ve takvimdeki "Ertelendi" etiketinden öğrenir; eski tarihli davetler arşive alınır.
 
 Takvim ilk sürümde yalnızca Öğrenci Birliği etkinliklerini gösterir. Katılım kaydı (etkinliğe "geliyorum" deme) ilk sürümde yoktur.
 

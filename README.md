@@ -57,7 +57,7 @@ Adres: `/birlik/`. Yalnızca **Birlik üyesi** ve **Birlik yöneticisi** gruplar
 | Paylaşımlar | Herkes | Durum sekmeleri, tür/konu filtresi, arama, "önce en uzun bekleyen" sıralaması, bekleme süresi uyarısı |
 | Paylaşım ayrıntısı | Herkes | Yanıt ve durum güncelleme (hazır yanıtlar), öğrenciye Türkçe e-posta, rehberliğe aktarma, işlem kaydı; etkinlik önerisini takvime ekleme yalnızca yöneticide |
 | Duyurular | Yönetici | Yayımlama, ileri tarihe planlama, sabitleme, arşivleme, düzenleme, silme, etkinliğe bağlama |
-| Etkinlikler | Yönetici | Ekleme (isteğe bağlı duyuruyla), düzenleme, silme; öğrenci önerisinden doğanlar işaretli |
+| Etkinlikler | Yönetici | Ekleme (isteğe bağlı duyuruyla), düzenleme, erteleme, iptal; öğrenci önerisinden doğanlar işaretli |
 | Ekip | Herkes | Üyeler, rolleri, son 30 günde yazdıkları yanıt sayısı, son işlemleri |
 | İşlem kaydı | Herkes | Paneldeki her işlem; işleme ve kişiye göre filtre. Değiştirilemez, silinemez |
 
@@ -70,6 +70,10 @@ Adres: `/birlik/`. Yalnızca **Birlik üyesi** ve **Birlik yöneticisi** gruplar
 - Duyuru ve etkinlikleri Birlik yöneticisi panelden (`/birlik/duyurular/`, `/birlik/etkinlikler/`) yönetir. Yönetim paneli (`/yonetim/`) site yöneticisi için yedek olarak kalır.
   - İleri tarihli bir duyuru o zamana kadar öğrencilere görünmez; arşive alınan duyuru Arşiv sekmesine geçer.
   - Öğrenci önerisinden doğan etkinlikte "bir öğrenci önerisiyle düzenlendi" yazar ve öneren öğrenci kendi paylaşımından etkinliğe gidebilir.
+  - **İptal:** yaklaşan bir etkinliği silmek önce onay sayfasını açar. Silinince öğrencilere "İptal edildi: …" duyurusu yayımlanır (isteğe bağlı neden yazılır), etkinliğe bağlı eski duyurular arşive alınır.
+  - **Erteleme** (Etkinlikler → Ertele): yeni tarih belliyse etkinlik o tarihe taşınır ve takvimde "Ertelendi" etiketiyle görünür. Belli değilse takvimden çekilir ve Takvim sayfasında "Ertelenen, tarihi belli olmayanlar" bölümünde durur; tarih belli olunca **Yeni tarih belirle** ile girilir. Her adımda öğrencilere duyuru yayımlanabilir, eski duyurular arşive alınır.
+  - İptal ve erteleme duyuruları ayrı bir türdür: kartta renkli etiket ("İptal edildi", "Ertelendi", "Yeni tarih belli"), etkinlik adı ve alt alta kısa satırlar (Yeni tarih, Eski tarih, Yer, Neden) görünür.
+  - Etkinlik bir öğrenci önerisinden doğduysa iptal ve ertelemede öneren öğrencinin paylaşımına not düşer ve kendisine Türkçe e-posta gider.
 - Denemek için örnek içerik: `.venv/bin/python manage.py ornek_pano` (başlıkları `[örnek]` ile başlar). Silmek için: `… ornek_pano --sil`.
 
 ## Tema

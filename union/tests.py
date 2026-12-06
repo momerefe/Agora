@@ -419,3 +419,196 @@ def test_chair_sees_management_tabs(client, chair):
     client.force_login(chair)
     html = client.get("/birlik/").content.decode()
     assert 'href="/birlik/duyurular/"' in html and 'href="/birlik/etkinlikler/"' in html and "Yeni duyuru" in html
+
+
+
+# ---------- etkinlik iptali ----------
+
+def _event(days, **kw):
+    from datetime import timedelta
+    from django.utils import timezone
+    start = timezone.now() + timedelta(days=days)
+    data = {"title": "Münazara finali", "location": "Konferans salonu", "starts_at": start, "ends_at": start + timedelta(hours=2)}
+    data.update(kw)
+    return Event.objects.create(**data)
+
+
+@pytest.mark.django_db
+def test_deleting_upcoming_event_announces_cancellation(client, chair, student):
+    from board.models import Announcement
+    e = _event(5)
+    invite = Announcement.objects.create(title="Münazara finaline davetlisiniz", body="Gel", event=e, is_pinned=True)
+    client.force_login(chair)
+    page = client.get(f"/birlik/etkinlikler/{e.pk}/sil/").content.decode()
+    assert 'name="announce" checked' in page
+    r = client.post(f"/birlik/etkinlikler/{e.pk}/sil/", {"announce": "on", "reason": "Salon tadilatta."})
+    assert r.status_code == 302
+    assert not Event.objects.exists()
+    cancel = Announcement.objects.get(title="Münazara finali", kind=Announcement.Kind.CANCELLED)
+    assert cancel.body.startswith("Planlanan tarih: ")
+    assert "\nYer: Konferans salonu\nNeden: Salon tadilatta." in cancel.body
+    assert [k for k, _ in cancel.notice_lines] == ["Planlanan tarih", "Yer", "Neden"]
+    assert cancel.created_by == chair
+    invite.refresh_from_db()
+    assert invite.is_archived and not invite.is_pinned  # eski davet arşivde
+    # öğrenci ana sayfada iptali görür, daveti görmez
+    client.force_login(student)
+    home = client.get("/").content.decode()
+    assert "İptal edildi" in home and "Münazara finali" in home and "davetlisiniz" not in home
+    assert '<dt>Neden</dt><dd>Salon tadilatta.</dd>' in home
+    entry = AuditEntry.objects.get(action="etk_sil")
+    assert "iptal duyurusu yayımlandı" in entry.detail and "1 bağlı duyuru arşive alındı" in entry.detail
+
+
+@pytest.mark.django_db
+def test_delete_without_announcement(client, chair):
+    from board.models import Announcement
+    e = _event(5)
+    client.force_login(chair)
+    client.post(f"/birlik/etkinlikler/{e.pk}/sil/", {"reason": ""})  # kutu işaretsiz
+    assert not Event.objects.exists() and not Announcement.objects.exists()
+
+
+@pytest.mark.django_db
+def test_deleting_past_event_never_announces(client, chair):
+    from board.models import Announcement
+    e = _event(-10)
+    client.force_login(chair)
+    assert "iptal duyurusu gitmez" in client.get(f"/birlik/etkinlikler/{e.pk}/sil/").content.decode()
+    client.post(f"/birlik/etkinlikler/{e.pk}/sil/", {"announce": "on"})
+    assert not Event.objects.exists() and not Announcement.objects.exists()
+
+
+@pytest.mark.django_db
+def test_cancelling_student_idea_event_notifies_student(client, chair, student):
+    idea = make(student, kind=Kind.EVENT, title="Açık hava sineması", event_audience="tum")
+    idea.record(Status.DONE, "Önerin takvime alındı!", actor=chair)
+    e = _event(10, title="Açık hava sineması", location="Avlu", source_submission=idea)
+    client.force_login(chair)
+    client.post(f"/birlik/etkinlikler/{e.pk}/sil/", {"announce": "on", "reason": "Yağmur bekleniyor."})
+    idea.refresh_from_db()
+    assert idea.status == Status.DONE
+    note = idea.updates.last().note
+    assert "“Açık hava sineması” etkinliği iptal edildi" in note and "Yağmur bekleniyor." in note
+    assert len(mail.outbox) == 1 and mail.outbox[0].to == ["deniz@stu.koc.k12.tr"]
+    assert "Paylaşımına yeni bir not" in mail.outbox[0].subject
+
+
+@pytest.mark.django_db
+def test_member_cannot_delete_events(client, member):
+    e = _event(5)
+    client.force_login(member)
+    assert client.get(f"/birlik/etkinlikler/{e.pk}/sil/").status_code == 404
+    assert client.post(f"/birlik/etkinlikler/{e.pk}/sil/", {"announce": "on"}).status_code == 404
+    assert Event.objects.exists()
+
+
+# ---------- etkinlik erteleme ----------
+
+def _dt(days, hour=14):
+    from datetime import timedelta
+    from django.utils import timezone
+    return (timezone.localtime() + timedelta(days=days)).replace(hour=hour, minute=0, second=0, microsecond=0)
+
+
+@pytest.mark.django_db
+def test_postpone_to_new_date(client, chair, student):
+    from board.models import Announcement
+    e = _event(5, starts_at=_dt(5), ends_at=_dt(5, 16))
+    invite = Announcement.objects.create(title="Finale davetlisiniz", body="Gel", event=e)
+    old = e.starts_at
+    new = _dt(19)
+    client.force_login(chair)
+    assert "Etkinliği ertele" in client.get(f"/birlik/etkinlikler/{e.pk}/ertele/").content.decode()
+    r = client.post(f"/birlik/etkinlikler/{e.pk}/ertele/", {"mode": "tarih", "starts_at": new.strftime("%Y-%m-%dT%H:%M"),
+                                                          "location": "Spor salonu", "reason": "Salon tadilatta.", "announce": "on"})
+    assert r.status_code == 302
+    e.refresh_from_db()
+    assert e.starts_at == new and e.ends_at == new + (_dt(5, 16) - _dt(5))  # süre korundu
+    assert e.postponed_from == old and not e.date_tbd and e.location == "Spor salonu" and e.status_note == "Salon tadilatta."
+    a = Announcement.objects.get(title="Münazara finali", kind=Announcement.Kind.POSTPONED)
+    assert a.event == e
+    assert [k for k, _ in a.notice_lines] == ["Yeni tarih", "Eski tarih", "Yer", "Neden"]
+    assert "Yer: Spor salonu" in a.body and "Neden: Salon tadilatta." in a.body
+    invite.refresh_from_db()
+    assert invite.is_archived
+    assert AuditEntry.objects.filter(action="etk_ertele").exists()
+    # öğrenci tarafı
+    client.force_login(student)
+    html = client.get(f"/takvim/?ay={new:%Y-%m}").content.decode()
+    assert "Münazara finali" in html and 'postponed' in html
+    detail = client.get(f"/takvim/etkinlik/{e.pk}/").content.decode()
+    assert "Bu etkinlik ertelendi." in detail and "Eski tarih:" in detail and "Salon tadilatta." in detail
+
+
+@pytest.mark.django_db
+def test_postpone_without_date_then_set_date(client, chair, student):
+    from board.models import Announcement
+    e = _event(5)
+    client.force_login(chair)
+    client.post(f"/birlik/etkinlikler/{e.pk}/ertele/", {"mode": "belirsiz", "location": e.location, "announce": "on"})
+    e.refresh_from_db()
+    assert e.date_tbd and e.postponed_from
+    assert e not in Event.objects.upcoming() and e in Event.objects.date_tbd()
+    tbd = Announcement.objects.get(title="Münazara finali", kind=Announcement.Kind.POSTPONED)
+    assert tbd.body.startswith("Yeni tarih: Daha sonra duyurulacak\nEski tarih: ")
+    # öğrenci takvimde ayrı bölümde görür, etkinlik sayfasında "daha sonra duyurulacak"
+    client.force_login(student)
+    cal = client.get("/takvim/").content.decode()
+    assert "Ertelenen, tarihi belli olmayanlar" in cal and "Münazara finali" in cal.split("Ertelenen, tarihi belli olmayanlar")[1]
+    assert "Daha sonra duyurulacak" in client.get(f"/takvim/etkinlik/{e.pk}/").content.decode()
+    # yeni tarih belli oldu
+    client.force_login(chair)
+    page = client.get(f"/birlik/etkinlikler/{e.pk}/ertele/").content.decode()
+    assert "Yeni tarih belirle" in page and 'value="belirsiz"' not in page
+    new = _dt(25)
+    client.post(f"/birlik/etkinlikler/{e.pk}/ertele/", {"mode": "tarih", "starts_at": new.strftime("%Y-%m-%dT%H:%M"), "location": e.location, "announce": "on"})
+    e.refresh_from_db()
+    assert not e.date_tbd and e.starts_at == new and e in Event.objects.upcoming()
+    assert Announcement.objects.filter(title="Münazara finali", kind=Announcement.Kind.RESCHEDULED, is_archived=False).exists()
+    tbd.refresh_from_db()
+    assert tbd.is_archived  # eski erteleme duyurusu arşivde
+
+
+@pytest.mark.django_db
+def test_cancel_postponed_tbd_event(client, chair):
+    from board.models import Announcement
+    e = _event(5)
+    client.force_login(chair)
+    client.post(f"/birlik/etkinlikler/{e.pk}/ertele/", {"mode": "belirsiz", "location": e.location})
+    assert "Ertelendi, yeni tarih belli değil" in client.get(f"/birlik/etkinlikler/{e.pk}/sil/").content.decode()
+    client.post(f"/birlik/etkinlikler/{e.pk}/sil/", {"announce": "on"})
+    assert not Event.objects.filter(pk=e.pk).exists()
+    body = Announcement.objects.get(title="Münazara finali", kind=Announcement.Kind.CANCELLED).body
+    assert "yeni bir tarihte de yapılmayacak" in body and "Planlanan tarih" not in body
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("data,field", [
+    ({"mode": "tarih", "starts_at": ""}, "starts_at"),
+    ({"mode": "tarih", "starts_at": "2020-01-01T10:00"}, "starts_at"),
+    ({"mode": "tarih", "starts_at": "2099-01-01T10:00", "ends_at": "2099-01-01T09:00"}, "ends_at"),
+])
+def test_postpone_validation(client, chair, data, field):
+    e = _event(5)
+    client.force_login(chair)
+    r = client.post(f"/birlik/etkinlikler/{e.pk}/ertele/", {"location": "Salon", **data})
+    assert r.status_code == 200 and field in r.context["form"].errors
+    e.refresh_from_db()
+    assert e.postponed_from is None
+
+
+@pytest.mark.django_db
+def test_postpone_notifies_idea_author_and_rules(client, chair, member, student):
+    idea = make(student, kind=Kind.EVENT, title="Açık hava sineması", event_audience="tum")
+    idea.record(Status.DONE, "Önerin takvime alındı!", actor=chair)
+    e = _event(10, title="Açık hava sineması", location="Avlu", source_submission=idea)
+    client.force_login(member)
+    assert client.get(f"/birlik/etkinlikler/{e.pk}/ertele/").status_code == 404  # yalnızca yönetici
+    client.force_login(chair)
+    client.post(f"/birlik/etkinlikler/{e.pk}/ertele/", {"mode": "belirsiz", "location": "Avlu", "reason": "Yağmur."})
+    assert "“Açık hava sineması” etkinliği ertelendi. Yeni tarih daha sonra duyurulacak." in idea.updates.last().note
+    assert len(mail.outbox) == 1
+    past = _event(-3)
+    r = client.get(f"/birlik/etkinlikler/{past.pk}/ertele/")
+    assert r.status_code == 302  # geçmiş etkinlik ertelenemez

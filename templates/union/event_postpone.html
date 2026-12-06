@@ -1,0 +1,57 @@
+{% extends "union/_shell.html" %}
+{% load i18n ui %}
+{% block title %}{% if event.date_tbd %}{% translate "Yeni tarih belirle" %}{% else %}{% translate "Etkinliği ertele" %}{% endif %} · {% translate "Birlik paneli" %}{% endblock %}
+{% block panel %}
+<a class="back" href="{% url 'union:events' %}">{% icon "arrow-left" 16 %}{% translate "Etkinlikler" %}</a>
+<div class="layout">
+  <form class="card form form-card" method="post" novalidate data-once data-postpone>
+    {% csrf_token %}
+    <div class="form-title"><span class="kicon k-etkinlik">{% icon "clock" 22 %}</span><div>
+      <h1>{% if event.date_tbd %}{% translate "Yeni tarih belirle" %}{% else %}{% translate "Etkinliği ertele" %}{% endif %}</h1>
+      <p>{% if event.date_tbd %}{% translate "Ertelenen etkinliğin yeni tarihi belli olduğunda buradan gir." %}{% else %}{% translate "Etkinlik yeni tarihine taşınır ya da tarihi belli olana kadar takvimden çekilir." %}{% endif %}</p>
+    </div></div>
+
+    <div class="ann-event" style="margin-top:0">
+      {% if event.date_tbd %}<span class="datebox tbd"><b>?</b><span>{% translate "Tarih" %}</span></span>{% else %}<span class="datebox{% if event.from_student_idea %} idea{% endif %}"><b>{{ event.starts_at|date:"j" }}</b><span>{{ event.starts_at|date:"M" }}</span></span>{% endif %}
+      <span><b>{{ event.title }}</b><small>{% if event.date_tbd %}{% translate "Ertelendi, yeni tarih belli değil" %} · {% blocktranslate trimmed with when=event.starts_at|date:"j F Y, H:i" %}eski tarih: {{ when }}{% endblocktranslate %}{% else %}{{ event.starts_at|date:"l, j F Y · H:i" }}{% endif %} · {{ event.location }}</small></span>
+    </div>
+
+    {% if form.errors %}<div class="form-errors" role="alert">{% translate "Formda düzeltilmesi gereken alanlar var." %}</div>{% endif %}
+
+    {% if not event.date_tbd %}
+    <fieldset class="mode-choice">
+      <legend class="sr-only">{{ form.mode.label }}</legend>
+      {% for radio in form.mode %}
+      <label class="check check-box">{{ radio.tag }}<span><b>{{ radio.choice_label }}</b>
+        <small>{% if radio.data.value == "tarih" %}{% translate "Etkinlik takvimde yeni tarihine taşınır ve “Ertelendi” etiketiyle görünür." %}{% else %}{% translate "Etkinlik takvimden çekilir; Takvim sayfasında “Ertelenen, tarihi belli olmayanlar” bölümünde durur." %}{% endif %}</small></span></label>
+      {% endfor %}
+    </fieldset>
+    {% else %}<input type="hidden" name="mode" value="tarih">{% endif %}
+
+    <div class="row2" data-date-fields>
+      {% include "partials/_field.html" with f=form.starts_at %}
+      {% include "partials/_field.html" with f=form.ends_at optional=True help=form.ends_at.help_text %}
+    </div>
+    {% include "partials/_field.html" with f=form.location %}
+    {% include "partials/_field.html" with f=form.reason optional=True help=form.reason.help_text %}
+    <label class="check check-box"><input type="checkbox" name="announce"{% if form.announce.value %} checked{% endif %}>
+      <span><b>{% icon "mega" 14 %} {% translate "Öğrencilere duyuru yayımla" %}</b>
+      <small>{% if event.date_tbd %}{% translate "Ana sayfada “Yeni tarih belli oldu” duyurusu yayımlanır." %}{% else %}{% translate "Ana sayfada “Ertelendi” duyurusu yayımlanır; eski ve yeni tarih yazar." %}{% endif %}</small></span></label>
+    <ul class="consequences">
+      <li>{% icon "check" 16 %}{% translate "Bu etkinliğe bağlı eski duyurular arşive alınır; öğrenciler eski tarihli daveti görmez." %}</li>
+      {% if event.from_student_idea %}<li>{% icon "star" 16 %}{% translate "Etkinlik bir öğrenci önerisinden doğdu: öneren öğrencinin paylaşımına not düşer ve kendisine e-posta gider." %}</li>{% endif %}
+    </ul>
+
+    <div class="form-foot">
+      <a class="btn btn-ghost" href="{% url 'union:events' %}">{% translate "Vazgeç" %}</a>
+      <button class="btn btn-primary btn-lg" type="submit" data-label="{% translate 'Kaydediliyor…' %}">{% icon "clock" 16 %}{% if event.date_tbd %}{% translate "Yeni tarihi kaydet" %}{% else %}{% translate "Ertele ve bildir" %}{% endif %}</button>
+    </div>
+  </form>
+  <aside class="stack">
+    <section class="card tips">
+      <div class="card-head"><h2>{% icon "bulb" 20 %}{% translate "Erteleme mi, iptal mi?" %}</h2></div>
+      <p class="muted small">{% translate "Etkinlik yapılmayacaksa ertelemek yerine sil; öğrencilere “İptal edildi” duyurusu gider. Yalnızca saat ya da yer küçük bir değişiklikse etkinliği düzenlemek de yeterli olabilir." %}</p>
+    </section>
+  </aside>
+</div>
+{% endblock %}

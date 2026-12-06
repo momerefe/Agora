@@ -10,11 +10,18 @@ from django.utils.translation import gettext_lazy as _
 
 class EventQuerySet(models.QuerySet):
     def upcoming(self):
+        """Tarihi belli ve henüz bitmemiş etkinlikler."""
         now = timezone.now()
-        return self.filter(models.Q(ends_at__gte=now) | models.Q(ends_at__isnull=True, starts_at__gte=now))
+        return self.filter(date_tbd=False).filter(
+            models.Q(ends_at__gte=now) | models.Q(ends_at__isnull=True, starts_at__gte=now)
+        )
+
+    def date_tbd(self):
+        """Ertelenmiş ve yeni tarihi henüz belli olmayan etkinlikler."""
+        return self.filter(date_tbd=True).order_by("starts_at")
 
     def in_range(self, start, end):
-        return self.filter(starts_at__gte=start, starts_at__lt=end)
+        return self.filter(date_tbd=False, starts_at__gte=start, starts_at__lt=end)
 
 
 class Event(models.Model):
@@ -32,6 +39,13 @@ class Event(models.Model):
         related_name="events",
         help_text=_("Etkinlik bir öğrenci önerisinden doğduysa. Etkinlikte “bir öğrenci önerisiyle düzenlendi” notu görünür."),
     )
+    # Erteleme: etkinlik ertelendiyse bir önceki başlangıç zamanı, nedeni ve
+    # yeni tarihin henüz belli olup olmadığı.
+    postponed_from = models.DateTimeField(_("ertelenmeden önceki tarih"), null=True, blank=True)
+    date_tbd = models.BooleanField(
+        _("yeni tarih belli değil"), default=False, help_text=_("Ertelendi; yeni tarih daha sonra duyurulacak.")
+    )
+    status_note = models.CharField(_("erteleme nedeni"), max_length=300, blank=True)
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+", editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -57,7 +71,13 @@ class Event(models.Model):
 
     @property
     def is_past(self):
+        if self.date_tbd:
+            return False
         return (self.ends_at or self.starts_at) < timezone.now()
+
+    @property
+    def is_postponed(self):
+        return self.postponed_from is not None or self.date_tbd
 
     @property
     def is_multiday(self):
@@ -76,8 +96,19 @@ class AnnouncementQuerySet(models.QuerySet):
 
 
 class Announcement(models.Model):
+    class Kind(models.TextChoices):
+        GENERAL = "genel", _("Duyuru")
+        CANCELLED = "iptal", _("İptal edildi")
+        POSTPONED = "ertelendi", _("Ertelendi")
+        RESCHEDULED = "yeni_tarih", _("Yeni tarih belli")
+
+    # Etkinlik bildirimlerinde metin "Etiket: değer" satırlarından oluşur; kartta
+    # paragraf yerine sade bir liste olarak gösterilir.
+    NOTICE_LABELS = ("Yeni tarih", "Eski tarih", "Planlanan tarih", "Yer", "Neden")
+
     title = models.CharField(_("başlık"), max_length=120)
     body = models.TextField(_("metin"))
+    kind = models.CharField(_("tür"), max_length=12, choices=Kind.choices, default=Kind.GENERAL, editable=False)
     publish_at = models.DateTimeField(
         _("yayın zamanı"), default=timezone.now, help_text=_("İleri bir zaman seçilirse duyuru o an yayımlanır.")
     )
@@ -103,6 +134,30 @@ class Announcement(models.Model):
     @property
     def is_published(self):
         return self.publish_at <= timezone.now()
+
+    @property
+    def is_notice(self):
+        """İptal/erteleme gibi etkinlik bildirimi mi?"""
+        return self.kind != self.Kind.GENERAL
+
+    @property
+    def notice_lines(self):
+        """Bildirim metni satırları: [(etiket, değer)]; etiketsiz satırda etiket boş."""
+        lines = []
+        for raw in self.body.splitlines():
+            line = raw.strip()
+            if not line:
+                continue
+            label, sep, value = line.partition(": ")
+            lines.append((label, value) if sep and label in self.NOTICE_LABELS else ("", line))
+        return lines
+
+    @property
+    def summary(self):
+        """Tek satırlık özet (panel listesi için)."""
+        if self.is_notice:
+            return " · ".join(f"{k}: {v}" if k else v for k, v in self.notice_lines)
+        return self.body
 
     @property
     def is_new(self):
