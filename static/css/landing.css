@@ -57,16 +57,41 @@ svg.i{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:ro
 /* telefon */
 .phone{width:260px;height:540px}
 .face{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.ph-front{inset:0;transform:translateZ(11px);border-radius:42px;background:#090b1e;padding:9px;box-shadow:inset 0 0 0 2px #39408a,0 0 0 1px #1a1f4a}
-.ph-back{inset:0;transform:rotateY(180deg) translateZ(11px);border-radius:42px;background:linear-gradient(150deg,#3a46c0,#1c2370 60%,#151a52);box-shadow:inset 0 0 0 2px #4a55c8;display:grid;place-items:center}
-.ph-back .logo{width:84px;height:84px;border-radius:24px;background:rgba(255,255,255,.12);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-.ph-back .cam{position:absolute;left:22px;top:22px;width:58px;height:58px;border-radius:18px;background:#0d1030;box-shadow:inset 0 0 0 2px #3a46c0}
-.ph-side{position:absolute;background:linear-gradient(90deg,#1c2150,#363d86,#1c2150)}
-.ph-side.l{width:22px;height:470px;left:119px;top:35px;transform:rotateY(-90deg) translateZ(130px)}
-.ph-side.r{width:22px;height:470px;left:119px;top:35px;transform:rotateY(90deg) translateZ(130px)}
-.ph-side.t{width:190px;height:22px;left:35px;top:259px;transform:rotateX(90deg) translateZ(270px);background:linear-gradient(#1c2150,#363d86,#1c2150)}
-.ph-side.b{width:190px;height:22px;left:35px;top:259px;transform:rotateX(-90deg) translateZ(270px);background:linear-gradient(#1c2150,#363d86,#1c2150)}
-.screen{position:relative;height:100%;border-radius:34px;overflow:hidden;background:var(--paper);color:var(--ink)}
+/* Gövde: landing.js'in oluşturduğu üst üste ince katmanlar. Ortadakiler açık, uçtakiler koyu
+   ve hafif içeride; böylece kenar dolu, yuvarlak bir metal çerçeve gibi görünür. */
+.ph-slice{position:absolute;pointer-events:none}
+.ph-btn{position:absolute;width:10px;border-radius:4px;pointer-events:none;
+  background:linear-gradient(90deg,#4a5276,#d5daf0 45%,#9aa3c4 60%,#4a5276)}
+/* Ön yüz: siyah çerçeveli cam ekran */
+.ph-front{inset:2px;transform:translateZ(13px);border-radius:42px;background:#03040a;padding:10px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 0 0 3px #090b16}
+.ph-front::after{content:"";position:absolute;inset:0;border-radius:42px;pointer-events:none;z-index:8;
+  background:linear-gradient(122deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 26%,rgba(255,255,255,0) 72%,rgba(255,255,255,.07) 100%)}
+/* Arka yüz: buzlu cam, logo ve yazı */
+.ph-back{inset:2px;transform:rotateY(180deg) translateZ(13px);border-radius:42px;overflow:hidden;
+  background:radial-gradient(130% 90% at 25% 0%,#5262e6 0%,#2d3ab3 36%,#1a2373 74%,#121853 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 0 0 3px rgba(0,0,0,.22),inset 0 -50px 90px rgba(0,0,0,.35)}
+.ph-back::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(112deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.04) 30%,rgba(255,255,255,0) 62%,rgba(255,255,255,.09) 100%)}
+.ph-back .logo{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:22px;
+  display:grid;place-items:center;color:rgba(255,255,255,.92);background:rgba(255,255,255,.08);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.24),0 12px 30px rgba(0,0,0,.28)}
+.ph-back .wordmark{position:absolute;left:0;right:0;bottom:54px;text-align:center;color:rgba(255,255,255,.6);
+  font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;font-weight:700}
+/* Kamera modülü: arka yüzün sol üstünde, gövdeden 3 katman kabarık */
+.cam{position:absolute;left:132px;top:16px;width:112px;height:112px;border-radius:32px;
+  transform:rotateY(180deg) translateZ(17px);
+  background:linear-gradient(145deg,#3442a8,#1b2368 70%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 3px 8px rgba(255,255,255,.12),0 8px 18px rgba(0,0,0,.4)}
+.lens{position:absolute;width:44px;height:44px;border-radius:50%;
+  background:radial-gradient(circle,#000 0 24%,#121a55 25% 38%,#04060f 39% 57%,#2a2f48 58% 66%,#0b0d18 67%);
+  box-shadow:0 0 0 2px #7d86b4,0 0 0 4px #161b45,inset 0 2px 4px rgba(255,255,255,.16)}
+.lens::after{content:"";position:absolute;left:30%;top:26%;width:17%;height:17%;border-radius:50%;background:rgba(160,190,255,.75)}
+.lens.l1{left:8px;top:8px}.lens.l2{left:8px;bottom:8px}.lens.l3{right:8px;top:34px}
+.cam-flash{position:absolute;right:15px;top:11px;width:13px;height:13px;border-radius:50%;
+  background:radial-gradient(circle,#fff8dc,#e9d68f 55%,#8d7b3b);box-shadow:0 0 0 1.5px #3b417a}
+.mic{position:absolute;right:21px;bottom:15px;width:6px;height:6px;border-radius:50%;background:#070915}
+.screen{position:relative;height:100%;border-radius:32px;overflow:hidden;background:var(--paper);color:var(--ink)}
 .notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:14px;background:#090b1e;z-index:5}
 .glare{position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%);background-size:250% 100%;mix-blend-mode:screen}
 .scr{position:absolute;inset:0;padding:46px 16px 16px;font-size:12px}

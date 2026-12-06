@@ -11,7 +11,40 @@ const keys = (p, arr) => { for (let i = 1; i < arr.length; i++) if (p <= arr[i][
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const story = $('#story'), scene = $('#scene'), phone = $('#phone'), shadow = $('#shadow');
-const FRONT = $('.ph-front'), BACK = $('.ph-back');
+const FRONT = $('.ph-front'), BACK = $('.ph-back'), CAM = $('#cam');
+
+/* Telefon gövdesi: kalınlık boyunca üst üste ince katmanlar (ön ve arka yüz arasında).
+   Uçlara yaklaşan katmanlar biraz içeri çekilir ve koyulaşır; kenar yuvarlak görünür. */
+(function buildPhoneBody(){
+  const N = 22, HALF = 12, EDGE = 5, R = 44, W = 260;
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < N; i++){
+    const z = -HALF + (2 * HALF) * i / (N - 1);
+    const d = Math.abs(z) - (HALF - EDGE);
+    const inset = d > 0 ? EDGE - Math.sqrt(Math.max(0, EDGE * EDGE - d * d)) : 0;
+    const light = 28 + 40 * Math.pow(Math.cos((z / HALF) * Math.PI / 2), 2);
+    const s = document.createElement('div');
+    s.className = 'ph-slice';
+    s.style.cssText = `inset:${inset.toFixed(2)}px;border-radius:${(R - inset).toFixed(2)}px;transform:translateZ(${z.toFixed(2)}px);background:hsl(229,18%,${light.toFixed(1)}%)`;
+    frag.appendChild(s);
+  }
+  // kamera modülünün kabarıklığı (arka yüzün dışında 3 katman)
+  for (let k = 1; k <= 3; k++){
+    const s = document.createElement('div');
+    s.className = 'ph-slice';
+    s.style.cssText = `left:132px;top:16px;width:112px;height:112px;border-radius:32px;transform:translateZ(${-13 - k}px);background:hsl(230,38%,${20 + k * 4}%)`;
+    frag.appendChild(s);
+  }
+  // yan düğmeler: sağda güç, solda eylem ve iki ses düğmesi
+  [['r', 150, 82], ['l', 112, 30], ['l', 166, 56], ['l', 234, 56]].forEach(([side, top, h]) => {
+    const b = document.createElement('div');
+    b.className = 'ph-btn';
+    const cx = side === 'r' ? W + 1.5 : -1.5;
+    b.style.cssText = `left:${cx - 5}px;top:${top}px;height:${h}px;transform:rotateY(90deg)`;
+    frag.appendChild(b);
+  });
+  phone.prepend(frag);
+})();
 const chaps = $$('.chap'), screens = $$('.scr'), cards = $$('.fc'), pills = $$('.sp'), dots = $$('#dots button');
 const N = chaps.length;
 let target = 0, cur = 0, mx = 0, my = 0, cmx = 0, cmy = 0, SC = 1, mobile = false;
@@ -59,6 +92,7 @@ function render(p, time){
   const facing = Math.cos((ry + (1 - intro) * -40 + cmx * 7) * Math.PI / 180) >= 0;
   FRONT.style.visibility = facing ? 'visible' : 'hidden';
   BACK.style.visibility = facing ? 'hidden' : 'visible';
+  CAM.style.visibility = facing ? 'hidden' : 'visible';
   shadow.style.transform = T(0, 330, -40, `rotateX(90deg) scale(${1 - bob / 80})`);
   $('#glare').style.backgroundPosition = `${50 + ((ry % 360) - 0) * 1.6}% 0`;
 

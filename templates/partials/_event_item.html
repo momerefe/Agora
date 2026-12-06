@@ -1,0 +1,13 @@
+{% load i18n ui %}
+{% comment %}Etkinlik satırı. Değişken: e (Event){% endcomment %}
+<li>
+  <a class="ev-row{% if e.is_past %} past{% endif %}" href="{% url 'board:event' e.pk %}">
+    <span class="datebox{% if e.from_student_idea %} idea{% endif %}"><b>{{ e.starts_at|date:"j" }}</b><span>{{ e.starts_at|date:"M" }}</span></span>
+    <span style="min-width:0">
+      <span class="ev-title">{{ e.title }}</span>
+      <span class="ev-meta">{{ e.starts_at|date:"l" }} · {{ e.starts_at|date:"H:i" }}{% if e.ends_at and not e.is_multiday %}–{{ e.ends_at|date:"H:i" }}{% endif %} · {{ e.location }}</span>
+      {% if e.from_student_idea %}<span class="idea-note">{% icon "star" 13 %}{% translate "Bir öğrenci önerisiyle düzenlendi" %}</span>{% endif %}
+    </span>
+    {% icon "arrow-right" 16 "go" %}
+  </a>
+</li>

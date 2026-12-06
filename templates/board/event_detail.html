@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{{ event.title }} · Voice of Students{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'board:calendar' %}?ay={{ event.starts_at|date:'Y-m' }}">{% icon "arrow-left" 16 %}{% translate "Takvim" %}</a>
+
+<div class="layout">
+  <article class="card event-card">
+    <div class="event-hero{% if event.from_student_idea %} idea{% endif %}">
+      <span class="datebox xl"><b>{{ event.starts_at|date:"j" }}</b><span>{{ event.starts_at|date:"M" }}</span></span>
+      <div>
+        {% if event.is_past %}<span class="chip s-geri_cekildi">{% translate "Geçmiş etkinlik" %}</span>{% endif %}
+        <h1>{{ event.title }}</h1>
+        {% if event.from_student_idea %}<span class="idea-note big">{% icon "star" 15 %}{% translate "Bir öğrenci önerisiyle düzenlendi" %}</span>{% endif %}
+      </div>
+    </div>
+    <dl class="facts ev-facts">
+      <dt>{% icon "cal" 16 %}{% translate "Tarih" %}</dt><dd>{{ event.starts_at|date:"l, j F Y" }}{% if event.is_multiday %} – {{ event.ends_at|date:"l, j F Y" }}{% endif %}</dd>
+      <dt>{% icon "clock" 16 %}{% translate "Saat" %}</dt><dd>{{ event.starts_at|date:"H:i" }}{% if event.ends_at %} – {{ event.ends_at|date:"H:i" }}{% endif %}</dd>
+      <dt>{% icon "home" 16 %}{% translate "Yer" %}</dt><dd>{{ event.location }}</dd>
+    </dl>
+    {% if event.description %}<p class="body-text">{{ event.description }}</p>{% endif %}
+    {% if own_idea %}
+      <a class="linked" href="{% url 'submissions:detail' own_idea.pk %}">{% icon "star" 18 %}<span><b>{% translate "Bu etkinlik senin önerindi!" %}</b><small>{% translate "Önerinin sayfasına git" %}</small></span>{% icon "arrow-right" 16 %}</a>
+    {% endif %}
+  </article>
+
+  <aside class="stack">
+    <section class="card">
+      <div class="card-head"><h2>{% icon "mega" 20 %}{% translate "İlgili duyurular" %}</h2></div>
+      {% for a in announcements %}{% include "partials/_announcement.html" with compact=True %}{% empty %}<p class="muted">{% translate "Bu etkinlikle ilgili duyuru yok." %}</p>{% endfor %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

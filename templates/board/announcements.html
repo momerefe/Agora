@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Duyurular" %} · Voice of Students{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'core:home' %}">{% icon "arrow-left" 16 %}{% translate "Ana sayfa" %}</a>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{% icon "mega" 15 %}{% translate "Duyurular" %}</p>
+    <h1>{% translate "Öğrenci Birliğinden haberler" %}</h1>
+    <p class="lead">{% translate "Birliğin duyuruları, kararları ve etkinlik haberleri." %}</p>
+  </div>
+  <nav class="tabs" aria-label="{% translate 'Duyuru listesi' %}">
+    <a href="{% url 'board:announcements' %}"{% if not show_archive %} aria-current="true"{% endif %}>{% translate "Güncel" %}<span class="count">{{ current_count }}</span></a>
+    <a href="{% url 'board:announcements' %}?arsiv=1"{% if show_archive %} aria-current="true"{% endif %}>{% translate "Arşiv" %}<span class="count">{{ archive_count }}</span></a>
+  </nav>
+</div>
+
+<div class="ann-list">
+  {% for a in items %}
+    {% include "partials/_announcement.html" %}
+  {% empty %}
+    <section class="card"><div class="empty">
+      <div class="art">{% icon "mega" 34 %}</div>
+      <strong>{% if show_archive %}{% translate "Arşiv boş" %}{% else %}{% translate "Henüz duyuru yok" %}{% endif %}</strong>
+      <p>{% translate "Öğrenci Birliği bir duyuru yayımladığında burada göreceksin." %}</p>
+    </div></section>
+  {% endfor %}
+</div>
+{% endblock %}

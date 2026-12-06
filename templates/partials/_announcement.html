@@ -1,0 +1,18 @@
+{% load i18n ui %}
+{% comment %}Duyuru kartı. Değişkenler: a (Announcement), compact (bool){% endcomment %}
+<article class="ann{% if a.is_pinned and not a.is_archived %} pinned{% endif %}{% if compact %} compact{% endif %}" id="duyuru-{{ a.pk }}">
+  <div class="ann-meta">
+    {% if a.is_pinned and not a.is_archived %}<span class="pin">{% icon "pin" 13 %}{% translate "Sabitlendi" %}</span>{% endif %}
+    {% if a.is_new and not a.is_archived %}<span class="chip s-yeni">{% translate "Yeni" %}</span>{% endif %}
+    <time datetime="{{ a.publish_at|date:'c' }}">{{ a.publish_at|date:"j F Y" }}</time>
+  </div>
+  <h3>{{ a.title }}</h3>
+  <p class="ann-body">{% if compact %}{{ a.body|truncatewords:28 }}{% else %}{{ a.body|linebreaksbr }}{% endif %}</p>
+  {% if a.event %}
+  <a class="ann-event" href="{% url 'board:event' a.event.pk %}">
+    <span class="datebox sm"><b>{{ a.event.starts_at|date:"j" }}</b><span>{{ a.event.starts_at|date:"M" }}</span></span>
+    <span><b>{{ a.event.title }}</b><small>{{ a.event.starts_at|date:"l, H:i" }} · {{ a.event.location }}</small></span>
+    {% icon "arrow-right" 16 %}
+  </a>
+  {% endif %}
+</article>

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Etkinlik takvimi" %} · Voice of Students{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{% icon "cal" 15 %}{% translate "Takvim" %}</p>
+    <h1>{% translate "Etkinlik takvimi" %}</h1>
+    <p class="lead">{% translate "Öğrenci Birliği etkinlikleri. Yıldızlı olanlar bir öğrencinin önerisiyle düzenlendi." %}</p>
+  </div>
+</div>
+
+<div class="layout cal-layout">
+  <section class="card cal-card">
+    <div class="cal-head">
+      <a class="icon-btn" href="?ay={{ prev }}" aria-label="{% translate 'Önceki ay' %}">{% icon "arrow-left" 18 %}</a>
+      <h2>{{ month|date:"F Y" }}</h2>
+      <a class="icon-btn" href="?ay={{ next }}" aria-label="{% translate 'Sonraki ay' %}">{% icon "arrow-right" 18 %}</a>
+      <span class="sp"></span>
+      <span class="muted cal-count">{% blocktranslate trimmed count n=month_events|length %}Bu ay {{ n }} etkinlik{% plural %}Bu ay {{ n }} etkinlik{% endblocktranslate %}</span>
+      {% if not is_current_month %}<a class="btn btn-ghost btn-sm" href="{% url 'board:calendar' %}">{% translate "Bugün" %}</a>{% endif %}
+    </div>
+    <div class="cal" role="grid" aria-label="{{ month|date:'F Y' }}">
+      {% for d in weekdays %}<div class="wd" role="columnheader">{{ d|date:"D" }}</div>{% endfor %}
+      {% for week in grid %}{% for day in week %}
+      <div class="cell{% if not day.in_month %} out{% endif %}{% if day.is_today %} today{% endif %}" role="gridcell">
+        <span class="dn"{% if day.is_today %} aria-current="date"{% endif %}>{{ day.date.day }}</span>
+        {% for e in day.events %}
+        <a class="ev{% if e.is_past %} past{% elif e.from_student_idea %} idea{% endif %}" href="{% url 'board:event' e.pk %}" title="{{ e.title }}"><span>{{ e.starts_at|date:"H:i" }}</span>{{ e.title }}</a>
+        {% endfor %}
+      </div>
+      {% endfor %}{% endfor %}
+    </div>
+    <div class="cal-list">
+      {% if month_events %}<ul class="rows">{% for e in month_events %}{% include "partials/_event_item.html" %}{% endfor %}</ul>
+      {% else %}<p class="muted">{% translate "Bu ay etkinlik yok." %}</p>{% endif %}
+    </div>
+    <div class="legend">
+      <span><i class="lg-ev"></i>{% translate "Birlik etkinliği" %}</span>
+      <span><i class="lg-idea"></i>{% translate "Öğrenci önerisiyle düzenlendi" %}</span>
+      <span><i class="lg-past"></i>{% translate "Geçmiş" %}</span>
+    </div>
+  </section>
+
+  <aside class="stack">
+    <section class="card">
+      <div class="card-head"><h2>{% icon "clock" 20 %}{% translate "Yaklaşan etkinlikler" %}</h2></div>
+      {% if upcoming %}
+        <ul class="rows">{% for e in upcoming %}{% include "partials/_event_item.html" %}{% endfor %}</ul>
+      {% else %}
+        <div class="empty" style="padding:24px 8px">
+          <div class="art">{% icon "cal" 32 %}</div>
+          <strong>{% translate "Yaklaşan etkinlik yok" %}</strong>
+          <p>{% translate "Birlik yeni bir etkinlik eklediğinde burada göreceksin." %}</p>
+        </div>
+      {% endif %}
+    </section>
+    <section class="card idea-card">
+      <span class="kicon k-etkinlik">{% icon "calstar" 20 %}</span>
+      <div><b>{% translate "Bir etkinlik fikrin mi var?" %}</b>
+      <p>{% translate "Öner; kabul edilirse takvime girer ve etkinlikte önerinin bir öğrenciden geldiği yazar." %}</p>
+      <a class="link-arrow" href="{% url 'submissions:create' 'etkinlik' %}">{% translate "Etkinlik öner" %} {% icon "arrow-right" 16 %}</a></div>
+    </section>
+  </aside>
+</div>
+{% endblock %}
