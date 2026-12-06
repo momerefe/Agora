@@ -1,0 +1,153 @@
+{% extends "union/_shell.html" %}
+{% load i18n ui %}
+{% block title %}{{ s.title }} · {% translate "Birlik paneli" %}{% endblock %}
+{% block panel %}
+<a class="back" href="{% url 'union:inbox' %}">{% icon "arrow-left" 16 %}{% translate "Gelen paylaşımlar" %}</a>
+
+<div class="layout">
+  <div class="stack">
+    <article class="card k-{{ s.kind }}">
+      <div class="detail-head">
+        <span class="kicon">{% icon s.kind_icon 22 %}</span>
+        <div style="min-width:0">
+          <div class="chips">
+            <span class="chip chip-kind">{{ s.get_kind_display }}</span>
+            {% if s.topic %}<span class="chip chip-plain">{{ s.topic }}</span>{% endif %}
+            <span class="chip st s-{{ s.status }}">{{ s.get_status_display }}</span>
+          </div>
+          <h1>{{ s.title }}</h1>
+          <p class="meta"><time datetime="{{ s.created_at|date:'c' }}">{{ s.created_at|date:"j F Y, H:i" }}</time> <span aria-hidden="true">·</span> #{{ s.pk }} <span aria-hidden="true">·</span> {% blocktranslate trimmed with ago=s.created_at|timesince %}{{ ago }} önce{% endblocktranslate %}</p>
+        </div>
+      </div>
+
+      {% if s.referred_at %}
+      <div class="status-banner st-guidance"><span class="ic">{% icon "shield" 22 %}</span><div><b>{% translate "Rehberlik servisine aktarıldı" %}</b><span>{{ s.referred_at|date:"j F Y, H:i" }}{% if s.referred_by %} · {{ s.referred_by.full_name }}{% endif %}</span></div></div>
+      {% endif %}
+      {% for e in events %}
+      <a class="linked" href="{% url 'board:event' e.pk %}">{% icon "star" 18 %}<span><b>{% blocktranslate trimmed with title=e.title %}Takvime alındı: {{ title }}{% endblocktranslate %}</b><small>{{ e.starts_at|date:"l, j F · H:i" }} · {{ e.location }}</small></span>{% icon "arrow-right" 16 %}</a>
+      {% endfor %}
+
+      <ol class="stepper" aria-label="{% translate 'Paylaşımın aşamaları' %}">
+        {% for code, label, state in steps %}<li class="{{ state }}{% if state == 'current' %} c-{{ code }}{% endif %}">{{ label }}</li>{% endfor %}
+      </ol>
+
+      <p class="body-text">{{ s.body }}</p>
+
+      {% if s.kind == "etkinlik" or s.kind == "sponsorluk" %}
+      <dl class="facts">
+        {% if s.kind == "etkinlik" %}
+          {% if s.event_when %}<dt>{% translate "Ne zaman" %}</dt><dd>{{ s.event_when }}</dd>{% endif %}
+          <dt>{% translate "Kimlere yönelik" %}</dt><dd>{{ s.get_event_audience_display }}</dd>
+          <dt>{% translate "Düzenlemeye yardım" %}</dt><dd>{% if s.event_wants_to_help %}<span class="chip s-tamamlandi">{% translate "Öğrenci yardım etmek istiyor" %}</span>{% else %}{% translate "Hayır" %}{% endif %}</dd>
+        {% else %}
+          <dt>{% translate "İşletme" %}</dt><dd>{{ s.sponsor_business }}</dd>
+          <dt>{% translate "Neden uygun" %}</dt><dd>{{ s.sponsor_reason }}</dd>
+          {% if s.sponsor_contact %}<dt>{% translate "İletişim" %}</dt><dd>{{ s.sponsor_contact }}<br><span class="private-note">{% icon "lock" 13 %}{% translate "Yalnızca Birlik görür; paylaşmayın." %}</span></dd>{% endif %}
+        {% endif %}
+      </dl>
+      {% endif %}
+      {% if s.kind == "sponsorluk" %}<p class="hint-line">{% icon "bulb" 16 %}{% translate "Uygun bulunan sponsorluk önerileri KoçBenefits'teki sponsorluk sürecine elle aktarılır." %}</p>{% endif %}
+
+      {% if s.photo %}<a class="photo" href="{% url 'submissions:photo' s.pk %}" target="_blank" rel="noopener"><img src="{% url 'submissions:photo' s.pk %}" alt="{% translate 'Paylaşımdaki fotoğraf' %}" loading="lazy"></a>{% endif %}
+    </article>
+
+    <section class="card">
+      <div class="card-head"><h2>{% icon "bubble" 20 %}{% translate "Geçmiş" %}</h2><span class="muted" style="font-size:13px">{% translate "Öğrenci yanıtları “Öğrenci Birliği” adıyla görür." %}</span></div>
+      <ol class="timeline">
+        {% for u in timeline %}
+        <li><span class="dot s-{{ u.status }}"></span><div>
+          <div class="tl-head"><span class="chip st s-{{ u.status }}">{{ u.get_status_display }}</span>
+            <small>{{ u.created_at|date:"j F, H:i" }} · {% if u.actor %}{{ u.actor.full_name }}{% elif u.status == "geri_cekildi" %}{% translate "Öğrenci" %}{% else %}{% translate "Sistem" %}{% endif %}</small></div>
+          {% with note=u.display_note %}{% if note %}<p class="{% if u.status == 'reddedildi' %}reason{% endif %}">{{ note }}</p>{% endif %}{% endwith %}
+        </div></li>
+        {% endfor %}
+      </ol>
+    </section>
+  </div>
+
+  <aside class="stack">
+    <section class="card sender-card">
+      {% if sender %}
+        <span class="avatar lg">{{ sender.get_short_name|slice:":1"|upper }}</span>
+        <div><b>{{ sender.full_name }}</b><small>{{ sender.get_grade_display|default:"—" }}</small></div>
+      {% else %}
+        <span class="lock-ic">{% icon "lock" 22 %}</span>
+        <div><b>{% translate "Gizli gönderen" %}</b><small>{% translate "Öğrenci adının Birliğe görünmemesini seçti. Kimlik yalnızca ciddi bir güvenlik durumunda site yöneticisi tarafından açılabilir." %}</small></div>
+      {% endif %}
+    </section>
+
+    {% if status_form %}
+    <form class="card form" method="post" action="{% url 'union:status' s.pk %}" data-once>
+      {% csrf_token %}
+      <div class="card-head" style="margin:0"><h2>{% icon "send" 20 %}{% translate "Yanıtla ve durumu güncelle" %}</h2></div>
+      {% if status_form.non_field_errors %}<div class="form-errors">{{ status_form.non_field_errors }}</div>{% endif %}
+      <div class="field{% if status_form.status.errors %} bad{% endif %}">
+        <label for="id_status">{{ status_form.status.label }}</label>
+        {{ status_form.status }}
+        {{ status_form.status.errors }}
+      </div>
+      <div class="field{% if status_form.note.errors %} bad{% endif %}">
+        <div class="quick-replies" data-quick-replies="id_note">
+          <span class="muted small">{% translate "Hazır yanıtlar:" %}</span>
+          <button type="button" data-status="inceleniyor" data-text="{% translate 'Paylaşımın için teşekkürler. Konuyu inceliyoruz; gelişme olduğunda buradan haber vereceğiz.' %}">{% translate "İnceliyoruz" %}</button>
+          <button type="button" data-status="iletildi" data-text="{% translate 'Konuyu okul yönetimine ilettik. Yanıt geldiğinde seni bilgilendireceğiz.' %}">{% translate "Yönetime ilettik" %}</button>
+          <button type="button" data-status="tamamlandi" data-text="{% translate 'Teşekkürler! Konu çözüldü. Başka bir sorun olursa yeniden paylaşabilirsin.' %}">{% translate "Çözüldü" %}</button>
+          <button type="button" data-status="yanitlandi" data-text="{% translate 'Bu konu Öğrenci Birliğinin karar verebileceği bir konu değil. Görüşünü okul yönetimiyle yaptığımız toplantıda gündeme getireceğiz.' %}">{% translate "Yetkimiz dışında" %}</button>
+        </div>
+        <label for="id_note"><span data-note-label data-reject="{% translate 'Gerekçe' %}" data-default="{% translate 'Öğrenciye açıklama' %}">{{ status_form.note.label }}</span><span class="counter" data-counter-for="id_note"></span></label>
+        {{ status_form.note }}
+        {{ status_form.note.errors }}
+      </div>
+      <button class="btn btn-primary" type="submit" data-label="{% translate 'Kaydediliyor…' %}">{% icon "send" 16 %}{% translate "Kaydet ve öğrenciye bildir" %}</button>
+      <p class="muted" style="font-size:12.5px">{% translate "Öğrenci okul e-postasına bir bildirim alır." %}</p>
+    </form>
+    {% else %}
+    <section class="card"><p class="muted">{% translate "Öğrenci bu paylaşımı geri çekti; artık güncellenemez." %}</p></section>
+    {% endif %}
+
+    {% if convertible %}
+    <section class="card k-etkinlik convert-card">
+      <div class="card-head" style="margin-bottom:8px"><h2>{% icon "star" 20 %}{% translate "Takvime ekle" %}</h2></div>
+      {% if is_admin %}
+      <p class="muted" style="font-size:13.5px">{% translate "Öneri kabul edildiyse etkinlik olarak takvime ekle. Öneri “Tamamlandı” olur, öğrenciye bildirim gider ve etkinlikte “bir öğrenci önerisiyle düzenlendi” yazar." %}</p>
+      <details class="convert"{% if event_form.errors %} open{% endif %}>
+        <summary class="btn btn-ghost">{% icon "cal" 16 %}{% translate "Etkinlik bilgilerini gir" %}</summary>
+        <form class="form" method="post" action="{% url 'union:convert' s.pk %}" data-once>
+          {% csrf_token %}
+          {% include "partials/_field.html" with f=event_form.title %}
+          <div class="row2">{% include "partials/_field.html" with f=event_form.date %}{% include "partials/_field.html" with f=event_form.location %}</div>
+          <div class="row2">{% include "partials/_field.html" with f=event_form.start %}{% include "partials/_field.html" with f=event_form.end optional=True %}</div>
+          {% include "partials/_field.html" with f=event_form.description optional=True %}
+          {% include "partials/_field.html" with f=event_form.note optional=True help=event_form.note.help_text %}
+          <button class="btn btn-primary" type="submit">{% icon "cal" 16 %}{% translate "Takvime ekle ve bildir" %}</button>
+        </form>
+      </details>
+      {% else %}
+      <p class="muted" style="font-size:13.5px">{% translate "Etkinlik önerilerini takvime yalnızca Birlik yöneticisi ekleyebilir." %}</p>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <section class="card guidance-card{% if s.referred_at %} done{% endif %}">
+      <div class="card-head" style="margin-bottom:8px"><h2>{% icon "shield" 20 %}{% translate "Hassas içerik mi?" %}</h2></div>
+      {% if s.referred_at %}
+        <p class="muted" style="font-size:13.5px">{% translate "Bu paylaşım rehberlik servisine aktarıldı. Birlik bu konuyu kendi başına ele almaz." %}</p>
+      {% else %}
+        <p class="muted" style="font-size:13.5px">{% translate "Zorbalık, taciz, kendine zarar verme ya da bir öğrencinin güvenliğiyle ilgili içerikleri Birlik kendi başına ele almaz; okulun rehberlik servisine aktarır." %}</p>
+        <form method="post" action="{% url 'union:guidance' s.pk %}" data-confirm="{% translate 'Bu paylaşımı rehberlik servisine aktarıldı olarak işaretlemek istiyor musun? Bu işlem kayda geçer.' %}">
+          {% csrf_token %}
+          <button class="btn btn-danger" type="submit">{% icon "shield" 16 %}{% translate "Rehberlik servisine aktar" %}</button>
+        </form>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <div class="card-head" style="margin-bottom:8px"><h2>{% icon "list" 20 %}{% translate "İşlem kaydı" %}</h2></div>
+      {% if audit %}
+      <ul class="audit">{% for a in audit %}<li><b>{{ a.actor.full_name|default:"—" }}</b> {{ a.get_action_display|lower }}<small>{{ a.created_at|date:"j F, H:i" }}</small></li>{% endfor %}</ul>
+      {% else %}<p class="muted" style="font-size:13.5px">{% translate "Henüz işlem yapılmadı." %}</p>{% endif %}
+      <p class="muted" style="font-size:12px;margin-top:8px">{% translate "Yalnızca Birlik üyeleri görür." %}</p>
+    </section>
+  </aside>
+</div>
+{% endblock %}

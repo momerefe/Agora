@@ -1,0 +1,1 @@
+{% load i18n %}{% autoescape off %}{% if not changed %}{% blocktranslate with title=submission.title %}Paylaşımına yeni bir not: {{ title }}{% endblocktranslate %}{% else %}{% blocktranslate with status=update.get_status_display title=submission.title %}Paylaşımının durumu: {{ status }} · {{ title }}{% endblocktranslate %}{% endif %}{% endautoescape %}

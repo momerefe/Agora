@@ -1,0 +1,107 @@
+{% extends "union/_shell.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Genel bakış" %} · {% translate "Birlik paneli" %}{% endblock %}
+{% block panel %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{% icon "chart" 15 %}{% translate "Genel bakış" %}</p>
+    <h1>{% blocktranslate trimmed with name=user.get_short_name %}Merhaba {{ name }}{% endblocktranslate %}</h1>
+    <p class="lead">{% if stats.new %}{% blocktranslate trimmed count n=stats.new %}Bugün {{ n }} paylaşım yanıt bekliyor.{% plural %}Bugün {{ n }} paylaşım yanıt bekliyor.{% endblocktranslate %}{% else %}{% translate "Yanıt bekleyen paylaşım yok. Güzel iş!" %}{% endif %}</p>
+  </div>
+  <div class="head-actions">
+    <a class="btn btn-primary" href="{% url 'union:inbox' %}?durum=yeni&sirala=eski">{% icon "inbox" 16 %}{% translate "Bekleyenleri yanıtla" %}</a>
+    {% if is_admin %}<a class="btn btn-ghost" href="{% url 'union:announcement_new' %}">{% icon "mega" 16 %}{% translate "Yeni duyuru" %}</a>{% endif %}
+  </div>
+</div>
+
+<div class="kpis">
+  <a class="kpi{% if stats.new %} hot{% endif %}" href="{% url 'union:inbox' %}?durum=yeni"><span class="kpi-ic">{% icon "inbox" 20 %}</span><b>{{ stats.new }}</b><span>{% translate "Yanıt bekleyen" %}</span></a>
+  <a class="kpi{% if stats.overdue %} warn{% endif %}" href="{% url 'union:inbox' %}?durum=yeni&sirala=eski"><span class="kpi-ic">{% icon "clock" 20 %}</span><b>{{ stats.overdue }}</b><span>{% blocktranslate trimmed with n=target %}{{ n }} günden uzun bekleyen{% endblocktranslate %}</span></a>
+  <div class="kpi"><span class="kpi-ic">{% icon "send" 20 %}</span><b>{{ stats.avg_first|default:"—" }}</b><span>{% translate "Ortalama ilk yanıt (30 gün)" %}</span></div>
+  <div class="kpi"><span class="kpi-ic">{% icon "check" 20 %}</span><b>{{ stats.month_done }}</b><span>{% translate "Bu ay sonuçlanan" %}</span></div>
+</div>
+{% if stats.answered %}<p class="kpi-note">{% blocktranslate trimmed with a=stats.within b=stats.answered n=target %}Son 30 günde yanıtlanan {{ b }} paylaşımın {{ a }} tanesine {{ n }} gün içinde ilk yanıt verildi.{% endblocktranslate %} <span class="muted">{% translate "Hedef süre, Birliğin yanıt süresi sözü belirlenince güncellenecek." %}</span></p>{% endif %}
+
+<section class="card chart-card viz">
+  <div class="card-head">
+    <h2>{% icon "chart" 20 %}{% translate "Son 8 hafta" %}</h2>
+    <div class="legend-inline" aria-hidden="true"><span><i class="sw s1"></i>{% translate "Gelen" %}</span><span><i class="sw s2"></i>{% translate "Sonuçlanan" %}</span></div>
+  </div>
+  <div class="wk-chart" role="img" aria-label="{% translate 'Haftalara göre gelen ve sonuçlanan paylaşımlar. Ayrıntılar aşağıdaki tabloda.' %}">
+    {% for w in weeks %}
+    <div class="wk" tabindex="0">
+      <span class="bar s1" style="height:{{ w.in_pct }}%"></span>
+      <span class="bar s2" style="height:{{ w.res_pct }}%"></span>
+      <span class="tip"><b>{{ w.start|date:"j M" }}</b><span><i class="sw s1"></i>{% translate "Gelen" %} <strong>{{ w.incoming }}</strong></span><span><i class="sw s2"></i>{% translate "Sonuçlanan" %} <strong>{{ w.resolved }}</strong></span></span>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="wk-labels" aria-hidden="true">{% for w in weeks %}<span>{{ w.start|date:"j M" }}</span>{% endfor %}</div>
+  <details class="table-view">
+    <summary>{% translate "Tablo olarak göster" %}</summary>
+    <table>
+      <thead><tr><th>{% translate "Hafta" %}</th><th>{% translate "Gelen" %}</th><th>{% translate "Sonuçlanan" %}</th></tr></thead>
+      <tbody>{% for w in weeks %}<tr><td>{{ w.start|date:"j F" }}</td><td>{{ w.incoming }}</td><td>{{ w.resolved }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </details>
+</section>
+
+<div class="grid-2" style="margin-top:20px">
+  <section class="card">
+    <div class="card-head"><h2>{% icon "list" 20 %}{% translate "Türlere göre" %}</h2><span class="muted small">{% translate "Son 90 gün" %}</span></div>
+    <ul class="hbars">
+      {% for r in kind_rows %}
+      <li class="k-{{ r.code }}"><span class="hb-label"><span class="kicon sm soft">{% icon r.icon 15 %}</span>{{ r.label }}</span><span class="hb-track"><span class="hb-fill" style="width:{{ r.pct }}%"></span></span><b>{{ r.n }}</b></li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="card">
+    <div class="card-head"><h2>{% icon "alert" 20 %}{% translate "En çok sorun gelen konular" %}</h2><span class="muted small">{% translate "Son 90 gün" %}</span></div>
+    {% if topics %}
+    <ul class="hbars">
+      {% for row in topics %}<li><span class="hb-label">{{ row.t }}</span><span class="hb-track"><span class="hb-fill" style="width:{{ row.pct }}%"></span></span><b>{{ row.t.n }}</b></li>{% endfor %}
+    </ul>
+    {% else %}<p class="muted">{% translate "Son 90 günde sorun paylaşılmadı." %}</p>{% endif %}
+  </section>
+</div>
+
+<div class="grid-2" style="margin-top:20px">
+  <section class="card">
+    <div class="card-head"><h2>{% icon "clock" 20 %}{% translate "En uzun bekleyenler" %}</h2><a class="link-arrow" href="{% url 'union:inbox' %}?durum=yeni&sirala=eski">{% translate "Tümü" %} {% icon "arrow-right" 16 %}</a></div>
+    {% if oldest %}
+    <ul class="rows">
+      {% for o in oldest %}
+      <li><a class="mini-row k-{{ o.s.kind }}" href="{% url 'union:detail' o.s.pk %}">
+        <span class="kicon sm soft">{% icon o.s.kind_icon 16 %}</span>
+        <span style="min-width:0"><span class="r-title">{{ o.s.title }}</span><span class="r-meta">{% if o.sender %}{{ o.sender.full_name }}{% else %}{% translate "Gizli gönderen" %}{% endif %}</span></span>
+        <span class="wait{% if o.days >= target %} late{% endif %}">{% blocktranslate trimmed count n=o.days %}{{ n }} gün{% plural %}{{ n }} gün{% endblocktranslate %}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="muted">{% translate "Yanıt bekleyen paylaşım yok." %}</p>{% endif %}
+  </section>
+  <section class="card">
+    <div class="card-head"><h2>{% icon "list" 20 %}{% translate "Son işlemler" %}</h2><a class="link-arrow" href="{% url 'union:audit' %}">{% translate "Tümü" %} {% icon "arrow-right" 16 %}</a></div>
+    {% if activity %}
+    <ul class="feed">
+      {% for a in activity %}
+      <li><span class="avatar sm">{{ a.actor.get_short_name|slice:":1"|upper|default:"?" }}</span><div><b>{{ a.actor.full_name|default:"—" }}</b> {{ a.get_action_display|lower }}{% if a.submission %} · <a href="{% url 'union:detail' a.submission.pk %}">{{ a.submission.title|truncatechars:40 }}</a>{% elif a.detail %} · {{ a.detail|truncatechars:40 }}{% endif %}<small>{% blocktranslate trimmed with ago=a.created_at|timesince %}{{ ago }} önce{% endblocktranslate %}</small></div></li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="muted">{% translate "Henüz işlem yapılmadı." %}</p>{% endif %}
+  </section>
+</div>
+
+<div class="grid-2" style="margin-top:20px">
+  <section class="card">
+    <div class="card-head"><h2>{% icon "cal" 20 %}{% translate "Yaklaşan etkinlikler" %}</h2>{% if is_admin %}<a class="link-arrow" href="{% url 'union:event_new' %}">{% icon "plus" 16 %}{% translate "Yeni etkinlik" %}</a>{% endif %}</div>
+    {% if upcoming %}<ul class="rows">{% for e in upcoming %}{% include "partials/_event_item.html" %}{% endfor %}</ul>{% else %}<p class="muted">{% translate "Yaklaşan etkinlik yok." %}</p>{% endif %}
+  </section>
+  <section class="card">
+    <div class="card-head"><h2>{% icon "mega" 20 %}{% translate "Yayındaki duyurular" %}</h2>{% if is_admin %}<a class="link-arrow" href="{% url 'union:announcements' %}">{% translate "Yönet" %} {% icon "arrow-right" 16 %}</a>{% endif %}</div>
+    {% if announcements %}
+    <ul class="feed">{% for a in announcements %}<li><span class="avatar sm">{% icon "mega" 14 %}</span><div><b>{{ a.title }}</b><small>{{ a.publish_at|date:"j F Y" }}{% if a.is_pinned %} · {% translate "Sabitlendi" %}{% endif %}</small></div></li>{% endfor %}</ul>
+    {% else %}<p class="muted">{% translate "Yayında duyuru yok." %}</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,425 @@
+from datetime import datetime, time, timedelta
+
+from django.conf import settings
+from django.contrib import messages
+from django.core.paginator import Paginator
+from django.db import transaction
+from django.db.models import Count, Max, Min, Q
+from django.http import Http404
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
+from django.views.decorators.http import require_POST
+
+from accounts.models import UNION_ADMIN_GROUP, UNION_MEMBER_GROUP, User
+from board.models import Announcement, Event
+from submissions.models import CLOSED, KIND_INFO, Kind, Status, Submission, SubmissionUpdate, Topic
+
+from . import notify
+from .forms import AnnouncementForm, EventForm, EventFromIdeaForm, StatusForm, can_convert_to_event
+from .models import AuditEntry, log
+from .permissions import is_union_admin, union_admin_required, union_required
+
+OPEN_STATUSES = [s for s in Status if s not in CLOSED]
+RESOLVED = [Status.DONE, Status.ANSWERED, Status.REJECTED]
+
+
+def _aware(d):
+    return timezone.make_aware(datetime.combine(d, time.min))
+
+
+def _panel(request, section, **extra):
+    """Tüm panel sayfalarının ortak bağlamı (sol menü)."""
+    return {"section": section, "is_admin": is_union_admin(request.user), **extra}
+
+
+def _waiting_days(s):
+    return (timezone.localdate() - timezone.localdate(s.created_at)).days
+
+
+def _human_duration(td):
+    hours = td.total_seconds() / 3600
+    if hours < 24:
+        return _("%(n)s saat") % {"n": max(1, round(hours))}
+    days = f"{hours / 24:.1f}".replace(".0", "").replace(".", ",")
+    return _("%(n)s gün") % {"n": days}
+
+
+# ---------------------------------------------------------------- genel bakış
+
+@union_required
+def dashboard(request):
+    now = timezone.now()
+    today = timezone.localdate()
+    target = settings.UNION_RESPONSE_TARGET_DAYS
+
+    counts = dict(Submission.objects.values_list("status").annotate(n=Count("pk")))
+    open_total = sum(counts.get(s, 0) for s in OPEN_STATUSES)
+    overdue = Submission.objects.filter(status=Status.NEW, created_at__lt=now - timedelta(days=target)).count()
+
+    # İlk yanıt süresi: son 30 günde gelen paylaşımlarda Birliğin ilk notuna kadar geçen süre
+    recent = Submission.objects.filter(created_at__gte=now - timedelta(days=30)).annotate(
+        first_reply=Min("updates__created_at", filter=Q(updates__actor__isnull=False))
+    )
+    deltas = [s.first_reply - s.created_at for s in recent if s.first_reply]
+    avg_first = _human_duration(sum(deltas, timedelta()) / len(deltas)) if deltas else None
+    within = sum(1 for d in deltas if d <= timedelta(days=target))
+
+    # Son 8 hafta: gelen ve sonuçlanan
+    week0 = today - timedelta(days=today.weekday())
+    weeks = []
+    for i in range(7, -1, -1):
+        start = week0 - timedelta(weeks=i)
+        rng = (_aware(start), _aware(start + timedelta(days=7)))
+        weeks.append({
+            "start": start,
+            "incoming": Submission.objects.filter(created_at__gte=rng[0], created_at__lt=rng[1]).count(),
+            "resolved": SubmissionUpdate.objects.filter(status__in=RESOLVED, created_at__gte=rng[0], created_at__lt=rng[1])
+            .values("submission").distinct().count(),
+        })
+    peak = max([1] + [max(w["incoming"], w["resolved"]) for w in weeks])
+    for w in weeks:
+        w["in_pct"] = round(w["incoming"] / peak * 100)
+        w["res_pct"] = round(w["resolved"] / peak * 100)
+
+    # Son 90 gün: türlere ve sorun konularına göre
+    since90 = now - timedelta(days=90)
+    by_kind = dict(Submission.objects.filter(created_at__gte=since90).values_list("kind").annotate(n=Count("pk")))
+    kind_rows = [{"code": k.value, "label": k.label, "icon": KIND_INFO[k]["icon"], "n": by_kind.get(k, 0)} for k in Kind]
+    kind_peak = max([1] + [r["n"] for r in kind_rows])
+    for r in kind_rows:
+        r["pct"] = round(r["n"] / kind_peak * 100)
+    topics = list(
+        Topic.objects.annotate(n=Count("submission", filter=Q(submission__created_at__gte=since90))).filter(n__gt=0).order_by("-n")[:5]
+    )
+    topic_peak = max([1] + [t.n for t in topics])
+
+    oldest = list(Submission.objects.filter(status=Status.NEW).select_related("author", "topic").order_by("created_at")[:5])
+    month_done = (
+        SubmissionUpdate.objects.filter(status__in=RESOLVED, created_at__gte=_aware(today.replace(day=1)))
+        .values("submission").distinct().count()
+    )
+    return render(
+        request,
+        "union/dashboard.html",
+        _panel(
+            request, "dashboard",
+            stats={
+                "new": counts.get(Status.NEW, 0),
+                "open": open_total,
+                "overdue": overdue,
+                "avg_first": avg_first,
+                "within": within,
+                "answered": len(deltas),
+                "week_in": weeks[-1]["incoming"],
+                "month_done": month_done,
+            },
+            target=target,
+            weeks=weeks,
+            kind_rows=kind_rows,
+            topics=[{"t": t, "pct": round(t.n / topic_peak * 100)} for t in topics],
+            oldest=[{"s": s, "sender": s.sender_for(request.user), "days": _waiting_days(s)} for s in oldest],
+            activity=AuditEntry.objects.select_related("actor", "submission")[:8],
+            upcoming=Event.objects.upcoming()[:3],
+            announcements=Announcement.objects.current()[:3],
+        ),
+    )
+
+
+# ---------------------------------------------------------------- paylaşımlar
+
+STATUS_TABS = [
+    ("acik", gettext_lazy("Açık")),
+    (Status.NEW.value, Status.NEW.label),
+    (Status.IN_REVIEW.value, Status.IN_REVIEW.label),
+    (Status.FORWARDED.value, gettext_lazy("Okul yönetiminde")),
+    ("kapali", gettext_lazy("Sonuçlanan")),
+    ("hepsi", gettext_lazy("Tümü")),
+]
+
+
+@union_required
+def inbox(request):
+    f = {
+        "tur": request.GET.get("tur", ""),
+        "durum": request.GET.get("durum", "acik"),
+        "konu": request.GET.get("konu", ""),
+        "q": request.GET.get("q", "").strip(),
+        "sirala": request.GET.get("sirala", "yeni"),
+    }
+    qs = Submission.objects.visible_to(request.user).select_related("author", "topic")
+    if f["tur"] in Kind.values:
+        qs = qs.filter(kind=f["tur"])
+    if f["konu"].isdigit():
+        qs = qs.filter(topic_id=int(f["konu"]))
+    if f["q"]:
+        qs = qs.filter(Q(title__icontains=f["q"]) | Q(body__icontains=f["q"]))
+    status_counts = dict(qs.order_by().values_list("status").annotate(n=Count("pk")))
+    if f["durum"] == "acik":
+        qs = qs.filter(status__in=OPEN_STATUSES)
+    elif f["durum"] == "kapali":
+        qs = qs.filter(status__in=CLOSED)
+    elif f["durum"] in Status.values:
+        qs = qs.filter(status=f["durum"])
+
+    order = "created_at" if f["sirala"] == "eski" else "-created_at"
+    page = Paginator(qs.order_by(order), 25).get_page(request.GET.get("sayfa"))
+    target = settings.UNION_RESPONSE_TARGET_DAYS
+    rows = []
+    for s in page.object_list:
+        days = _waiting_days(s)
+        rows.append({"s": s, "sender": s.sender_for(request.user), "days": days, "late": s.status == Status.NEW and days >= target})
+
+    tab_counts = {
+        "acik": sum(status_counts.get(s, 0) for s in OPEN_STATUSES),
+        "kapali": sum(status_counts.get(s, 0) for s in CLOSED),
+        "hepsi": sum(status_counts.values()),
+        **status_counts,
+    }
+    tabs = [{"code": c, "label": l, "n": tab_counts.get(c, 0)} for c, l in STATUS_TABS]
+
+    keep = request.GET.copy()
+    keep.pop("sayfa", None)
+    without_status = keep.copy()
+    without_status.pop("durum", None)
+    return render(
+        request,
+        "union/inbox.html",
+        _panel(
+            request, "inbox",
+            rows=rows, page=page, f=f, tabs=tabs, target=target,
+            query=keep.urlencode(), query_wo_status=without_status.urlencode(),
+            kinds=[(k.value, k.label) for k in Kind], topics=Topic.objects.all(),
+        ),
+    )
+
+
+def _get(request, pk):
+    return get_object_or_404(
+        Submission.objects.visible_to(request.user).select_related("author", "topic", "referred_by").prefetch_related("updates"), pk=pk
+    )
+
+
+def _detail_context(request, submission, status_form=None, event_form=None):
+    admin = is_union_admin(request.user)
+    convertible = can_convert_to_event(submission)
+    return _panel(
+        request, "inbox",
+        s=submission,
+        sender=submission.sender_for(request.user),
+        kind_info=KIND_INFO[submission.kind],
+        steps=submission.progress_steps(),
+        timeline=list(submission.updates.select_related("actor").order_by("-created_at", "-pk")),
+        audit=submission.audit_entries.select_related("actor")[:20],
+        events=list(submission.events.all()),
+        status_form=status_form or (StatusForm(submission=submission) if submission.status != Status.WITHDRAWN else None),
+        convertible=convertible,
+        event_form=event_form or (EventFromIdeaForm.for_submission(submission) if convertible and admin else None),
+        waiting_days=_waiting_days(submission),
+    )
+
+
+@union_required
+def detail(request, pk):
+    submission = _get(request, pk)
+    return render(request, "union/detail.html", _detail_context(request, submission))
+
+
+@union_required
+@require_POST
+def update_status(request, pk):
+    submission = _get(request, pk)
+    form = StatusForm(request.POST, submission=submission)
+    if not form.is_valid():
+        messages.error(request, _("Güncelleme kaydedilmedi; formu kontrol et."))
+        return render(request, "union/detail.html", _detail_context(request, submission, status_form=form), status=400)
+
+    new_status, note = form.new_status, form.cleaned_data["note"]
+    changed = new_status != submission.status
+    with transaction.atomic():
+        update = submission.record(new_status, note, actor=request.user)
+        if changed:
+            log(request.user, AuditEntry.Action.STATUS, submission, f"{Status(new_status).label}: {note}")
+        else:
+            log(request.user, AuditEntry.Action.NOTE, submission, note)
+    notify.status_changed(request, submission, update, changed=changed)
+    messages.success(request, _("Kaydedildi. Öğrenciye e-postayla bildirildi."))
+    return redirect("union:detail", pk=pk)
+
+
+@union_required
+@require_POST
+def convert_to_event(request, pk):
+    submission = _get(request, pk)
+    if not is_union_admin(request.user):
+        raise Http404
+    if not can_convert_to_event(submission):
+        messages.error(request, _("Bu paylaşım takvime dönüştürülemez."))
+        return redirect("union:detail", pk=pk)
+    form = EventFromIdeaForm(request.POST, prefix="ev")
+    if not form.is_valid():
+        messages.error(request, _("Etkinlik eklenmedi; formu kontrol et."))
+        return render(request, "union/detail.html", _detail_context(request, submission, event_form=form), status=400)
+
+    note = form.cleaned_data["note"] or _("Önerin takvime alındı! Ayrıntılar etkinlik sayfasında.")
+    with transaction.atomic():
+        event = Event.objects.create(
+            title=form.cleaned_data["title"],
+            starts_at=form.starts_at(),
+            ends_at=form.ends_at(),
+            location=form.cleaned_data["location"],
+            description=form.cleaned_data["description"],
+            source_submission=submission,
+            created_by=request.user,
+        )
+        update = submission.record(Status.DONE, note, actor=request.user)
+        log(request.user, AuditEntry.Action.EVENT, submission, f"{event.title} · {timezone.localtime(event.starts_at):%d.%m.%Y %H:%M}")
+    notify.status_changed(request, submission, update)
+    messages.success(request, _("Etkinlik takvime eklendi ve öğrenciye bildirildi."))
+    return redirect("union:detail", pk=pk)
+
+
+@union_required
+@require_POST
+def refer_to_guidance(request, pk):
+    submission = _get(request, pk)
+    if submission.referred_at is None:
+        submission.referred_at = timezone.now()
+        submission.referred_by = request.user
+        submission.save(update_fields=["referred_at", "referred_by", "updated_at"])
+        log(request.user, AuditEntry.Action.GUIDANCE, submission, request.POST.get("reason", "").strip())
+        messages.success(request, _("Rehberlik servisine aktarıldı olarak işaretlendi. Rehberlik servisiyle bugün iletişime geç."))
+    return redirect("union:detail", pk=pk)
+
+
+# ---------------------------------------------------------------- ekip ve işlem kaydı
+
+@union_required
+def team(request):
+    since = timezone.now() - timedelta(days=30)
+    members = list(
+        User.objects.filter(groups__name__in=[UNION_MEMBER_GROUP, UNION_ADMIN_GROUP], is_active=True).distinct().order_by("full_name")
+    )
+    admins = set(User.objects.filter(groups__name=UNION_ADMIN_GROUP).values_list("pk", flat=True))
+    replies = dict(
+        SubmissionUpdate.objects.filter(actor__in=members, created_at__gte=since).values_list("actor").annotate(n=Count("pk"))
+    )
+    last = dict(AuditEntry.objects.filter(actor__in=members).values_list("actor").annotate(t=Max("created_at")))
+    rows = [{"u": u, "admin": u.pk in admins, "replies": replies.get(u.pk, 0), "last": last.get(u.pk)} for u in members]
+    rows.sort(key=lambda r: (-r["replies"], r["u"].full_name))
+    return render(request, "union/team.html", _panel(request, "team", rows=rows, admin_count=len(admins & {r["u"].pk for r in rows})))
+
+
+@union_required
+def audit(request):
+    action = request.GET.get("islem", "")
+    actor = request.GET.get("kim", "")
+    qs = AuditEntry.objects.select_related("actor", "submission")
+    if action in AuditEntry.Action.values:
+        qs = qs.filter(action=action)
+    if actor.isdigit():
+        qs = qs.filter(actor_id=int(actor))
+    page = Paginator(qs, 30).get_page(request.GET.get("sayfa"))
+    keep = request.GET.copy()
+    keep.pop("sayfa", None)
+    actors = User.objects.filter(pk__in=AuditEntry.objects.values("actor")).order_by("full_name")
+    return render(
+        request,
+        "union/audit.html",
+        _panel(
+            request, "audit",
+            page=page, actions=AuditEntry.Action.choices, actors=actors, f={"islem": action, "kim": actor}, query=keep.urlencode(),
+        ),
+    )
+
+
+# ---------------------------------------------------------------- aşama 5: duyurular
+
+@union_admin_required
+def announcements(request):
+    items = Announcement.objects.select_related("event").order_by("is_archived", "-is_pinned", "-publish_at")
+    return render(request, "union/announcements.html", _panel(request, "announcements", items=items, now=timezone.now()))
+
+
+@union_admin_required
+def announcement_edit(request, pk=None):
+    instance = get_object_or_404(Announcement, pk=pk) if pk else None
+    form = AnnouncementForm(request.POST or None, instance=instance)
+    if request.method == "POST" and form.is_valid():
+        a = form.save(commit=False)
+        if not instance:
+            a.created_by = request.user
+        a.save()
+        log(request.user, AuditEntry.Action.ANN_UPDATE if instance else AuditEntry.Action.ANN_CREATE, None, a.title)
+        if a.publish_at > timezone.now():
+            when = timezone.localtime(a.publish_at).strftime("%d.%m.%Y %H:%M")
+            messages.success(request, _("Duyuru planlandı; %(when)s tarihinde yayımlanacak.") % {"when": when})
+        else:
+            messages.success(request, _("Duyuru kaydedildi ve yayında."))
+        return redirect("union:announcements")
+    return render(request, "union/announcement_form.html", _panel(request, "announcements", form=form, instance=instance))
+
+
+@union_admin_required
+@require_POST
+def announcement_action(request, pk, action):
+    a = get_object_or_404(Announcement, pk=pk)
+    if action == "sabitle":
+        a.is_pinned = not a.is_pinned
+        a.save(update_fields=["is_pinned", "updated_at"])
+        log(request.user, AuditEntry.Action.ANN_UPDATE, None, f"{a.title} · {'sabitlendi' if a.is_pinned else 'sabitleme kaldırıldı'}")
+    elif action == "arsiv":
+        a.is_archived = not a.is_archived
+        if a.is_archived:
+            a.is_pinned = False
+        a.save(update_fields=["is_archived", "is_pinned", "updated_at"])
+        log(request.user, AuditEntry.Action.ANN_UPDATE, None, f"{a.title} · {'arşive alındı' if a.is_archived else 'arşivden çıkarıldı'}")
+    elif action == "sil":
+        log(request.user, AuditEntry.Action.ANN_DELETE, None, a.title)
+        a.delete()
+        messages.success(request, _("Duyuru silindi."))
+    else:
+        raise Http404
+    return redirect("union:announcements")
+
+
+# ---------------------------------------------------------------- aşama 5: etkinlikler
+
+@union_admin_required
+def events(request):
+    upcoming = list(Event.objects.upcoming().select_related("source_submission").annotate(ann=Count("announcements")))
+    past = Event.objects.exclude(pk__in=[e.pk for e in upcoming]).order_by("-starts_at").annotate(ann=Count("announcements"))[:20]
+    return render(request, "union/events.html", _panel(request, "events", upcoming=upcoming, past=past))
+
+
+@union_admin_required
+def event_edit(request, pk=None):
+    instance = get_object_or_404(Event, pk=pk) if pk else None
+    form = EventForm(request.POST or None, instance=instance)
+    if request.method == "POST" and form.is_valid():
+        with transaction.atomic():
+            e = form.save(commit=False)
+            if not instance:
+                e.created_by = request.user
+            e.save()
+            log(request.user, AuditEntry.Action.EVENT_UPDATE if instance else AuditEntry.Action.EVENT_CREATE, None, e.title)
+            if not instance and form.cleaned_data.get("announce"):
+                when = timezone.localtime(e.starts_at)
+                Announcement.objects.create(
+                    title=e.title, body=e.description or f"{when:%d.%m.%Y %H:%M} · {e.location}", event=e, created_by=request.user
+                )
+                log(request.user, AuditEntry.Action.ANN_CREATE, None, e.title)
+        messages.success(request, _("Etkinlik kaydedildi."))
+        return redirect("union:events")
+    return render(request, "union/event_form.html", _panel(request, "events", form=form, instance=instance))
+
+
+@union_admin_required
+@require_POST
+def event_delete(request, pk):
+    e = get_object_or_404(Event, pk=pk)
+    log(request.user, AuditEntry.Action.EVENT_DELETE, e.source_submission, e.title)
+    e.delete()
+    messages.success(request, _("Etkinlik takvimden silindi."))
+    return redirect("union:events")

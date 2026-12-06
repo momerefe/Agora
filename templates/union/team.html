@@ -1,0 +1,29 @@
+{% extends "union/_shell.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Ekip" %} · {% translate "Birlik paneli" %}{% endblock %}
+{% block panel %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{% icon "users" 15 %}{% translate "Ekip" %}</p>
+    <h1>{% translate "Öğrenci Birliği ekibi" %}</h1>
+    <p class="lead">{% blocktranslate trimmed count n=rows|length %}Panelde {{ n }} kişi var.{% plural %}Panelde {{ n }} kişi var.{% endblocktranslate %} {% blocktranslate trimmed count n=admin_count %}{{ n }} kişi Birlik yöneticisi.{% plural %}{{ n }} kişi Birlik yöneticisi.{% endblocktranslate %}</p>
+  </div>
+</div>
+
+<section class="card panel-card">
+  <ul class="rows team">
+    <li class="team-head" aria-hidden="true"><span>{% translate "Kişi" %}</span><span>{% translate "Rol" %}</span><span>{% translate "Yanıt (30 gün)" %}</span><span>{% translate "Son işlem" %}</span></li>
+    {% for r in rows %}
+    <li class="team-row">
+      <span class="tm-who"><span class="avatar">{{ r.u.get_short_name|slice:":1"|upper }}</span><span><b>{{ r.u.full_name }}</b><small>{{ r.u.get_grade_display|default:"—" }}</small></span></span>
+      <span>{% if r.admin %}<span class="chip s-iletildi">{% translate "Birlik yöneticisi" %}</span>{% else %}<span class="chip s-yeni">{% translate "Birlik üyesi" %}</span>{% endif %}</span>
+      <span class="tm-n"><b>{{ r.replies }}</b></span>
+      <span class="muted small">{% if r.last %}{% blocktranslate trimmed with ago=r.last|timesince %}{{ ago }} önce{% endblocktranslate %}{% else %}—{% endif %}</span>
+    </li>
+    {% empty %}
+    <li><div class="empty"><strong>{% translate "Panelde henüz kimse yok" %}</strong></div></li>
+    {% endfor %}
+  </ul>
+</section>
+<p class="hint-line">{% icon "lock" 16 %}{% translate "Birliğe yeni üye eklemek ya da rol değiştirmek için site yöneticisine başvur. Roller yönetim panelindeki gruplarla verilir." %}</p>
+{% endblock %}

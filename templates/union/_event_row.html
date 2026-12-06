@@ -1,0 +1,17 @@
+{% load i18n ui %}
+<li class="manage-row{% if e.is_past %} dim{% endif %}">
+  <span class="datebox{% if e.from_student_idea %} idea{% endif %}"><b>{{ e.starts_at|date:"j" }}</b><span>{{ e.starts_at|date:"M" }}</span></span>
+  <div class="mg-main">
+    <h3><a href="{% url 'union:event_edit' e.pk %}">{{ e.title }}</a></h3>
+    <small class="muted">{{ e.starts_at|date:"l, j F Y · H:i" }}{% if e.ends_at %}–{% if e.is_multiday %}{{ e.ends_at|date:"j F H:i" }}{% else %}{{ e.ends_at|date:"H:i" }}{% endif %}{% endif %} · {{ e.location }}</small>
+    <div class="chips" style="margin-top:6px">
+      {% if e.from_student_idea %}<a class="chip s-inceleniyor" href="{% url 'union:detail' e.source_submission_id %}">{% icon "star" 12 %}{% translate "Öğrenci önerisi" %} #{{ e.source_submission_id }}</a>{% endif %}
+      {% if e.ann %}<span class="chip chip-plain">{% icon "mega" 12 %}{% blocktranslate trimmed count n=e.ann %}{{ n }} duyuru{% plural %}{{ n }} duyuru{% endblocktranslate %}</span>{% endif %}
+    </div>
+  </div>
+  <div class="mg-actions">
+    <a class="btn btn-ghost btn-sm" href="{% url 'union:event_edit' e.pk %}">{% icon "edit" 14 %}{% translate "Düzenle" %}</a>
+    <a class="btn btn-ghost btn-sm" href="{% url 'board:event' e.pk %}">{% icon "eye" 14 %}{% translate "Öğrenci görünümü" %}</a>
+    <form method="post" action="{% url 'union:event_delete' e.pk %}" data-confirm="{% if e.from_student_idea %}{% translate 'Bu etkinlik bir öğrenci önerisinden doğdu. Silinirse öğrencinin paylaşımındaki takvim bağlantısı da kalkar. Silinsin mi?' %}{% else %}{% translate 'Bu etkinlik takvimden silinsin mi?' %}{% endif %}">{% csrf_token %}<button class="btn btn-danger btn-sm" type="submit" aria-label="{% translate 'Sil' %}">{% icon "trash" 14 %}</button></form>
+  </div>
+</li>

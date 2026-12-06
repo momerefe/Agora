@@ -1,0 +1,41 @@
+{% extends "union/_shell.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "İşlem kaydı" %} · {% translate "Birlik paneli" %}{% endblock %}
+{% block panel %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{% icon "list" 15 %}{% translate "İşlem kaydı" %}</p>
+    <h1>{% translate "Panelde yapılan her şey" %}</h1>
+    <p class="lead">{% translate "Kayıtlar değiştirilemez ve silinemez. Öğrenciler bu sayfayı görmez." %}</p>
+  </div>
+</div>
+
+<section class="card panel-card">
+  <form class="filters" method="get" data-autosubmit>
+    <select name="islem" aria-label="{% translate 'İşlem' %}"><option value="">{% translate "Tüm işlemler" %}</option>{% for v, l in actions %}<option value="{{ v }}"{% if f.islem == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+    <select name="kim" aria-label="{% translate 'Kişi' %}"><option value="">{% translate "Herkes" %}</option>{% for u in actors %}<option value="{{ u.pk }}"{% if f.kim == u.pk|stringformat:'s' %} selected{% endif %}>{{ u.full_name }}</option>{% endfor %}</select>
+    <button class="btn btn-ghost btn-sm" type="submit">{% translate "Uygula" %}</button>
+  </form>
+  {% if page.object_list %}
+  <ul class="feed audit-list">
+    {% for a in page.object_list %}
+    <li><span class="avatar sm">{{ a.actor.get_short_name|slice:":1"|upper|default:"?" }}</span><div>
+      <b>{{ a.actor.full_name|default:"—" }}</b> <span class="chip chip-plain">{{ a.get_action_display }}</span>
+      {% if a.submission %}<a href="{% url 'union:detail' a.submission.pk %}">{{ a.submission.title }}</a>{% endif %}
+      {% if a.detail %}<p class="audit-detail">{{ a.detail }}</p>{% endif %}
+      <small>{{ a.created_at|date:"j F Y, H:i" }}</small>
+    </div></li>
+    {% endfor %}
+  </ul>
+  {% if page.has_other_pages %}
+  <nav class="pager" aria-label="{% translate 'Sayfalar' %}">
+    {% if page.has_previous %}<a class="btn btn-ghost btn-sm" href="?{{ query }}&sayfa={{ page.previous_page_number }}">{% icon "arrow-left" 14 %}{% translate "Önceki" %}</a>{% endif %}
+    <span class="muted">{% blocktranslate trimmed with n=page.number total=page.paginator.num_pages %}Sayfa {{ n }} / {{ total }}{% endblocktranslate %}</span>
+    {% if page.has_next %}<a class="btn btn-ghost btn-sm" href="?{{ query }}&sayfa={{ page.next_page_number }}">{% translate "Sonraki" %}{% icon "arrow-right" 14 %}</a>{% endif %}
+  </nav>
+  {% endif %}
+  {% else %}
+  <div class="empty"><div class="art">{% icon "list" 34 %}</div><strong>{% translate "Kayıt yok" %}</strong><p>{% translate "Panelde işlem yapıldıkça burada görünür." %}</p></div>
+  {% endif %}
+</section>
+{% endblock %}

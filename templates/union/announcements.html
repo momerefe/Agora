@@ -1,0 +1,45 @@
+{% extends "union/_shell.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Duyurular" %} · {% translate "Birlik paneli" %}{% endblock %}
+{% block panel %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{% icon "mega" 15 %}{% translate "Duyurular" %}</p>
+    <h1>{% translate "Duyuru yönetimi" %}</h1>
+    <p class="lead">{% translate "Öğrenciler yayındaki duyuruları ana sayfada ve Tüm duyurular sayfasında görür. Sabitlenen en üstte durur." %}</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'union:announcement_new' %}">{% icon "plus" 16 %}{% translate "Yeni duyuru" %}</a>
+</div>
+
+<section class="card panel-card">
+  {% if items %}
+  <ul class="rows manage">
+    {% for a in items %}
+    <li class="manage-row{% if a.is_archived %} dim{% endif %}">
+      <div class="mg-main">
+        <div class="chips">
+          {% if a.is_archived %}<span class="chip s-geri_cekildi">{% translate "Arşivde" %}</span>
+          {% elif a.publish_at > now %}<span class="chip s-inceleniyor">{% icon "clock" 12 %}{% blocktranslate trimmed with when=a.publish_at|date:"j M, H:i" %}Planlandı · {{ when }}{% endblocktranslate %}</span>
+          {% else %}<span class="chip s-tamamlandi">{% translate "Yayında" %}</span>{% endif %}
+          {% if a.is_pinned and not a.is_archived %}<span class="pin">{% icon "pin" 13 %}{% translate "Sabitlendi" %}</span>{% endif %}
+        </div>
+        <h3><a href="{% url 'union:announcement_edit' a.pk %}">{{ a.title }}</a></h3>
+        <p>{{ a.body|truncatewords:30 }}</p>
+        <small class="muted">{{ a.publish_at|date:"j F Y, H:i" }}{% if a.event %} · {% icon "cal" 12 %} {{ a.event.title }}{% endif %}</small>
+      </div>
+      <div class="mg-actions">
+        <a class="btn btn-ghost btn-sm" href="{% url 'union:announcement_edit' a.pk %}">{% icon "edit" 14 %}{% translate "Düzenle" %}</a>
+        {% if not a.is_archived %}
+        <form method="post" action="{% url 'union:announcement_action' a.pk 'sabitle' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% icon "pin" 14 %}{% if a.is_pinned %}{% translate "Sabitlemeyi kaldır" %}{% else %}{% translate "Sabitle" %}{% endif %}</button></form>
+        {% endif %}
+        <form method="post" action="{% url 'union:announcement_action' a.pk 'arsiv' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% if a.is_archived %}{% translate "Arşivden çıkar" %}{% else %}{% translate "Arşivle" %}{% endif %}</button></form>
+        <form method="post" action="{% url 'union:announcement_action' a.pk 'sil' %}" data-confirm="{% translate 'Bu duyuru kalıcı olarak silinsin mi? Bunun yerine arşivlemeyi düşünebilirsin.' %}">{% csrf_token %}<button class="btn btn-danger btn-sm" type="submit" aria-label="{% translate 'Sil' %}">{% icon "trash" 14 %}</button></form>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="empty"><div class="art">{% icon "mega" 34 %}</div><strong>{% translate "Henüz duyuru yok" %}</strong><p>{% translate "İlk duyuruyu yayımla; öğrenciler ana sayfada görecek." %}</p><a class="btn btn-primary" href="{% url 'union:announcement_new' %}">{% icon "plus" 16 %}{% translate "Yeni duyuru" %}</a></div>
+  {% endif %}
+</section>
+{% endblock %}

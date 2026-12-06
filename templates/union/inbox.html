@@ -1,0 +1,60 @@
+{% extends "union/_shell.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Paylaşımlar" %} · {% translate "Birlik paneli" %}{% endblock %}
+{% block panel %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{% icon "inbox" 15 %}{% translate "Paylaşımlar" %}</p>
+    <h1>{% translate "Gelen paylaşımlar" %}</h1>
+    <p class="lead">{% translate "Öğrencilerden gelen sorun ve öneriler. Her paylaşım bir yanıt almalı." %}</p>
+  </div>
+</div>
+
+<nav class="status-tabs" aria-label="{% translate 'Durum' %}">
+  {% for t in tabs %}<a href="?{% if query_wo_status %}{{ query_wo_status }}&{% endif %}durum={{ t.code }}"{% if f.durum == t.code %} aria-current="true"{% endif %}>{{ t.label }}<span class="count">{{ t.n }}</span></a>{% endfor %}
+</nav>
+
+<section class="card panel-card">
+  <form class="filters" method="get" data-autosubmit>
+    <input type="hidden" name="durum" value="{{ f.durum }}">
+    <label class="search">{% icon "eye" 16 %}<input type="search" name="q" value="{{ f.q }}" placeholder="{% translate 'Başlık ya da metinde ara' %}" aria-label="{% translate 'Ara' %}"></label>
+    <select name="tur" aria-label="{% translate 'Tür' %}"><option value="">{% translate "Tüm türler" %}</option>{% for v, l in kinds %}<option value="{{ v }}"{% if f.tur == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+    <select name="konu" aria-label="{% translate 'Konu' %}"><option value="">{% translate "Tüm konular" %}</option>{% for t in topics %}<option value="{{ t.pk }}"{% if f.konu == t.pk|stringformat:'s' %} selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+    <select name="sirala" aria-label="{% translate 'Sıralama' %}">
+      <option value="yeni"{% if f.sirala != 'eski' %} selected{% endif %}>{% translate "Önce en yeni" %}</option>
+      <option value="eski"{% if f.sirala == 'eski' %} selected{% endif %}>{% translate "Önce en uzun bekleyen" %}</option>
+    </select>
+    <button class="btn btn-ghost btn-sm" type="submit">{% translate "Uygula" %}</button>
+  </form>
+
+  {% if rows %}
+  <ul class="rows inbox">
+    <li class="inbox-head" aria-hidden="true"><span>{% translate "Paylaşım" %}</span><span>{% translate "Gönderen" %}</span><span>{% translate "Durum" %}</span><span>{% translate "Bekleme" %}</span></li>
+    {% for r in rows %}{% with s=r.s %}
+    <li><a class="inbox-row k-{{ s.kind }}{% if s.status == 'yeni' %} is-new{% endif %}" href="{% url 'union:detail' s.pk %}">
+      <span class="ir-main">
+        <span class="kicon sm soft">{% icon s.kind_icon 18 %}</span>
+        <span style="min-width:0"><span class="r-title">{{ s.title }}</span><span class="r-meta">{{ s.get_kind_display }}{% if s.topic %} · {{ s.topic }}{% endif %} · {{ s.created_at|date:"j M, H:i" }}{% if s.photo %} · {% icon "photo" 13 %}{% endif %}{% if s.referred_at %} · <span class="flag">{% icon "shield" 13 %}{% translate "Rehberlik" %}</span>{% endif %}</span></span>
+      </span>
+      <span class="ir-who">{% if r.sender %}{{ r.sender.full_name }}<small>{{ r.sender.get_grade_display }}</small>{% else %}<span class="chip chip-lock">{% icon "lock" 12 %}{% translate "Gizli gönderen" %}</span>{% endif %}</span>
+      <span class="ir-status"><span class="chip st s-{{ s.status }}">{{ s.get_status_display }}</span></span>
+      <span class="ir-when">{% if s.is_open %}<span class="wait{% if r.late %} late{% endif %}" title="{% if r.late %}{% blocktranslate with n=target %}{{ n }} günden uzun süredir yanıt bekliyor{% endblocktranslate %}{% endif %}">{% if r.days %}{% blocktranslate trimmed count n=r.days %}{{ n }} gün{% plural %}{{ n }} gün{% endblocktranslate %}{% else %}{% translate "Bugün" %}{% endif %}</span>{% else %}<span class="muted">—</span>{% endif %}</span>
+    </a></li>
+    {% endwith %}{% endfor %}
+  </ul>
+  {% if page.has_other_pages %}
+  <nav class="pager" aria-label="{% translate 'Sayfalar' %}">
+    {% if page.has_previous %}<a class="btn btn-ghost btn-sm" href="?{{ query }}&sayfa={{ page.previous_page_number }}">{% icon "arrow-left" 14 %}{% translate "Önceki" %}</a>{% endif %}
+    <span class="muted">{% blocktranslate trimmed with n=page.number total=page.paginator.num_pages %}Sayfa {{ n }} / {{ total }}{% endblocktranslate %}</span>
+    {% if page.has_next %}<a class="btn btn-ghost btn-sm" href="?{{ query }}&sayfa={{ page.next_page_number }}">{% translate "Sonraki" %}{% icon "arrow-right" 14 %}</a>{% endif %}
+  </nav>
+  {% endif %}
+  {% else %}
+  <div class="empty">
+    <div class="art">{% icon "inbox" 34 %}</div>
+    <strong>{% translate "Bu filtrelere uyan paylaşım yok" %}</strong>
+    <p>{% if f.durum == 'acik' and not f.tur and not f.q and not f.konu %}{% translate "Yanıt bekleyen paylaşım kalmadı. Güzel iş!" %}{% else %}{% translate "Filtreleri değiştirip yeniden dene." %}{% endif %}</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

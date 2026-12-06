@@ -1,0 +1,24 @@
+{% extends "union/_shell.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Etkinlikler" %} · {% translate "Birlik paneli" %}{% endblock %}
+{% block panel %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{% icon "cal" 15 %}{% translate "Etkinlikler" %}</p>
+    <h1>{% translate "Etkinlik yönetimi" %}</h1>
+    <p class="lead">{% translate "Öğrenciler etkinlikleri Takvim sayfasında görür. Öğrenci önerisinden doğanlar yıldızla işaretlenir." %}</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'union:event_new' %}">{% icon "plus" 16 %}{% translate "Yeni etkinlik" %}</a>
+</div>
+
+<section class="card panel-card">
+  <h2 class="group-title">{% translate "Yaklaşan" %} <span class="muted">({{ upcoming|length }})</span></h2>
+  {% if upcoming %}<ul class="rows manage">{% for e in upcoming %}{% include "union/_event_row.html" %}{% endfor %}</ul>
+  {% else %}<p class="muted pad">{% translate "Yaklaşan etkinlik yok." %}</p>{% endif %}
+</section>
+<section class="card panel-card" style="margin-top:18px">
+  <h2 class="group-title">{% translate "Geçmiş" %}</h2>
+  {% if past %}<ul class="rows manage">{% for e in past %}{% include "union/_event_row.html" %}{% endfor %}</ul>
+  {% else %}<p class="muted pad">{% translate "Geçmiş etkinlik yok." %}</p>{% endif %}
+</section>
+{% endblock %}

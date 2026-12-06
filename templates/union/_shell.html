@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% comment %}Birlik panelinin ortak iskeleti: solda bölüm menüsü, sağda sayfa (block panel).{% endcomment %}
+{% block content %}
+<div class="panel-shell">
+  <aside class="panel-side">
+    <div class="panel-id">
+      <span class="kicon k-diger sm">{% icon "inbox" 18 %}</span>
+      <div><b>{% translate "Birlik paneli" %}</b><small>{% if is_admin %}{% translate "Birlik yöneticisi" %}{% else %}{% translate "Birlik üyesi" %}{% endif %}</small></div>
+    </div>
+    <nav class="panel-nav" aria-label="{% translate 'Panel bölümleri' %}">
+      <a href="{% url 'union:dashboard' %}"{% if section == 'dashboard' %} aria-current="true"{% endif %}>{% icon "chart" 18 %}<span>{% translate "Genel bakış" %}</span></a>
+      <a href="{% url 'union:inbox' %}"{% if section == 'inbox' %} aria-current="true"{% endif %}>{% icon "inbox" 18 %}<span>{% translate "Paylaşımlar" %}</span>{% if UNION_NEW_COUNT %}<span class="badge">{{ UNION_NEW_COUNT }}</span>{% endif %}</a>
+      {% if is_admin %}
+      <a href="{% url 'union:announcements' %}"{% if section == 'announcements' %} aria-current="true"{% endif %}>{% icon "mega" 18 %}<span>{% translate "Duyurular" %}</span></a>
+      <a href="{% url 'union:events' %}"{% if section == 'events' %} aria-current="true"{% endif %}>{% icon "cal" 18 %}<span>{% translate "Etkinlikler" %}</span></a>
+      {% endif %}
+      <a href="{% url 'union:team' %}"{% if section == 'team' %} aria-current="true"{% endif %}>{% icon "users" 18 %}<span>{% translate "Ekip" %}</span></a>
+      <a href="{% url 'union:audit' %}"{% if section == 'audit' %} aria-current="true"{% endif %}>{% icon "list" 18 %}<span>{% translate "İşlem kaydı" %}</span></a>
+    </nav>
+    {% if not is_admin %}<p class="panel-note">{% translate "Duyuru ve etkinlik yönetimi Birlik yöneticisindedir." %}</p>{% endif %}
+  </aside>
+  <div class="panel-main">{% block panel %}{% endblock %}</div>
+</div>
+{% endblock %}

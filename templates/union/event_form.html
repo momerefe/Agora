@@ -1,0 +1,35 @@
+{% extends "union/_shell.html" %}
+{% load i18n ui %}
+{% block title %}{% if instance %}{% translate "Etkinliği düzenle" %}{% else %}{% translate "Yeni etkinlik" %}{% endif %} · {% translate "Birlik paneli" %}{% endblock %}
+{% block panel %}
+<a class="back" href="{% url 'union:events' %}">{% icon "arrow-left" 16 %}{% translate "Etkinlikler" %}</a>
+<div class="layout">
+  <form class="card form form-card" method="post" novalidate data-once>
+    {% csrf_token %}
+    <div class="form-title"><span class="kicon k-etkinlik">{% icon "cal" 22 %}</span><div><h1>{% if instance %}{% translate "Etkinliği düzenle" %}{% else %}{% translate "Yeni etkinlik" %}{% endif %}</h1><p>{% translate "Öğrencilerin takviminde görünür." %}</p></div></div>
+    {% if instance.from_student_idea %}<a class="linked" href="{% url 'union:detail' instance.source_submission_id %}">{% icon "star" 18 %}<span><b>{% translate "Bu etkinlik bir öğrenci önerisinden doğdu" %}</b><small>{% translate "Öneriyi aç" %}</small></span>{% icon "arrow-right" 16 %}</a>{% endif %}
+    {% if form.errors %}<div class="form-errors" role="alert">{% translate "Formda düzeltilmesi gereken alanlar var." %}</div>{% endif %}
+    {% include "partials/_field.html" with f=form.title %}
+    <div class="row2">
+      {% include "partials/_field.html" with f=form.starts_at %}
+      {% include "partials/_field.html" with f=form.ends_at optional=True %}
+    </div>
+    {% include "partials/_field.html" with f=form.location %}
+    {% include "partials/_field.html" with f=form.description optional=True %}
+    {% if form.announce %}<label class="check check-box"><input type="checkbox" name="announce"{% if form.announce.value %} checked{% endif %}><span><b>{% icon "mega" 14 %} {{ form.announce.label }}</b><small>{{ form.announce.help_text }}</small></span></label>{% endif %}
+    <div class="form-foot">
+      <a class="btn btn-ghost" href="{% url 'union:events' %}">{% translate "Vazgeç" %}</a>
+      <button class="btn btn-primary btn-lg" type="submit" data-label="{% translate 'Kaydediliyor…' %}">{% icon "cal" 16 %}{% if instance %}{% translate "Kaydet" %}{% else %}{% translate "Takvime ekle" %}{% endif %}</button>
+    </div>
+  </form>
+  <aside class="stack">
+    <section class="card tips">
+      <div class="card-head"><h2>{% icon "bulb" 20 %}{% translate "Unutma" %}</h2></div>
+      <ul>
+        <li>{% icon "check" 18 %}<span>{% translate "Bir öğrenci önerisini takvime eklemek için öneriyi Paylaşımlar'dan aç ve “Takvime ekle”yi kullan; öğrenciye bildirim gider." %}</span></li>
+        <li>{% icon "check" 18 %}<span>{% translate "Yer ve saat net olsun; öğrenciler telefondan bakıyor." %}</span></li>
+      </ul>
+    </section>
+  </aside>
+</div>
+{% endblock %}
