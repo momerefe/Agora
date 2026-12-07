@@ -563,7 +563,7 @@ dl.facts dd{margin:0;word-break:break-word}
   .nav a{padding:8px 10px}
   .topbar .wrap{gap:12px}
 }
-@media (max-width:900px){
+@media (max-width:1160px){
   .nav a .i{display:none}
 }
 @media (max-width:1000px){
@@ -572,7 +572,7 @@ dl.facts dd{margin:0;word-break:break-word}
   .logout{padding:7px 9px}
 }
 @media (max-width:820px){.who{padding-left:0;border-left:0}.who>span:not(.avatar){display:none}}
-@media (min-width:761px) and (max-width:1180px){.brand strong,.brand small{display:none}}
+@media (min-width:761px) and (max-width:1180px){.brand small{display:none}}
 @media (max-width:900px){.nav a{padding:8px 7px}.topbar .wrap{gap:8px}}
 
 /* ---------- Birlik paneli ---------- */
@@ -922,3 +922,11 @@ a.who:hover strong{color:var(--blue-600)}
 .err-actions [hidden]{display:none}
 [data-theme="dark"] .err-ic{background:linear-gradient(140deg,#3b82f6,#1d4ed8 60%,#1e3a8a)}
 [data-theme="dark"] .bottom-nav a.cta .cta-ic{background:linear-gradient(180deg,#3b82f6,#1d4ed8)}
+
+/* ---------- Logo yazısı: "Agora." (turuncu nokta, tanıtım sloganındaki noktayla aynı) ---------- */
+.brand .wordmark{display:block;font-size:22px;font-weight:800;letter-spacing:-.035em;line-height:1;white-space:nowrap;color:var(--ink)}
+.brand .wordmark i{font-style:normal;color:#e4572e}
+[data-theme="dark"] .brand .wordmark i{color:#ff8a64}
+@media (max-width:760px){.brand .wordmark{font-size:20px}}
+/* Tablette üst menü en sıkışık bu aralıkta: yalnızca logo simgesi kalır */
+@media (min-width:761px) and (max-width:840px){.brand .wordmark{display:none}}

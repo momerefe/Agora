@@ -310,3 +310,8 @@ footer a:hover{text-decoration:underline}
 .flash p.out{opacity:0;transform:translateY(-8px)}
 .flash-x{margin-left:auto;border:none;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:0 2px}
 .flash-x:hover{color:var(--ink)}
+
+/* Logo yazısı: "Agora." */
+.brand .wordmark{font-size:22px;font-weight:800;letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.brand .wordmark i{font-style:normal;color:#ff8a64}
+@media (max-width:760px){.brand .wordmark{font-size:20px}}
