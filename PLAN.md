@@ -210,6 +210,7 @@ Prototipler (`prototip/` klasörü) tasarım referansı olarak korunur.
 | 4. Birlik paneli | Liste, filtre, durum güncelleme, yanıt, e-posta bildirimi | Uçtan uca talep döngüsü |
 | 5. Duyurular ve takvim | Duyuru ve etkinlik sayfaları, panelde yönetimleri, öneriyi takvime dönüştürme | Birlik duyuru ve etkinlik yayımlayabilir |
 | 6. Güvenlik ve moderasyon | Anonimlik, sınırlar, gizleme, işlem günlüğü, aydınlatma metni | Yayına hazır MVP |
+| 6b. Kullanıcı deneyimi | Öğrenci–Birlik yazışması, okunmamış yanıt işareti, Hesabım ve yıllık sınıf onayı, üstlenme ve iç notlar, günlük hatırlatma e-postası, "Sorunun çözüldü mü?" değerlendirmesi | Döngü iki yönlü, takip kolay |
 | 7. Pilot | Tek sınıf düzeyiyle 2–3 haftalık deneme, geri bildirim | Düzeltme listesi |
 | 8. Yayın | Barındırma, alan adı, gerçek e-posta gönderimi, tüm okula duyuru | Canlı site |
 | 9. İkinci sürüm | Gündem ve destek, sonuç sayfası, katılım kaydı, anketler, özet ekranı | — |

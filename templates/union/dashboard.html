@@ -6,7 +6,7 @@
   <div>
     <p class="eyebrow">{% icon "chart" 15 %}{% translate "Genel bakış" %}</p>
     <h1>{% blocktranslate trimmed with name=user.get_short_name %}Merhaba {{ name }}{% endblocktranslate %}</h1>
-    <p class="lead">{% if stats.new %}{% blocktranslate trimmed count n=stats.new %}Bugün {{ n }} paylaşım yanıt bekliyor.{% plural %}Bugün {{ n }} paylaşım yanıt bekliyor.{% endblocktranslate %}{% else %}{% translate "Yanıt bekleyen paylaşım yok. Güzel iş!" %}{% endif %}</p>
+    <p class="lead">{% if stats.waiting %}{% blocktranslate trimmed count n=stats.waiting %}Bugün {{ n }} paylaşım yanıt bekliyor.{% plural %}Bugün {{ n }} paylaşım yanıt bekliyor.{% endblocktranslate %}{% else %}{% translate "Yanıt bekleyen paylaşım yok. Güzel iş!" %}{% endif %}</p>
   </div>
   <div class="head-actions">
     <a class="btn btn-primary" href="{% url 'union:inbox' %}?durum=yeni&sirala=eski">{% icon "inbox" 16 %}{% translate "Bekleyenleri yanıtla" %}</a>
@@ -15,12 +15,16 @@
 </div>
 
 <div class="kpis">
-  <a class="kpi{% if stats.new %} hot{% endif %}" href="{% url 'union:inbox' %}?durum=yeni"><span class="kpi-ic">{% icon "inbox" 20 %}</span><b>{{ stats.new }}</b><span>{% translate "Yanıt bekleyen" %}</span></a>
+  <a class="kpi{% if stats.new %} hot{% endif %}" href="{% url 'union:inbox' %}?durum=yeni"><span class="kpi-ic">{% icon "inbox" 20 %}</span><b>{{ stats.new }}</b><span>{% translate "Yeni paylaşım" %}</span></a>
   <a class="kpi{% if stats.overdue %} warn{% endif %}" href="{% url 'union:inbox' %}?durum=yeni&sirala=eski"><span class="kpi-ic">{% icon "clock" 20 %}</span><b>{{ stats.overdue }}</b><span>{% blocktranslate trimmed with n=target %}{{ n }} günden uzun bekleyen{% endblocktranslate %}</span></a>
   <div class="kpi"><span class="kpi-ic">{% icon "send" 20 %}</span><b>{{ stats.avg_first|default:"—" }}</b><span>{% translate "Ortalama ilk yanıt (30 gün)" %}</span></div>
   <div class="kpi"><span class="kpi-ic">{% icon "check" 20 %}</span><b>{{ stats.month_done }}</b><span>{% translate "Bu ay sonuçlanan" %}</span></div>
+  <a class="kpi{% if stats.awaiting %} hot{% endif %}" href="{% url 'union:inbox' %}?durum=yazdi"><span class="kpi-ic">{% icon "bubble" 20 %}</span><b>{{ stats.awaiting }}</b><span>{% translate "Öğrenci yazdı, yanıt bekliyor" %}</span></a>
+  <div class="kpi{% if stats.due_soon %} warn{% endif %}"><span class="kpi-ic">{% icon "clock" 20 %}</span><b>{{ stats.due_soon }}</b><span>{% translate "Yanıt süresi yarın doluyor" %}</span></div>
+  <a class="kpi" href="{% url 'union:inbox' %}?kim=ben"><span class="kpi-ic">{% icon "user" 20 %}</span><b>{{ stats.mine }}</b><span>{% translate "Benim üstlendiğim açık paylaşım" %}</span></a>
+  <div class="kpi"><span class="kpi-ic">{% icon "star" 20 %}</span><b>{% if stats.fb_yes or stats.fb_no %}{{ stats.fb_yes }} / {{ stats.fb_yes|add:stats.fb_no }}{% else %}—{% endif %}</b><span>{% translate "“İşime yaradı” diyen öğrenci (90 gün)" %}</span></div>
 </div>
-{% if stats.answered %}<p class="kpi-note">{% blocktranslate trimmed with a=stats.within b=stats.answered n=target %}Son 30 günde yanıtlanan {{ b }} paylaşımın {{ a }} tanesine {{ n }} gün içinde ilk yanıt verildi.{% endblocktranslate %} <span class="muted">{% translate "Hedef süre, Birliğin yanıt süresi sözü belirlenince güncellenecek." %}</span></p>{% endif %}
+{% if stats.answered %}<p class="kpi-note">{% blocktranslate trimmed with a=stats.within b=stats.answered n=target %}Son 30 günde yanıtlanan {{ b }} paylaşımın {{ a }} tanesine {{ n }} gün içinde ilk yanıt verildi.{% endblocktranslate %} <span class="muted">{% blocktranslate trimmed with n=target %}Öğrencilere {{ n }} gün içinde yanıt sözü verildi.{% endblocktranslate %}</span></p>{% endif %}
 
 <section class="card chart-card viz">
   <div class="card-head">

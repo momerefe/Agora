@@ -19,6 +19,14 @@
   </div>
 </section>
 
+{% if GRADE_CHECK %}
+<div class="grade-check" role="status">
+  <span class="ic">{% icon "users" 20 %}</span>
+  <div><b>{% translate "Yeni dönem başladı" %}</b><span>{% blocktranslate trimmed with grade=user.get_grade_display %}Sınıfın hâlâ “{{ grade }}” mı?{% endblocktranslate %}</span></div>
+  <form method="post" action="{% url 'accounts:confirm_grade' %}">{% csrf_token %}<button class="btn btn-primary btn-sm" type="submit">{% translate "Evet, doğru" %}</button></form>
+  <a class="btn btn-ghost btn-sm" href="{% url 'accounts:profile' %}">{% translate "Güncelle" %}</a>
+</div>
+{% endif %}
 {% if restriction %}<div style="margin-top:22px">{% include "submissions/_restriction.html" %}</div>{% endif %}
 
 <section class="news">

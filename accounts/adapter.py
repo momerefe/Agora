@@ -1,6 +1,7 @@
 from allauth.account.adapter import DefaultAccountAdapter
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
@@ -22,6 +23,10 @@ class AccountAdapter(DefaultAccountAdapter):
         user.full_name = data["full_name"]
         user.grade = data["grade"]
         user.privacy_consent_at = timezone.now()
+        user.grade_confirmed_at = timezone.localdate()
         if commit:
             user.save()
         return user
+
+    def get_password_change_redirect_url(self, request):
+        return reverse("accounts:profile")

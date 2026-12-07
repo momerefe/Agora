@@ -20,6 +20,9 @@
         </div>
       </div>
 
+      {% if s.feedback %}
+      <div class="status-banner {% if s.feedback == 'evet' %}st-tamamlandi{% else %}st-reddedildi{% endif %}"><span class="ic">{% if s.feedback == 'evet' %}{% icon "check" 22 %}{% else %}{% icon "alert" 22 %}{% endif %}</span><div><b>{% if s.feedback == 'evet' %}{% translate "Öğrenci: işime yaradı" %}{% else %}{% translate "Öğrenci: işime yaramadı" %}{% endif %}</b><span>{{ s.feedback_at|date:"j F Y, H:i" }}{% if s.feedback == 'hayir' %} · {% translate "Gerekirse durumu “İnceleniyor” yaparak paylaşımı yeniden aç." %}{% endif %}</span></div></div>
+      {% endif %}
       {% if s.is_hidden %}
       <div class="status-banner st-hidden"><span class="ic">{% icon "eye" 22 %}</span><div><b>{% translate "Gizlendi: işleme alınmıyor" %}</b><span>{{ s.hidden_at|date:"j F Y, H:i" }}{% if s.hidden_by %} · {{ s.hidden_by.full_name }}{% endif %} · {% blocktranslate trimmed with reason=s.hidden_reason %}Gerekçe: {{ reason }}{% endblocktranslate %}</span></div></div>
       {% endif %}
@@ -58,13 +61,34 @@
       <div class="card-head"><h2>{% icon "bubble" 20 %}{% translate "Geçmiş" %}</h2><span class="muted" style="font-size:13px">{% translate "Öğrenci yanıtları “Öğrenci Birliği” adıyla görür." %}</span></div>
       <ol class="timeline">
         {% for u in timeline %}
+        {% if u.from_student %}
+        <li class="tl-student"><span class="dot student"></span><div>
+          <div class="tl-head"><span class="chip chip-new">{% icon "bubble" 12 %}{% translate "Öğrencinin yanıtı" %}</span>
+            <small>{{ u.created_at|date:"j F, H:i" }} · {% if sender %}{{ sender.full_name }}{% else %}{% translate "Gizli gönderen" %}{% endif %}</small></div>
+          <p class="student">{{ u.note }}</p>
+        </div></li>
+        {% else %}
         <li><span class="dot s-{{ u.status }}"></span><div>
           <div class="tl-head"><span class="chip st s-{{ u.status }}">{{ u.get_status_display }}</span>
             <small>{{ u.created_at|date:"j F, H:i" }} · {% if u.actor %}{{ u.actor.full_name }}{% elif u.status == "geri_cekildi" %}{% translate "Öğrenci" %}{% else %}{% translate "Sistem" %}{% endif %}</small></div>
           {% with note=u.display_note %}{% if note %}<p class="{% if u.status == 'reddedildi' %}reason{% endif %}">{{ note }}</p>{% endif %}{% endwith %}
         </div></li>
+        {% endif %}
         {% endfor %}
       </ol>
+    </section>
+
+    <section class="card notes-card" id="ic-notlar">
+      <div class="card-head" style="margin-bottom:8px"><h2>{% icon "lock" 20 %}{% translate "İç notlar" %}</h2></div>
+      <p class="muted small">{% translate "Birlik üyeleri arasındadır; öğrenci hiçbir zaman görmez." %}</p>
+      {% if internal_notes %}
+      <ul class="inotes">{% for n in internal_notes %}<li><p>{{ n.body|linebreaksbr }}</p><small>{{ n.author.full_name|default:"—" }} · {{ n.created_at|date:"j F, H:i" }}</small></li>{% endfor %}</ul>
+      {% endif %}
+      <form class="form" method="post" action="{% url 'union:note' s.pk %}" data-once>
+        {% csrf_token %}
+        <div class="field{% if note_form.body.errors %} bad{% endif %}">{{ note_form.body }}{{ note_form.body.errors }}</div>
+        <button class="btn btn-ghost btn-sm" type="submit">{% icon "plus" 14 %}{% translate "Not ekle" %}</button>
+      </form>
     </section>
   </div>
 
@@ -76,6 +100,20 @@
       {% else %}
         <span class="lock-ic">{% icon "lock" 22 %}</span>
         <div><b>{% translate "Gizli gönderen" %}</b><small>{% translate "Öğrenci adının Birliğe görünmemesini seçti. Kimlik yalnızca ciddi bir güvenlik durumunda site yöneticisi tarafından açılabilir." %}</small></div>
+      {% endif %}
+    </section>
+
+    <section class="card claim-card{% if other_assignee %} taken{% elif s.assignee %} mine{% endif %}">
+      {% if other_assignee %}
+        <p>{% icon "user" 16 %}<span>{% blocktranslate trimmed with name=other_assignee.full_name %}<b>{{ name }}</b> bu paylaşımla ilgileniyor.{% endblocktranslate %}</span></p>
+        <small class="muted">{% translate "Yanıt yazmadan önce onunla konuş ya da iç not bırak." %}</small>
+        <form method="post" action="{% url 'union:claim' s.pk %}" data-confirm="{% translate 'Paylaşımı devralmak istiyor musun? Bu işlem kayda geçer.' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% translate "Devral" %}</button></form>
+      {% elif s.assignee %}
+        <p>{% icon "user" 16 %}<b>{% translate "Bu paylaşımla sen ilgileniyorsun." %}</b></p>
+        <form method="post" action="{% url 'union:claim' s.pk %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% translate "Bırak" %}</button></form>
+      {% else %}
+        <p>{% icon "user" 16 %}{% translate "Henüz kimse üstlenmedi." %}</p>
+        <form method="post" action="{% url 'union:claim' s.pk %}">{% csrf_token %}<button class="btn btn-primary btn-sm" type="submit">{% translate "Ben ilgileniyorum" %}</button></form>
       {% endif %}
     </section>
 

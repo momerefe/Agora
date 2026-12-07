@@ -1,0 +1,12 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with name=member.get_short_name %}Merhaba {{ name }},{% endblocktranslate %}
+
+{% blocktranslate trimmed with n=target %}Öğrencilere {{ n }} gün içinde yanıt sözü verdik. Aşağıdaki paylaşımların süresi doldu ya da yarın doluyor:{% endblocktranslate %}
+{% for r in rows %}
+- #{{ r.s.pk }} {{ r.s.title }} · {% blocktranslate trimmed count n=r.days %}{{ n }} gündür bekliyor{% plural %}{{ n }} gündür bekliyor{% endblocktranslate %}{% if r.late %} ({% translate "süre doldu" %}){% endif %}{% if r.s.awaits_union %} · {% translate "öğrenci yazdı" %}{% endif %}
+  {{ r.url }}{% endfor %}
+
+{% translate "Tüm paylaşımlar:" %} {{ inbox }}
+
+{% translate "Voice of Students · Lise Öğrenci Birliği" %}
+{% translate "Bu e-posta otomatik gönderildi; yanıtlamana gerek yok." %}
+{% endautoescape %}

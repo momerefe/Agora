@@ -164,6 +164,9 @@ SUBMISSIONS_DAILY_LIMIT = 3
 # "uzun bekleyen" sayılır. Karar: 3 gün (7 Aralık 2026).
 UNION_RESPONSE_TARGET_DAYS = 3
 
+# E-postalardaki bağlantılar için sitenin adresi (komutlar istek dışında çalışır).
+SITE_URL = os.environ.get("SITE_URL", "http://127.0.0.1:8000")
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Geliştirmede e-postalar gönderilmez, terminale yazılır.

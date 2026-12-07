@@ -17,9 +17,14 @@
 <section class="card panel-card">
   <form class="filters" method="get" data-autosubmit>
     <input type="hidden" name="durum" value="{{ f.durum }}">
-    <label class="search">{% icon "eye" 16 %}<input type="search" name="q" value="{{ f.q }}" placeholder="{% translate 'Başlık ya da metinde ara' %}" aria-label="{% translate 'Ara' %}"></label>
+    <label class="search">{% icon "search" 16 %}<input type="search" name="q" value="{{ f.q }}" placeholder="{% translate 'Başlık ya da metinde ara' %}" aria-label="{% translate 'Ara' %}"></label>
     <select name="tur" aria-label="{% translate 'Tür' %}"><option value="">{% translate "Tüm türler" %}</option>{% for v, l in kinds %}<option value="{{ v }}"{% if f.tur == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
     <select name="konu" aria-label="{% translate 'Konu' %}"><option value="">{% translate "Tüm konular" %}</option>{% for t in topics %}<option value="{{ t.pk }}"{% if f.konu == t.pk|stringformat:'s' %} selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+    <select name="kim" aria-label="{% translate 'İlgilenen' %}">
+      <option value="">{% translate "Herkesinkiler" %}</option>
+      <option value="ben"{% if f.kim == 'ben' %} selected{% endif %}>{% translate "Benim üstlendiklerim" %}</option>
+      <option value="sahipsiz"{% if f.kim == 'sahipsiz' %} selected{% endif %}>{% translate "Kimsenin üstlenmedikleri" %}</option>
+    </select>
     <select name="sirala" aria-label="{% translate 'Sıralama' %}">
       <option value="yeni"{% if f.sirala != 'eski' %} selected{% endif %}>{% translate "Önce en yeni" %}</option>
       <option value="eski"{% if f.sirala == 'eski' %} selected{% endif %}>{% translate "Önce en uzun bekleyen" %}</option>
@@ -34,11 +39,13 @@
     <li><a class="inbox-row k-{{ s.kind }}{% if s.status == 'yeni' %} is-new{% endif %}" href="{% url 'union:detail' s.pk %}">
       <span class="ir-main">
         <span class="kicon sm soft">{% icon s.kind_icon 18 %}</span>
-        <span style="min-width:0"><span class="r-title">{{ s.title }}</span><span class="r-meta">{{ s.get_kind_display }}{% if s.topic %} · {{ s.topic }}{% endif %} · {{ s.created_at|date:"j M, H:i" }}{% if s.photo %} · {% icon "photo" 13 %}{% endif %}{% if s.referred_at %} · <span class="flag">{% icon "shield" 13 %}{% translate "Rehberlik" %}</span>{% endif %}</span></span>
+        <span style="min-width:0"><span class="r-title">{{ s.title }}</span><span class="r-meta">{{ s.get_kind_display }}{% if s.topic %} · {{ s.topic }}{% endif %} · {{ s.created_at|date:"j M, H:i" }}{% if s.photo %} · {% icon "photo" 13 %}{% endif %}{% if s.referred_at %} · <span class="flag">{% icon "shield" 13 %}{% translate "Rehberlik" %}</span>{% endif %}</span>
+          {% if s.awaits_union and not s.is_hidden or s.assignee %}<span class="ir-chips">{% if s.awaits_union and not s.is_hidden %}<span class="chip chip-new">{% icon "bubble" 12 %}{% if s.feedback == "hayir" %}{% translate "Öğrenci memnun değil" %}{% else %}{% translate "Öğrenci yazdı" %}{% endif %}</span>{% endif %}{% if s.assignee %}<span class="chip chip-plain" title="{% translate 'İlgilenen üye' %}">{% icon "user" 12 %}{% if s.assignee_id == user.pk %}{% translate "Sen" %}{% else %}{{ s.assignee.get_short_name }}{% endif %}</span>{% endif %}</span>{% endif %}
+        </span></span>
       </span>
       <span class="ir-who">{% if r.sender %}{{ r.sender.full_name }}<small>{{ r.sender.get_grade_display }}</small>{% else %}<span class="chip chip-lock">{% icon "lock" 12 %}{% translate "Gizli gönderen" %}</span>{% endif %}</span>
       <span class="ir-status">{% if s.is_hidden %}<span class="chip chip-hidden">{% icon "eye" 12 %}{% translate "Gizlendi" %}</span>{% else %}<span class="chip st s-{{ s.status }}">{{ s.get_status_display }}</span>{% endif %}</span>
-      <span class="ir-when">{% if s.is_open %}<span class="wait{% if r.late %} late{% endif %}" title="{% if r.late %}{% blocktranslate with n=target %}{{ n }} günden uzun süredir yanıt bekliyor{% endblocktranslate %}{% endif %}">{% if r.days %}{% blocktranslate trimmed count n=r.days %}{{ n }} gün{% plural %}{{ n }} gün{% endblocktranslate %}{% else %}{% translate "Bugün" %}{% endif %}</span>{% else %}<span class="muted">—</span>{% endif %}</span>
+      <span class="ir-when">{% if r.waits %}<span class="wait{% if r.late %} late{% elif r.soon %} soon{% endif %}" title="{% if r.late %}{% blocktranslate with n=target %}{{ n }} günden uzun süredir yanıt bekliyor{% endblocktranslate %}{% elif r.soon %}{% translate "Yanıt süresi yarın doluyor" %}{% endif %}">{% if r.days %}{% blocktranslate trimmed count n=r.days %}{{ n }} gün{% plural %}{{ n }} gün{% endblocktranslate %}{% else %}{% translate "Bugün" %}{% endif %}</span>{% else %}<span class="muted">—</span>{% endif %}</span>
     </a></li>
     {% endwith %}{% endfor %}
   </ul>

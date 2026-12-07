@@ -7,6 +7,7 @@ from django.db import transaction
 from django.db.models import Count, Max, Min, Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
@@ -18,10 +19,10 @@ from submissions.models import CLOSED, KIND_INFO, Kind, Restriction, Restriction
 
 from . import notify
 from .forms import (
-    AnnouncementForm, EventDeleteForm, EventForm, EventFromIdeaForm, EventPostponeForm, HideForm, RestrictForm, StatusForm,
-    can_convert_to_event,
+    AnnouncementForm, EventDeleteForm, EventForm, EventFromIdeaForm, EventPostponeForm, HideForm, InternalNoteForm, RestrictForm,
+    StatusForm, can_convert_to_event,
 )
-from .models import AuditEntry, log
+from .models import AuditEntry, InternalNote, log
 from .permissions import is_union_admin, union_admin_required, union_required
 
 OPEN_STATUSES = [s for s in Status if s not in CLOSED]
@@ -38,7 +39,16 @@ def _panel(request, section, **extra):
 
 
 def _waiting_days(s):
-    return (timezone.localdate() - timezone.localdate(s.created_at)).days
+    """Yanıtın beklendiği gün sayısı: öğrenci yazdıysa son yanıtından, yoksa gönderildiğinden beri."""
+    since = s.student_replied_at if s.awaits_union else s.created_at
+    return (timezone.localdate() - timezone.localdate(since)).days
+
+
+def waiting_qs():
+    """Birliğin yanıt borcu olan paylaşımlar: hiç yanıtlanmamış yeniler ve öğrencinin yazdıkları."""
+    base = Submission.objects.active().exclude(status=Status.WITHDRAWN)
+    never = base.filter(status=Status.NEW, union_activity_at__isnull=True)
+    return never | base.awaiting_union()
 
 
 def _human_duration(td):
@@ -60,7 +70,8 @@ def dashboard(request):
     active = Submission.objects.active()  # gizlenen paylaşımlar iş yükü sayılmaz
     counts = dict(active.values_list("status").annotate(n=Count("pk")))
     open_total = sum(counts.get(s, 0) for s in OPEN_STATUSES)
-    overdue = active.filter(status=Status.NEW, created_at__lt=now - timedelta(days=target)).count()
+    waiting = list(waiting_qs().select_related("author", "topic"))
+    overdue = sum(1 for s in waiting if _waiting_days(s) >= target)
 
     # İlk yanıt süresi: son 30 günde gelen paylaşımlarda Birliğin ilk notuna kadar geçen süre
     recent = Submission.objects.filter(created_at__gte=now - timedelta(days=30)).annotate(
@@ -99,7 +110,14 @@ def dashboard(request):
     )
     topic_peak = max([1] + [t.n for t in topics])
 
-    oldest = list(active.filter(status=Status.NEW).select_related("author", "topic").order_by("created_at")[:5])
+    oldest = sorted(waiting, key=_waiting_days, reverse=True)[:5]
+    awaiting = active.awaiting_union().count()
+    due_soon = sum(1 for s in waiting if _waiting_days(s) == target - 1)
+    fb = dict(
+        Submission.objects.filter(feedback_at__gte=since90)
+        .exclude(feedback="").values_list("feedback").annotate(n=Count("pk"))
+    )
+    mine = active.filter(assignee=request.user).exclude(status__in=CLOSED).count()
     month_done = (
         SubmissionUpdate.objects.filter(status__in=RESOLVED, created_at__gte=_aware(today.replace(day=1)))
         .values("submission").distinct().count()
@@ -111,6 +129,7 @@ def dashboard(request):
             request, "dashboard",
             stats={
                 "new": counts.get(Status.NEW, 0),
+                "waiting": len(waiting),
                 "open": open_total,
                 "overdue": overdue,
                 "avg_first": avg_first,
@@ -118,6 +137,11 @@ def dashboard(request):
                 "answered": len(deltas),
                 "week_in": weeks[-1]["incoming"],
                 "month_done": month_done,
+                "awaiting": awaiting,
+                "due_soon": due_soon,
+                "fb_yes": fb.get("evet", 0),
+                "fb_no": fb.get("hayir", 0),
+                "mine": mine,
             },
             target=target,
             weeks=weeks,
@@ -140,6 +164,7 @@ STATUS_TABS = [
     (Status.FORWARDED.value, gettext_lazy("Okul yönetiminde")),
     ("kapali", gettext_lazy("Sonuçlanan")),
     ("hepsi", gettext_lazy("Tümü")),
+    ("yazdi", gettext_lazy("Öğrenci yazdı")),
     ("gizli", gettext_lazy("Gizlenenler")),
 ]
 
@@ -152,19 +177,27 @@ def inbox(request):
         "konu": request.GET.get("konu", ""),
         "q": request.GET.get("q", "").strip(),
         "sirala": request.GET.get("sirala", "yeni"),
+        "kim": request.GET.get("kim", ""),
     }
-    qs = Submission.objects.visible_to(request.user).select_related("author", "topic")
+    qs = Submission.objects.visible_to(request.user).select_related("author", "topic", "assignee")
     if f["tur"] in Kind.values:
         qs = qs.filter(kind=f["tur"])
     if f["konu"].isdigit():
         qs = qs.filter(topic_id=int(f["konu"]))
     if f["q"]:
         qs = qs.filter(Q(title__icontains=f["q"]) | Q(body__icontains=f["q"]))
+    if f["kim"] == "ben":
+        qs = qs.filter(assignee=request.user)
+    elif f["kim"] == "sahipsiz":
+        qs = qs.filter(assignee__isnull=True)
     hidden_count = qs.hidden().count()
+    awaiting_count = qs.active().awaiting_union().count()
     qs, all_qs = qs.active(), qs
     status_counts = dict(qs.order_by().values_list("status").annotate(n=Count("pk")))
     if f["durum"] == "gizli":
         qs = all_qs.hidden()
+    elif f["durum"] == "yazdi":
+        qs = qs.awaiting_union()
     elif f["durum"] == "acik":
         qs = qs.filter(status__in=OPEN_STATUSES)
     elif f["durum"] == "kapali":
@@ -178,13 +211,18 @@ def inbox(request):
     rows = []
     for s in page.object_list:
         days = _waiting_days(s)
-        rows.append({"s": s, "sender": s.sender_for(request.user), "days": days, "late": s.status == Status.NEW and days >= target})
+        waits = (s.status == Status.NEW and s.union_activity_at is None) or s.awaits_union
+        rows.append({
+            "s": s, "sender": s.sender_for(request.user), "days": days, "waits": waits and not s.is_hidden,
+            "late": waits and days >= target, "soon": waits and days == target - 1,
+        })
 
     tab_counts = {
         "acik": sum(status_counts.get(s, 0) for s in OPEN_STATUSES),
         "kapali": sum(status_counts.get(s, 0) for s in CLOSED),
         "hepsi": sum(status_counts.values()),
         "gizli": hidden_count,
+        "yazdi": awaiting_count,
         **status_counts,
     }
     tabs = [{"code": c, "label": l, "n": tab_counts.get(c, 0)} for c, l in STATUS_TABS]
@@ -207,12 +245,14 @@ def inbox(request):
 
 def _get(request, pk):
     return get_object_or_404(
-        Submission.objects.visible_to(request.user).select_related("author", "topic", "referred_by", "hidden_by").prefetch_related("updates"),
+        Submission.objects.visible_to(request.user)
+        .select_related("author", "topic", "referred_by", "hidden_by", "assignee")
+        .prefetch_related("updates"),
         pk=pk,
     )
 
 
-def _detail_context(request, submission, status_form=None, event_form=None, hide_form=None, restrict_form=None):
+def _detail_context(request, submission, status_form=None, event_form=None, hide_form=None, restrict_form=None, note_form=None):
     admin = is_union_admin(request.user)
     convertible = can_convert_to_event(submission)
     updatable = submission.status != Status.WITHDRAWN and not submission.is_hidden
@@ -230,6 +270,9 @@ def _detail_context(request, submission, status_form=None, event_form=None, hide
         event_form=event_form or (EventFromIdeaForm.for_submission(submission) if convertible and admin else None),
         waiting_days=_waiting_days(submission),
         hide_form=hide_form or HideForm(),
+        note_form=note_form or InternalNoteForm(),
+        internal_notes=submission.internal_notes.select_related("author")[:30],
+        other_assignee=submission.assignee if submission.assignee_id and submission.assignee_id != request.user.pk else None,
         restrict_form=(restrict_form or RestrictForm()) if admin else None,
         can_restrict=admin and not submission.author.is_union_member,
         # Yalnızca bu paylaşımdan verilen kısıtlama gösterilir: başka paylaşımlardan verilen
@@ -312,6 +355,43 @@ def refer_to_guidance(request, pk):
         log(request.user, AuditEntry.Action.GUIDANCE, submission, request.POST.get("reason", "").strip())
         messages.success(request, _("Rehberlik servisine aktarıldı olarak işaretlendi. Rehberlik servisiyle bugün iletişime geç."))
     return redirect("union:detail", pk=pk)
+
+
+# ---------------------------------------------------------------- üstlenme ve iç notlar
+
+@union_required
+@require_POST
+def claim(request, pk):
+    """"Ben ilgileniyorum" / "Bırak". Başkası üstlendiyse devralınır (kayda geçer)."""
+    submission = _get(request, pk)
+    if submission.assignee_id == request.user.pk:
+        submission.assignee, submission.assigned_at = None, None
+        action, msg = AuditEntry.Action.RELEASE, _("Paylaşımı bıraktın; artık sahipsiz.")
+        detail = ""
+    else:
+        previous = submission.assignee
+        submission.assignee, submission.assigned_at = request.user, timezone.now()
+        action, msg = AuditEntry.Action.CLAIM, _("Paylaşımı üstlendin. Diğer üyeler senin ilgilendiğini görür.")
+        detail = f"{previous.full_name} yerine" if previous else ""
+    submission.save(update_fields=["assignee", "assigned_at", "updated_at"])
+    log(request.user, action, submission, detail)
+    messages.success(request, msg)
+    return redirect("union:detail", pk=pk)
+
+
+@union_required
+@require_POST
+def internal_note(request, pk):
+    submission = _get(request, pk)
+    form = InternalNoteForm(request.POST)
+    if not form.is_valid():
+        messages.error(request, _("Not eklenmedi; boş olamaz."))
+        return render(request, "union/detail.html", _detail_context(request, submission, note_form=form), status=400)
+    body = form.cleaned_data["body"].strip()
+    InternalNote.objects.create(submission=submission, author=request.user, body=body)
+    log(request.user, AuditEntry.Action.INTERNAL_NOTE, submission, body[:120])
+    messages.success(request, _("İç not eklendi. Öğrenci görmez."))
+    return redirect(f"{reverse('union:detail', args=[pk])}#ic-notlar")
 
 
 # ---------------------------------------------------------------- aşama 6: moderasyon

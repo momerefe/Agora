@@ -774,3 +774,163 @@ def test_response_promise_shown_to_students(client, student):
     assert "en geç 3 gün içinde" in client.get("/").content.decode()
     s = make(student)
     assert "en geç 3 gün içinde ilk yanıtı" in client.get(f"/paylasimlarim/{s.pk}/").content.decode()
+
+
+# ---------- yazışma, okunmamış yanıt, üstlenme, iç not, değerlendirme, hatırlatma ----------
+
+from django.core.management import call_command  # noqa: E402
+
+from submissions.models import Feedback  # noqa: E402
+
+from .models import InternalNote  # noqa: E402
+
+
+@pytest.mark.django_db
+def test_student_reply_and_union_sees_it(client, member, student):
+    s = make(student, is_anonymous=True)
+    client.force_login(member)
+    client.post(f"/birlik/paylasim/{s.pk}/durum/", {"status": "inceleniyor", "note": "Hangi katta?"})
+    client.force_login(student)
+    r = client.post(f"/paylasimlarim/{s.pk}/yanit/", {"note": "2. kattaki lavabo."})
+    assert r.status_code == 302
+    s.refresh_from_db()
+    assert s.awaits_union and s.status == Status.IN_REVIEW
+    u = s.updates.last()
+    assert u.from_student and u.actor is None and u.note == "2. kattaki lavabo."
+    # panel: "Öğrenci yazdı" sekmesinde; gizli gönderende ad görünmez
+    client.force_login(member)
+    assert "Kütüphane geç kapansın" in client.get("/birlik/paylasimlar/?durum=yazdi").content.decode()
+    page = client.get(f"/birlik/paylasim/{s.pk}/").content.decode()
+    assert "2. kattaki lavabo." in page and "Öğrencinin yanıtı" in page and "Deniz" not in page
+    assert client.get("/birlik/").context["stats"]["awaiting"] == 1
+    # Birlik yanıtlayınca bekleme biter
+    client.post(f"/birlik/paylasim/{s.pk}/durum/", {"status": "ayni", "note": "Teşekkürler, bakıyoruz."})
+    s.refresh_from_db()
+    assert not s.awaits_union
+    assert "Kütüphane geç kapansın" not in client.get("/birlik/paylasimlar/?durum=yazdi").content.decode()
+
+
+@pytest.mark.django_db
+def test_student_reply_rules(client, member, chair, student):
+    s = make(student)
+    client.force_login(student)
+    assert client.post(f"/paylasimlarim/{s.pk}/yanit/", {"note": " "}).status_code == 400
+    for i in range(3):
+        client.post(f"/paylasimlarim/{s.pk}/yanit/", {"note": f"Ek {i}"})
+    client.post(f"/paylasimlarim/{s.pk}/yanit/", {"note": "Dördüncü"})
+    assert s.updates.filter(from_student=True).count() == 3  # Birliği beklemeden en fazla 3
+    assert "Birliğin yanıtını bekle" in client.get(f"/paylasimlarim/{s.pk}/").content.decode()
+    # kapalı paylaşıma yanıt yazılamaz
+    other = make(student, title="Kapalı")
+    other.record(Status.DONE, "Tamam", actor=member)
+    client.post(f"/paylasimlarim/{other.pk}/yanit/", {"note": "x"})
+    assert not other.updates.filter(from_student=True).exists()
+    # başkasının paylaşımına yazılamaz
+    client.force_login(member)
+    assert client.post(f"/paylasimlarim/{s.pk}/yanit/", {"note": "x"}).status_code == 404
+
+
+@pytest.mark.django_db
+def test_unread_badge_and_marking_read(client, member, student):
+    s = make(student, title="Okunmamış deneme")
+    client.force_login(student)
+    assert client.get("/").context["STUDENT_UNREAD"] == 0
+    client.force_login(member)
+    client.post(f"/birlik/paylasim/{s.pk}/durum/", {"status": "inceleniyor", "note": "Bakıyoruz."})
+    client.force_login(student)
+    home = client.get("/")
+    assert home.context["STUDENT_UNREAD"] == 1
+    assert "Yeni yanıt" in client.get("/paylasimlarim/").content.decode()
+    page = client.get(f"/paylasimlarim/{s.pk}/").content.decode()
+    assert 'class="fresh"' in page  # yeni gelen yanıt işaretli
+    assert client.get("/").context["STUDENT_UNREAD"] == 0
+    assert 'class="fresh"' not in client.get(f"/paylasimlarim/{s.pk}/").content.decode()
+
+
+@pytest.mark.django_db
+def test_claim_release_takeover_and_autoclaim(client, member, chair, student):
+    s = make(student)
+    client.force_login(member)
+    client.post(f"/birlik/paylasim/{s.pk}/ustlen/")
+    s.refresh_from_db()
+    assert s.assignee == member
+    client.force_login(chair)
+    page = client.get(f"/birlik/paylasim/{s.pk}/").content.decode()
+    assert "Ece Kaya</b> bu paylaşımla ilgileniyor" in page
+    client.post(f"/birlik/paylasim/{s.pk}/ustlen/")  # devral
+    s.refresh_from_db()
+    assert s.assignee == chair
+    assert "Ece Kaya yerine" in AuditEntry.objects.filter(action="ustlen").first().detail
+    client.post(f"/birlik/paylasim/{s.pk}/ustlen/")  # bırak
+    s.refresh_from_db()
+    assert s.assignee is None and AuditEntry.objects.filter(action="birak").exists()
+    assert "Kütüphane" in client.get("/birlik/paylasimlar/?kim=sahipsiz").content.decode()
+    # ilk yanıtı yazan üstlenir
+    client.force_login(member)
+    client.post(f"/birlik/paylasim/{s.pk}/durum/", {"status": "inceleniyor", "note": "Bakıyorum."})
+    s.refresh_from_db()
+    assert s.assignee == member
+    assert "Kütüphane" in client.get("/birlik/paylasimlar/?kim=ben").content.decode()
+
+
+@pytest.mark.django_db
+def test_internal_notes_never_reach_student(client, member, student):
+    s = make(student)
+    client.force_login(member)
+    assert client.post(f"/birlik/paylasim/{s.pk}/ic-not/", {"body": ""}).status_code == 400
+    client.post(f"/birlik/paylasim/{s.pk}/ic-not/", {"body": "Müdür yardımcısına sordum, cuma dönecek."})
+    assert InternalNote.objects.get().author == member
+    assert "Müdür yardımcısına" in client.get(f"/birlik/paylasim/{s.pk}/").content.decode()
+    assert len(mail.outbox) == 0
+    s.refresh_from_db()
+    assert s.union_activity_at is None  # öğrenciye "yeni yanıt" sayılmaz
+    client.force_login(student)
+    assert "Müdür yardımcısına" not in client.get(f"/paylasimlarim/{s.pk}/").content.decode()
+
+
+@pytest.mark.django_db
+def test_feedback_yes_and_no(client, member, student):
+    a = make(student, kind=Kind.ISSUE, title="Sorun A")
+    b = make(student, title="Öneri B")
+    for s in (a, b):
+        s.record(Status.DONE, "Çözüldü.", actor=member)
+    client.force_login(student)
+    assert "Sorunun çözüldü mü?" in client.get(f"/paylasimlarim/{a.pk}/").content.decode()
+    assert "Birliğin yanıtı işine yaradı mı?" in client.get(f"/paylasimlarim/{b.pk}/").content.decode()
+    client.post(f"/paylasimlarim/{a.pk}/degerlendir/", {"answer": "evet"})
+    client.post(f"/paylasimlarim/{b.pk}/degerlendir/", {"answer": "hayir", "comment": "Hâlâ aynı."})
+    a.refresh_from_db(); b.refresh_from_db()
+    assert a.feedback == Feedback.YES and not a.awaits_union
+    assert b.feedback == Feedback.NO and b.awaits_union and b.updates.last().note == "Hâlâ aynı."
+    assert "Sorunun çözüldü mü?" not in client.get(f"/paylasimlarim/{a.pk}/").content.decode()
+    client.force_login(member)
+    stats = client.get("/birlik/").context["stats"]
+    assert stats["fb_yes"] == 1 and stats["fb_no"] == 1
+    assert "Öğrenci memnun değil" in client.get("/birlik/paylasimlar/?durum=yazdi").content.decode()
+    # Birlik yeniden açınca değerlendirme sıfırlanır; tekrar kapanınca yeniden sorulur
+    client.post(f"/birlik/paylasim/{b.pk}/durum/", {"status": "inceleniyor", "note": "Yeniden bakıyoruz."})
+    b.refresh_from_db()
+    assert b.feedback == "" and not b.asks_feedback
+    b.record(Status.DONE, "Şimdi oldu.", actor=member)
+    assert b.asks_feedback
+
+
+@pytest.mark.django_db
+def test_reminder_command(client, member, chair, student, settings):
+    settings.UNION_RESPONSE_TARGET_DAYS = 3
+    now = timezone.now()
+    old = make(student, title="İki gündür bekleyen")
+    Submission.objects.filter(pk=old.pk).update(created_at=now - timedelta(days=2, hours=1))
+    make(student, title="Bugün gelen")
+    mine = make(student, title="Üstlenilmiş eski")
+    Submission.objects.filter(pk=mine.pk).update(created_at=now - timedelta(days=4), assignee=member)
+    call_command("hatirlat")
+    by_to = {m.to[0]: m.body for m in mail.outbox}
+    assert set(by_to) == {member.email, chair.email}
+    assert "İki gündür bekleyen" in by_to[chair.email] and "Üstlenilmiş eski" not in by_to[chair.email]
+    assert "Üstlenilmiş eski" in by_to[member.email] and "süre doldu" in by_to[member.email]
+    assert "Bugün gelen" not in by_to[member.email]
+    # aynı gün ikinci çalıştırma tekrar göndermez
+    mail.outbox.clear()
+    call_command("hatirlat")
+    assert mail.outbox == []

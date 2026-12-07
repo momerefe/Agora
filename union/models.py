@@ -30,6 +30,9 @@ class AuditEntry(models.Model):
         RESTRICT = "kisitla", _("Göndereni kısıtladı")
         UNRESTRICT = "kisit_kaldir", _("Kısıtlamayı kaldırdı")
         REVEAL = "kimlik", _("Gizli gönderenin kimliğini açtı")
+        CLAIM = "ustlen", _("Paylaşımı üstlendi")
+        RELEASE = "birak", _("Paylaşımı bıraktı")
+        INTERNAL_NOTE = "ic_not", _("İç not ekledi")
 
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name=_("yapan"), null=True, on_delete=models.SET_NULL, related_name="+")
     action = models.CharField(_("işlem"), max_length=12, choices=Action.choices)
@@ -51,6 +54,23 @@ class AuditEntry(models.Model):
     def panel_detail(self):
         """Birlik panelinde gösterilecek ayrıntı."""
         return "" if self.action in self.PRIVATE_DETAIL else self.detail
+
+
+class InternalNote(models.Model):
+    """Birlik üyelerinin kendi aralarındaki not. Öğrenci hiçbir zaman görmez."""
+
+    submission = models.ForeignKey("submissions.Submission", on_delete=models.CASCADE, related_name="internal_notes")
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name=_("yazan"), null=True, on_delete=models.SET_NULL, related_name="+")
+    body = models.TextField(_("not"), max_length=1000)
+    created_at = models.DateTimeField(_("zaman"), auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-pk"]
+        verbose_name = _("iç not")
+        verbose_name_plural = _("iç notlar")
+
+    def __str__(self):
+        return f"#{self.submission_id} · {self.body[:40]}"
 
 
 def log(actor, action, submission=None, detail=""):

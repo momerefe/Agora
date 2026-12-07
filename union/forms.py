@@ -250,3 +250,12 @@ class RestrictForm(forms.Form):
         help_text=_("Öğrenci bu gerekçeyi ve kısıtlamanın ne zaman biteceğini görür."),
         error_messages={"required": _("Gerekçe yazmadan kısıtlayamazsın.")},
     )
+
+
+class InternalNoteForm(forms.Form):
+    body = forms.CharField(
+        label=_("İç not"),
+        max_length=1000,
+        widget=forms.Textarea(attrs={"rows": 3, "maxlength": 1000, "placeholder": _("Yalnızca Birlik üyeleri görür; öğrenciye gitmez.")}),
+        error_messages={"required": _("Boş not eklenemez.")},
+    )

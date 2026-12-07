@@ -53,9 +53,9 @@ Adres: `/birlik/`. Yalnızca **Birlik üyesi** ve **Birlik yöneticisi** gruplar
 
 | Bölüm | Kim | Ne var |
 | --- | --- | --- |
-| Genel bakış | Herkes | Yanıt bekleyen, hedef süreyi aşan, ortalama ilk yanıt süresi, bu ay sonuçlanan; son 8 haftanın gelen/sonuçlanan grafiği (tablo görünümüyle); türlere ve konulara göre dağılım; en uzun bekleyenler; son işlemler |
-| Paylaşımlar | Herkes | Durum sekmeleri, tür/konu filtresi, arama, "önce en uzun bekleyen" sıralaması, bekleme süresi uyarısı |
-| Paylaşım ayrıntısı | Herkes | Yanıt ve durum güncelleme (hazır yanıtlar), öğrenciye Türkçe e-posta, rehberliğe aktarma, işlem kaydı; etkinlik önerisini takvime ekleme yalnızca yöneticide |
+| Genel bakış | Herkes | Yeni, hedef süreyi aşan, yarın süresi dolacak, öğrencinin yazıp yanıt beklediği, benim üstlendiğim paylaşımlar; ortalama ilk yanıt süresi, bu ay sonuçlanan, "işime yaradı" oranı; son 8 haftanın gelen/sonuçlanan grafiği (tablo görünümüyle); türlere ve konulara göre dağılım; en uzun bekleyenler; son işlemler |
+| Paylaşımlar | Herkes | Durum sekmeleri ("Öğrenci yazdı" dahil), tür/konu filtresi, "benim üstlendiklerim / sahipsiz" filtresi, arama, "önce en uzun bekleyen" sıralaması, bekleme süresi uyarısı |
+| Paylaşım ayrıntısı | Herkes | Öğrenciyle yazışma, "Ben ilgileniyorum" (üstlenme), iç notlar, yanıt ve durum güncelleme (hazır yanıtlar), öğrenciye Türkçe e-posta, rehberliğe aktarma, işlem kaydı; etkinlik önerisini takvime ekleme yalnızca yöneticide |
 | Duyurular | Yönetici | Yayımlama, ileri tarihe planlama, sabitleme, arşivleme, düzenleme, silme, etkinliğe bağlama |
 | Etkinlikler | Yönetici | Ekleme (isteğe bağlı duyuruyla), düzenleme, erteleme, iptal; öğrenci önerisinden doğanlar işaretli |
 | Ekip | Herkes | Üyeler, rolleri, son 30 günde yazdıkları yanıt sayısı, son işlemleri |
@@ -63,7 +63,33 @@ Adres: `/birlik/`. Yalnızca **Birlik üyesi** ve **Birlik yöneticisi** gruplar
 | İşlem kaydı | Herkes | Paneldeki her işlem; işleme ve kişiye göre filtre. Değiştirilemez, silinemez |
 
 - Gizli gönderilen paylaşımlarda gönderen "Gizli gönderen" görünür. Öğrenciler yanıtları "Öğrenci Birliği" adıyla görür; panelde kimin yazdığı görünür.
-- "Uzun bekleyen" sayılan süre, öğrencilere verilen yanıt sözüyle aynıdır: `UNION_RESPONSE_TARGET_DAYS` (3 gün).
+- "Uzun bekleyen" sayılan süre, öğrencilere verilen yanıt sözüyle aynıdır: `UNION_RESPONSE_TARGET_DAYS` (3 gün). Öğrenci yeniden yazdıysa süre onun son yazdığı andan sayılır.
+- **Üstlenme:** "Ben ilgileniyorum" paylaşımı üstlenir; diğer üyeler kimin ilgilendiğini görür, isterlerse "Devral" ile (kayda geçerek) alır. İlk yanıtı yazan üye paylaşımı kendiliğinden üstlenir.
+- **İç notlar:** Paylaşım sayfasındaki "İç notlar" yalnızca Birlik üyeleri arasındadır; öğrenciye hiçbir zaman gösterilmez ve e-postayla gitmez.
+- **Değerlendirme:** Paylaşım "Tamamlandı" ya da "Yanıtlandı" olunca öğrenciye "Sorunun çözüldü mü?" sorulur. "Hayır" yanıtı paylaşımı "Öğrenci yazdı" sekmesine düşürür; durumu yeniden açmak değerlendirmeyi sıfırlar.
+
+## Öğrenci tarafı
+
+- **Yazışma:** Öğrenci açık paylaşımında Birliğe yanıt yazabilir (en fazla 1000 karakter; Birlik yanıt verene kadar üst üste en fazla 3 yanıt; kısıtlama süresince yazamaz). Öğrencinin yanıtı Birliğe e-posta ile gitmez, panelde "Öğrenci yazdı" olarak görünür.
+- **Okunmamış yanıt:** Birlik yazınca menüdeki "Paylaşımlarım" üzerinde sayı, listede "Yeni yanıt", paylaşım sayfasında "Yeni" işareti çıkar; sayfa açılınca okunmuş sayılır.
+- **Hesabım** (`/hesabim/`, üst çubuktaki ad/avatar): ad soyad, sınıf, şifre değiştirme. Okul e-postası değiştirilemez.
+- **Sınıf hatırlatması:** Her 1 Eylül'den sonra sınıfını o dönem onaylamamış öğrenciye ana sayfada "Sınıfın hâlâ … mı?" sorulur.
+
+## Günlük hatırlatma e-postası
+
+Yanıt süresi dolan ya da yarın dolacak paylaşımları Birliğe tek e-postada hatırlatır: üstlenen varsa ona, yoksa tüm aktif Birlik üyelerine. Aynı paylaşım için günde en fazla bir kez gönderir. Önce denemek için (e-posta göndermeden listeler):
+
+```bash
+.venv/bin/python manage.py hatirlat --deneme
+```
+
+Yayında her sabah çalışacak biçimde zamanlanır (crontab):
+
+```
+0 8 * * * cd /yol/VoiceofStudents && .venv/bin/python manage.py hatirlat
+```
+
+E-postadaki bağlantılar `SITE_URL` ayarından üretilir (`.env.example`).
 
 ## Moderasyon ve güvenlik
 

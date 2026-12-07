@@ -67,15 +67,62 @@
       <div class="card-head"><h2>{% icon "bubble" 20 %}{% translate "Birliğin yanıtları" %}</h2></div>
       <ol class="timeline">
         {% for u in timeline %}
-        <li><span class="dot s-{{ u.status }}"></span><div>
+        {% if u.from_student %}
+        <li class="tl-mine"><span class="dot mine"></span><div>
+          <div class="tl-head"><span class="chip chip-plain">{% icon "send" 12 %}{% translate "Senin yanıtın" %}</span><small>{{ u.created_at|date:"j F, H:i" }}</small></div>
+          <p class="mine">{{ u.note }}</p>
+        </div></li>
+        {% else %}
+        <li{% if u.by_union and seen_before and u.created_at > seen_before or u.by_union and not seen_before %} class="fresh"{% endif %}><span class="dot s-{{ u.status }}"></span><div>
           <div class="tl-head"><span class="chip st s-{{ u.status }}">{{ u.get_status_display }}</span>
-            <small>{{ u.created_at|date:"j F, H:i" }} · {% if u.actor %}{% translate "Öğrenci Birliği" %}{% elif u.status == "geri_cekildi" %}{% translate "Sen" %}{% else %}{% translate "Sistem" %}{% endif %}</small></div>
+            <small>{{ u.created_at|date:"j F, H:i" }} · {% if u.actor %}{% translate "Öğrenci Birliği" %}{% elif u.status == "geri_cekildi" %}{% translate "Sen" %}{% else %}{% translate "Sistem" %}{% endif %}</small>
+            {% if u.by_union and seen_before and u.created_at > seen_before or u.by_union and not seen_before %}<span class="chip chip-new">{% translate "Yeni" %}</span>{% endif %}</div>
           {% with note=u.display_note %}{% if note %}<p class="{% if u.status == 'reddedildi' %}reason{% endif %}">{% if u.status == "reddedildi" %}<b>{% translate "Gerekçe:" %}</b> {% endif %}{{ note }}</p>{% endif %}{% endwith %}
         </div></li>
+        {% endif %}
         {% endfor %}
       </ol>
-      <p class="muted" style="font-size:13px;margin-top:4px">{% translate "Durum her değiştiğinde okul e-postana bildirim gelir." %}</p>
+      <p class="muted" style="font-size:13px;margin-top:4px">{% translate "Birlik her yazdığında okul e-postana bildirim gelir." %}</p>
+
+      {% if reply_form %}
+      <form class="form reply-form" method="post" action="{% url 'submissions:reply' s.pk %}" data-once>
+        {% csrf_token %}
+        <div class="field{% if reply_form.note.errors %} bad{% endif %}">
+          <label for="id_note"><span>{{ reply_form.note.label }}</span><span class="counter" data-counter-for="id_note"></span></label>
+          {{ reply_form.note }}
+          {{ reply_form.note.errors }}
+        </div>
+        <button class="btn btn-primary btn-sm" type="submit" data-label="{% translate 'Gönderiliyor…' %}">{% icon "send" 15 %}{% translate "Gönder" %}</button>
+      </form>
+      {% elif reply_block == "wait" %}
+      <p class="reply-note">{% icon "clock" 15 %}{% translate "Birliğin yanıtını bekle; üst üste en fazla 3 yanıt yazabilirsin." %}</p>
+      {% elif reply_block == "restricted" %}
+      <p class="reply-note">{% icon "lock" 15 %}{% translate "Kısıtlama süresince yanıt yazamazsın." %}</p>
+      {% endif %}
     </section>
+
+    {% if feedback_form %}
+    <section class="card feedback-card">
+      <div class="card-head" style="margin-bottom:6px"><h2>{% icon "star" 20 %}{{ s.feedback_question }}</h2></div>
+      <p class="muted small">{% translate "Tek tıkla yanıtla; Birlik işini daha iyi yapmak için kullanır." %}</p>
+      <form method="post" action="{% url 'submissions:feedback' s.pk %}" class="fb-yes" data-once>
+        {% csrf_token %}<input type="hidden" name="answer" value="evet">
+        <button class="btn btn-primary" type="submit">{% icon "check" 16 %}{% translate "Evet" %}</button>
+      </form>
+      <details class="fb-no"{% if feedback_form.errors %} open{% endif %}>
+        <summary class="btn btn-ghost">{% translate "Hayır" %}</summary>
+        <form class="form" method="post" action="{% url 'submissions:feedback' s.pk %}" data-once>
+          {% csrf_token %}<input type="hidden" name="answer" value="hayir">
+          {% include "partials/_field.html" with f=feedback_form.comment optional=True %}
+          <button class="btn btn-ghost" type="submit">{% translate "Gönder" %}</button>
+        </form>
+      </details>
+    </section>
+    {% elif s.feedback %}
+    <section class="card feedback-card done">
+      <p>{% if s.feedback == "evet" %}{% icon "check" 16 %}{% translate "Değerlendirmen: işine yaradı. Teşekkürler!" %}{% else %}{% icon "alert" 16 %}{% translate "Değerlendirmen: işine yaramadı. Birlik bunu gördü." %}{% endif %}</p>
+    </section>
+    {% endif %}
 
     {% if s.can_withdraw %}
     <section class="card side-actions">

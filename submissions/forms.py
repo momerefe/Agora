@@ -103,3 +103,26 @@ class SubmissionForm(forms.ModelForm):
         if commit:
             submission.save()
         return submission
+
+
+class ReplyForm(forms.Form):
+    """Öğrencinin Birliğe yanıtı (ek bilgi, soruya cevap)."""
+
+    note = forms.CharField(
+        label=_("Birliğe yanıt yaz"),
+        max_length=1000,
+        widget=forms.Textarea(attrs={"rows": 3, "maxlength": 1000, "placeholder": _("Ek bilgi ya da Birliğin sorusuna yanıtın…")}),
+        error_messages={"required": _("Boş yanıt gönderilemez.")},
+    )
+
+
+class FeedbackForm(forms.Form):
+    """Sonuçlanan paylaşım için "işine yaradı mı?" sorusu."""
+
+    answer = forms.ChoiceField(choices=[("evet", _("Evet")), ("hayir", _("Hayır"))])
+    comment = forms.CharField(
+        label=_("Ne eksik kaldı?"),
+        required=False,
+        max_length=500,
+        widget=forms.Textarea(attrs={"rows": 3, "maxlength": 500, "placeholder": _("İstersen kısaca yaz; Birlik görür.")}),
+    )

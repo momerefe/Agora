@@ -10,6 +10,7 @@ urlpatterns = [
     path("i18n/", include("django.conf.urls.i18n")),
     path("hesap/", include("allauth.urls")),
     path("birlik/", include("union.urls")),
+    path("", include("accounts.urls")),
     path("", include("submissions.urls")),
     path("", include("board.urls")),
     path("", include("core.urls")),

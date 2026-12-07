@@ -89,6 +89,13 @@ class Audience(models.TextChoices):
     G12 = Grade.G12.value, Grade.G12.label
 
 
+class Feedback(models.TextChoices):
+    """Paylaşım sonuçlanınca öğrenciye sorulan "işine yaradı mı?" sorusunun yanıtı."""
+
+    YES = "evet", _("Evet")
+    NO = "hayir", _("Hayır")
+
+
 class SubmissionQuerySet(models.QuerySet):
     def mine(self, user):
         """Öğrencinin kendi paylaşımları (Paylaşımlarım, ana sayfa, geri çekme)."""
@@ -103,6 +110,18 @@ class SubmissionQuerySet(models.QuerySet):
         if user.is_union_member:
             return self.all()
         return self.filter(author=user)
+
+    def unread_by_student(self, user):
+        """Öğrencinin, son bakışından sonra Birliğin yazdığı paylaşımları."""
+        return self.mine(user).filter(union_activity_at__isnull=False).filter(
+            models.Q(student_seen_at__isnull=True) | models.Q(union_activity_at__gt=models.F("student_seen_at"))
+        )
+
+    def awaiting_union(self):
+        """Öğrencinin, Birliğin son yanıtından sonra yazdığı paylaşımlar."""
+        return self.filter(student_replied_at__isnull=False).filter(
+            models.Q(union_activity_at__isnull=True) | models.Q(student_replied_at__gt=models.F("union_activity_at"))
+        )
 
     def active(self):
         """Gizlenmemiş paylaşımlar (panelin olağan listeleri ve sayıları)."""
@@ -167,6 +186,25 @@ class Submission(models.Model):
     )
     hidden_reason = models.CharField(_("gizleme gerekçesi"), max_length=300, blank=True)
 
+    # Yazışma: kim en son ne zaman yazdı, öğrenci en son ne zaman baktı.
+    # "Yeni yanıt" işaretleri ve "Öğrenci yazdı" listesi bunlardan hesaplanır.
+    union_activity_at = models.DateTimeField(_("Birliğin son yanıtı"), null=True, blank=True)
+    student_replied_at = models.DateTimeField(_("öğrencinin son yanıtı"), null=True, blank=True)
+    student_seen_at = models.DateTimeField(_("öğrencinin son bakışı"), null=True, blank=True)
+
+    # Ortak havuzda iki üyenin aynı paylaşıma yanıt yazmaması için: "ben ilgileniyorum".
+    assignee = models.ForeignKey(
+        settings.AUTH_USER_MODEL, verbose_name=_("ilgilenen üye"), null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    assigned_at = models.DateTimeField(_("üstlenildi"), null=True, blank=True)
+
+    # Sonuçlanınca öğrenciye sorulur: "Sorunun çözüldü mü?" / "Yanıt işine yaradı mı?"
+    feedback = models.CharField(_("öğrencinin değerlendirmesi"), max_length=6, choices=Feedback.choices, blank=True)
+    feedback_at = models.DateTimeField(_("değerlendirme zamanı"), null=True, blank=True)
+
+    # Yanıt süresi hatırlatması en son ne zaman gönderildi (günde en fazla bir kez).
+    reminder_sent_at = models.DateTimeField(_("son hatırlatma"), null=True, blank=True)
+
     created_at = models.DateTimeField(_("gönderildi"), auto_now_add=True)
     updated_at = models.DateTimeField(_("son değişiklik"), auto_now=True)
 
@@ -209,6 +247,36 @@ class Submission(models.Model):
         return self.status == Status.NEW and not self.is_hidden
 
     @property
+    def has_unread(self):
+        """Birlik, öğrencinin son bakışından sonra yazdı mı?"""
+        if not self.union_activity_at:
+            return False
+        return self.student_seen_at is None or self.union_activity_at > self.student_seen_at
+
+    @property
+    def awaits_union(self):
+        """Öğrenci, Birliğin son yanıtından sonra yazdı mı?"""
+        if not self.student_replied_at:
+            return False
+        return self.union_activity_at is None or self.student_replied_at > self.union_activity_at
+
+    @property
+    def can_reply(self):
+        """Öğrenci yanıt yazabilir mi? Açık ve gizlenmemiş paylaşımlarda."""
+        return self.is_open
+
+    @property
+    def asks_feedback(self):
+        """Sonuçlandı ve öğrenci henüz değerlendirmedi."""
+        return self.status in (Status.DONE, Status.ANSWERED) and not self.feedback and not self.is_hidden
+
+    @property
+    def feedback_question(self):
+        if self.kind == Kind.ISSUE:
+            return _("Sorunun çözüldü mü?")
+        return _("Birliğin yanıtı işine yaradı mı?")
+
+    @property
     def kind_icon(self):
         return KIND_INFO[self.kind]["icon"]
 
@@ -241,10 +309,31 @@ class Submission(models.Model):
         return result
 
     def record(self, status, note="", actor=None):
-        """Durumu değiştirir ve zaman çizelgesine yazar."""
+        """Durumu değiştirir ve zaman çizelgesine yazar.
+
+        actor doluysa yazan bir Birlik üyesidir: öğrenci için "yeni yanıt" sayılır,
+        paylaşımı kimse üstlenmemişse yazan üye üstlenir ve paylaşım yeniden
+        açılırsa öğrencinin önceki değerlendirmesi sıfırlanır.
+        """
+        fields = ["status", "updated_at"]
         self.status = status
-        self.save(update_fields=["status", "updated_at"])
+        if actor is not None:
+            self.union_activity_at = timezone.now()
+            fields.append("union_activity_at")
+            if self.assignee_id is None and actor.is_union_member:
+                self.assignee, self.assigned_at = actor, timezone.now()
+                fields += ["assignee", "assigned_at"]
+            if status not in CLOSED and self.feedback:
+                self.feedback, self.feedback_at = "", None
+                fields += ["feedback", "feedback_at"]
+        self.save(update_fields=fields)
         return self.updates.create(status=status, note=note, actor=actor)
+
+    def student_reply(self, note):
+        """Öğrencinin Birliğe yanıtı. Durumu değiştirmez."""
+        self.student_replied_at = timezone.now()
+        self.save(update_fields=["student_replied_at", "updated_at"])
+        return self.updates.create(status=self.status, note=note, from_student=True)
 
 
 class SubmissionUpdate(models.Model):
@@ -257,6 +346,8 @@ class SubmissionUpdate(models.Model):
     actor = models.ForeignKey(
         settings.AUTH_USER_MODEL, verbose_name=_("yazan"), null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
     )
+    # Öğrencinin Birliğe yazdığı yanıt (kimliği bu kayıtta tutulmaz; paylaşımın sahibidir).
+    from_student = models.BooleanField(_("öğrenciden"), default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -268,11 +359,15 @@ class SubmissionUpdate(models.Model):
         return f"{self.submission_id} → {self.status}"
 
     @property
+    def by_union(self):
+        return self.actor_id is not None and not self.from_student
+
+    @property
     def display_note(self):
         """Birlik notu; boşsa sistemin olaya göre (seçili dilde) yazdığı açıklama."""
         if self.note:
             return self.note
-        if self.actor_id is None:
+        if self.actor_id is None and not self.from_student:
             return SYSTEM_NOTES.get(self.status, "")
         return ""
 

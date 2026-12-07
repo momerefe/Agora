@@ -11,6 +11,8 @@ urlpatterns = [
     path("paylasim/<int:pk>/durum/", views.update_status, name="status"),
     path("paylasim/<int:pk>/takvime-ekle/", views.convert_to_event, name="convert"),
     path("paylasim/<int:pk>/rehberlik/", views.refer_to_guidance, name="guidance"),
+    path("paylasim/<int:pk>/ustlen/", views.claim, name="claim"),
+    path("paylasim/<int:pk>/ic-not/", views.internal_note, name="note"),
     # Aşama 6: moderasyon
     path("paylasim/<int:pk>/gizle/", views.hide, name="hide"),
     path("paylasim/<int:pk>/gizlemeyi-kaldir/", views.unhide, name="unhide"),

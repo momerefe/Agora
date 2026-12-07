@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Hesabım" %} · Voice of Students{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{% icon "users" 15 %}{% translate "Hesabım" %}</p>
+    <h1>{% translate "Hesap bilgilerin" %}</h1>
+    <p class="lead">{% translate "Sınıfın her yıl değişir; yeni dönemde buradan güncelle." %}</p>
+  </div>
+</div>
+<div class="layout">
+  <form class="card form form-card" method="post" novalidate data-once>
+    {% csrf_token %}
+    {% if form.errors %}<div class="form-errors" role="alert">{% translate "Formda düzeltilmesi gereken alanlar var." %}</div>{% endif %}
+    <div class="field">
+      <label>{% translate "Okul e-postası" %}</label>
+      <input type="email" value="{{ user.email }}" disabled>
+      <span class="help">{% translate "Okul e-postan değiştirilemez." %}</span>
+    </div>
+    {% include "partials/_field.html" with f=form.full_name %}
+    {% include "partials/_field.html" with f=form.grade %}
+    <div class="form-foot">
+      <span></span>
+      <button class="btn btn-primary" type="submit" data-label="{% translate 'Kaydediliyor…' %}">{% icon "check" 16 %}{% translate "Kaydet" %}</button>
+    </div>
+  </form>
+  <aside class="stack">
+    <section class="card">
+      <div class="card-head" style="margin-bottom:8px"><h2>{% icon "lock" 20 %}{% translate "Şifre" %}</h2></div>
+      <p class="muted small">{% translate "Şifreni düzenli aralıklarla değiştir; kimseyle paylaşma." %}</p>
+      <a class="btn btn-ghost" style="margin-top:10px" href="{% url 'account_change_password' %}">{% icon "lock" 16 %}{% translate "Şifreyi değiştir" %}</a>
+    </section>
+    <section class="card">
+      <div class="card-head" style="margin-bottom:8px"><h2>{% icon "shield" 20 %}{% translate "Gizlilik" %}</h2></div>
+      <p class="muted small">{% translate "Hangi bilgilerinin tutulduğunu ve kimin gördüğünü aydınlatma metninde bulabilirsin." %}</p>
+      <a class="link-arrow" style="margin-top:10px" href="{% url 'core:privacy' %}">{% translate "Aydınlatma metni" %}{% icon "arrow-right" 16 %}</a>
+    </section>
+  </aside>
+</div>
+{% endblock %}

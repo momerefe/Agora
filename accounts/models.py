@@ -54,6 +54,9 @@ class User(AbstractUser):
         help_text=_("Öğrencinin kayıt sırasında aydınlatma metnini onayladığı an."),
     )
 
+    # Sınıf her eylül değişir; öğrenci yeni dönemde sınıfını onaylayana kadar hatırlatılır.
+    grade_confirmed_at = models.DateField(_("sınıf onayı"), null=True, blank=True)
+
     USERNAME_FIELD = "email"
     EMAIL_FIELD = "email"
     REQUIRED_FIELDS = ["full_name"]
@@ -95,3 +98,11 @@ UNION_ADMIN_GROUP = "Birlik yöneticisi"
 
 def user_display(user):
     return user.full_name or user.email
+
+
+def school_year_start(today):
+    """İçinde bulunulan öğretim yılının başlangıcı (1 Eylül)."""
+    from datetime import date
+
+    year = today.year if today.month >= 9 else today.year - 1
+    return date(year, 9, 1)
