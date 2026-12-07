@@ -11,7 +11,7 @@ def home(request):
 
     from board.models import Announcement, Event
     from submissions.models import Submission
-    from submissions.views import kind_cards, remaining_today
+    from submissions.views import kind_cards, quota_context
 
     mine = list(Submission.objects.mine(request.user).select_related("topic").prefetch_related("updates"))
     return render(
@@ -22,7 +22,7 @@ def home(request):
             "open_count": sum(1 for s in mine if s.is_open),
             "closed_count": sum(1 for s in mine if not s.is_open),
             "total": len(mine),
-            "remaining": remaining_today(request.user),
+            **quota_context(request.user),
             "kinds": kind_cards(),
             "announcements": Announcement.objects.current().select_related("event")[:3],
             "upcoming": Event.objects.upcoming()[:3],

@@ -10,6 +10,7 @@
   </div>
   {% include "submissions/_quota.html" %}
 </div>
+{% if restriction %}{% include "submissions/_restriction.html" %}{% endif %}
 
 <div class="kind-grid">
   {% for k in kinds %}

@@ -13,7 +13,7 @@
       </span>
     </span>
     <span class="r-right">
-      <span class="chip st s-{{ s.status }}">{{ s.get_status_display }}</span>
+      {% if s.is_hidden %}<span class="chip chip-hidden">{% translate "Gizlendi" %}</span>{% else %}<span class="chip st s-{{ s.status }}">{{ s.get_status_display }}</span>{% endif %}
       <span class="mini-progress end-{{ s.status }}" aria-hidden="true">{% for code, label, state in s.progress_steps %}<i class="{{ state }}"></i>{% endfor %}</span>
     </span>
   </a>

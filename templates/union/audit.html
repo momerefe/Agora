@@ -22,7 +22,7 @@
     <li><span class="avatar sm">{{ a.actor.get_short_name|slice:":1"|upper|default:"?" }}</span><div>
       <b>{{ a.actor.full_name|default:"—" }}</b> <span class="chip chip-plain">{{ a.get_action_display }}</span>
       {% if a.submission %}<a href="{% url 'union:detail' a.submission.pk %}">{{ a.submission.title }}</a>{% endif %}
-      {% if a.detail %}<p class="audit-detail">{{ a.detail }}</p>{% endif %}
+      {% if a.panel_detail %}<p class="audit-detail">{{ a.panel_detail }}</p>{% elif a.action == "kimlik" %}<p class="audit-detail muted">{% translate "Gerekçeyi yalnızca site yöneticisi görür." %}</p>{% endif %}
       <small>{{ a.created_at|date:"j F Y, H:i" }}</small>
     </div></li>
     {% endfor %}

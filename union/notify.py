@@ -24,3 +24,18 @@ def status_changed(request, submission, update, changed=True):
         [submission.author.email],
         fail_silently=False,
     )
+
+
+def restricted(request, restriction):
+    """Öğrenciye paylaşım kısıtlaması bildirimi (Türkçe)."""
+    with translation.override("tr"):
+        context = {"r": restriction, "url": request.build_absolute_uri(reverse("submissions:choose"))}
+        subject = render_to_string("union/email/restriction_subject.txt", context).strip()
+        body = render_to_string("union/email/restriction_message.txt", context)
+    send_mail(
+        settings.ACCOUNT_EMAIL_SUBJECT_PREFIX + subject,
+        body,
+        settings.DEFAULT_FROM_EMAIL,
+        [restriction.user.email],
+        fail_silently=False,
+    )

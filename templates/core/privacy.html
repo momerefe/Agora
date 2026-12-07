@@ -22,6 +22,15 @@
     <li>{% translate "Sponsorluk önerilerine yazdığın iletişim bilgileri yalnızca Birlik tarafından görülür." %}</li>
   </ul>
 
+  <h2>{% translate "Kurallar ve moderasyon" %}</h2>
+  <ul>
+    <li>{% blocktranslate trimmed with days=RESPONSE_DAYS %}Öğrenci Birliği her paylaşıma en geç {{ days }} gün içinde ilk yanıtı verir.{% endblocktranslate %}</li>
+    <li>{% translate "Bir kişiyi hedef alan, hakaret içeren ya da konuyla ilgisi olmayan paylaşımlar Birlik üyeleri tarafından gizlenebilir. Gizlenen paylaşım işleme alınmaz; gerekçesini paylaşımının sayfasında görürsün." %}</li>
+    <li>{% translate "Kuralları tekrar tekrar çiğneyen bir hesap, Birlik yöneticisi tarafından 1 saatten 2 aya kadar yeni paylaşım göndermekten alıkonabilir. Gerekçeyi ve bitiş zamanını sitede görürsün, e-postayla da bilgilendirilirsin. Bu sürede siteye girip paylaşımlarını görmeye devam edersin." %}</li>
+    <li>{% translate "Gizli gönderdiğin bir paylaşım yüzünden kısıtlanırsan Birlik yine de kim olduğunu öğrenmez." %}</li>
+    <li>{% translate "Birlik panelinde yapılan her işlem (yanıt, gizleme, kısıtlama, kimlik açma) değiştirilemez bir kayda geçer." %}</li>
+  </ul>
+
   <h2>{% translate "Ne kadar süre saklanır?" %}</h2>
   <p>{% translate "Saklama süresi okul yönetimiyle birlikte belirlenecek." %}</p>
 

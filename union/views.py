@@ -14,11 +14,12 @@ from django.views.decorators.http import require_POST
 
 from accounts.models import UNION_ADMIN_GROUP, UNION_MEMBER_GROUP, User
 from board.models import Announcement, Event
-from submissions.models import CLOSED, KIND_INFO, Kind, Status, Submission, SubmissionUpdate, Topic
+from submissions.models import CLOSED, KIND_INFO, Kind, Restriction, RestrictionLength, Status, Submission, SubmissionUpdate, Topic
 
 from . import notify
 from .forms import (
-    AnnouncementForm, EventDeleteForm, EventForm, EventFromIdeaForm, EventPostponeForm, StatusForm, can_convert_to_event,
+    AnnouncementForm, EventDeleteForm, EventForm, EventFromIdeaForm, EventPostponeForm, HideForm, RestrictForm, StatusForm,
+    can_convert_to_event,
 )
 from .models import AuditEntry, log
 from .permissions import is_union_admin, union_admin_required, union_required
@@ -56,9 +57,10 @@ def dashboard(request):
     today = timezone.localdate()
     target = settings.UNION_RESPONSE_TARGET_DAYS
 
-    counts = dict(Submission.objects.values_list("status").annotate(n=Count("pk")))
+    active = Submission.objects.active()  # gizlenen paylaşımlar iş yükü sayılmaz
+    counts = dict(active.values_list("status").annotate(n=Count("pk")))
     open_total = sum(counts.get(s, 0) for s in OPEN_STATUSES)
-    overdue = Submission.objects.filter(status=Status.NEW, created_at__lt=now - timedelta(days=target)).count()
+    overdue = active.filter(status=Status.NEW, created_at__lt=now - timedelta(days=target)).count()
 
     # İlk yanıt süresi: son 30 günde gelen paylaşımlarda Birliğin ilk notuna kadar geçen süre
     recent = Submission.objects.filter(created_at__gte=now - timedelta(days=30)).annotate(
@@ -97,7 +99,7 @@ def dashboard(request):
     )
     topic_peak = max([1] + [t.n for t in topics])
 
-    oldest = list(Submission.objects.filter(status=Status.NEW).select_related("author", "topic").order_by("created_at")[:5])
+    oldest = list(active.filter(status=Status.NEW).select_related("author", "topic").order_by("created_at")[:5])
     month_done = (
         SubmissionUpdate.objects.filter(status__in=RESOLVED, created_at__gte=_aware(today.replace(day=1)))
         .values("submission").distinct().count()
@@ -138,6 +140,7 @@ STATUS_TABS = [
     (Status.FORWARDED.value, gettext_lazy("Okul yönetiminde")),
     ("kapali", gettext_lazy("Sonuçlanan")),
     ("hepsi", gettext_lazy("Tümü")),
+    ("gizli", gettext_lazy("Gizlenenler")),
 ]
 
 
@@ -157,8 +160,12 @@ def inbox(request):
         qs = qs.filter(topic_id=int(f["konu"]))
     if f["q"]:
         qs = qs.filter(Q(title__icontains=f["q"]) | Q(body__icontains=f["q"]))
+    hidden_count = qs.hidden().count()
+    qs, all_qs = qs.active(), qs
     status_counts = dict(qs.order_by().values_list("status").annotate(n=Count("pk")))
-    if f["durum"] == "acik":
+    if f["durum"] == "gizli":
+        qs = all_qs.hidden()
+    elif f["durum"] == "acik":
         qs = qs.filter(status__in=OPEN_STATUSES)
     elif f["durum"] == "kapali":
         qs = qs.filter(status__in=CLOSED)
@@ -177,6 +184,7 @@ def inbox(request):
         "acik": sum(status_counts.get(s, 0) for s in OPEN_STATUSES),
         "kapali": sum(status_counts.get(s, 0) for s in CLOSED),
         "hepsi": sum(status_counts.values()),
+        "gizli": hidden_count,
         **status_counts,
     }
     tabs = [{"code": c, "label": l, "n": tab_counts.get(c, 0)} for c, l in STATUS_TABS]
@@ -199,13 +207,15 @@ def inbox(request):
 
 def _get(request, pk):
     return get_object_or_404(
-        Submission.objects.visible_to(request.user).select_related("author", "topic", "referred_by").prefetch_related("updates"), pk=pk
+        Submission.objects.visible_to(request.user).select_related("author", "topic", "referred_by", "hidden_by").prefetch_related("updates"),
+        pk=pk,
     )
 
 
-def _detail_context(request, submission, status_form=None, event_form=None):
+def _detail_context(request, submission, status_form=None, event_form=None, hide_form=None, restrict_form=None):
     admin = is_union_admin(request.user)
     convertible = can_convert_to_event(submission)
+    updatable = submission.status != Status.WITHDRAWN and not submission.is_hidden
     return _panel(
         request, "inbox",
         s=submission,
@@ -215,10 +225,16 @@ def _detail_context(request, submission, status_form=None, event_form=None):
         timeline=list(submission.updates.select_related("actor").order_by("-created_at", "-pk")),
         audit=submission.audit_entries.select_related("actor")[:20],
         events=list(submission.events.all()),
-        status_form=status_form or (StatusForm(submission=submission) if submission.status != Status.WITHDRAWN else None),
+        status_form=status_form or (StatusForm(submission=submission) if updatable else None),
         convertible=convertible,
         event_form=event_form or (EventFromIdeaForm.for_submission(submission) if convertible and admin else None),
         waiting_days=_waiting_days(submission),
+        hide_form=hide_form or HideForm(),
+        restrict_form=(restrict_form or RestrictForm()) if admin else None,
+        can_restrict=admin and not submission.author.is_union_member,
+        # Yalnızca bu paylaşımdan verilen kısıtlama gösterilir: başka paylaşımlardan verilen
+        # kısıtlamayı burada göstermek gizli gönderenin kimliğini ele verebilir.
+        restriction=submission.restrictions.active().select_related("created_by").first(),
     )
 
 
@@ -232,6 +248,9 @@ def detail(request, pk):
 @require_POST
 def update_status(request, pk):
     submission = _get(request, pk)
+    if submission.is_hidden:
+        messages.error(request, _("Gizlenen paylaşım güncellenemez. Önce gizlemeyi kaldır."))
+        return redirect("union:detail", pk=pk)
     form = StatusForm(request.POST, submission=submission)
     if not form.is_valid():
         messages.error(request, _("Güncelleme kaydedilmedi; formu kontrol et."))
@@ -293,6 +312,102 @@ def refer_to_guidance(request, pk):
         log(request.user, AuditEntry.Action.GUIDANCE, submission, request.POST.get("reason", "").strip())
         messages.success(request, _("Rehberlik servisine aktarıldı olarak işaretlendi. Rehberlik servisiyle bugün iletişime geç."))
     return redirect("union:detail", pk=pk)
+
+
+# ---------------------------------------------------------------- aşama 6: moderasyon
+
+@union_required
+@require_POST
+def hide(request, pk):
+    """Uygunsuz paylaşımı gizle: her Birlik üyesi, gerekçe yazarak. Öğrenci gerekçeyi görür."""
+    submission = _get(request, pk)
+    if submission.is_hidden:
+        return redirect("union:detail", pk=pk)
+    form = HideForm(request.POST)
+    if not form.is_valid():
+        messages.error(request, _("Paylaşım gizlenmedi; gerekçe yazmalısın."))
+        return render(request, "union/detail.html", _detail_context(request, submission, hide_form=form), status=400)
+    reason = form.cleaned_data["reason"].strip()
+    with transaction.atomic():
+        submission.hidden_at, submission.hidden_by, submission.hidden_reason = timezone.now(), request.user, reason
+        submission.save(update_fields=["hidden_at", "hidden_by", "hidden_reason", "updated_at"])
+        update = submission.record(
+            submission.status, f"Paylaşımın gizlendi ve Birlik tarafından işleme alınmayacak. Gerekçe: {reason}", actor=request.user
+        )
+        log(request.user, AuditEntry.Action.HIDE, submission, reason)
+    notify.status_changed(request, submission, update, changed=False)
+    messages.success(request, _("Paylaşım gizlendi. Öğrenciye gerekçesiyle birlikte bildirildi."))
+    return redirect("union:detail", pk=pk)
+
+
+@union_required
+@require_POST
+def unhide(request, pk):
+    submission = _get(request, pk)
+    if not submission.is_hidden:
+        return redirect("union:detail", pk=pk)
+    with transaction.atomic():
+        submission.hidden_at, submission.hidden_by, submission.hidden_reason = None, None, ""
+        submission.save(update_fields=["hidden_at", "hidden_by", "hidden_reason", "updated_at"])
+        update = submission.record(submission.status, "Paylaşımın yeniden işleme alındı.", actor=request.user)
+        log(request.user, AuditEntry.Action.UNHIDE, submission)
+    notify.status_changed(request, submission, update, changed=False)
+    messages.success(request, _("Gizleme kaldırıldı; paylaşım yeniden listede."))
+    return redirect("union:detail", pk=pk)
+
+
+@union_admin_required
+@require_POST
+def restrict(request, pk):
+    """Göndereni bir süre yeni paylaşım göndermekten alıkoy (yalnızca Birlik yöneticisi).
+    Gizli gönderilmiş paylaşımda Birlik öğrencinin kim olduğunu öğrenmez."""
+    submission = _get(request, pk)
+    if submission.author.is_union_member:
+        messages.error(request, _("Birlik üyeleri kısıtlanamaz."))
+        return redirect("union:detail", pk=pk)
+    form = RestrictForm(request.POST)
+    if not form.is_valid():
+        messages.error(request, _("Kısıtlama kaydedilmedi; formu kontrol et."))
+        return render(request, "union/detail.html", _detail_context(request, submission, restrict_form=form), status=400)
+    length = RestrictionLength(form.cleaned_data["length"])
+    reason = form.cleaned_data["reason"].strip()
+    with transaction.atomic():
+        restriction = Restriction.objects.create(
+            user=submission.author, submission=submission, sender_hidden=submission.is_anonymous,
+            length=length, reason=reason, created_by=request.user,
+        )
+        log(request.user, AuditEntry.Action.RESTRICT, submission, f"{_restriction_length_tr(length)} · {reason}")
+    notify.restricted(request, restriction)
+    messages.success(request, _("Gönderen kısıtlandı ve e-postayla bilgilendirildi."))
+    return redirect("union:detail", pk=pk)
+
+
+def _restriction_length_tr(length):
+    from django.utils import translation
+
+    with translation.override("tr"):
+        return str(RestrictionLength(length).label)
+
+
+@union_admin_required
+@require_POST
+def unrestrict(request, rpk):
+    restriction = get_object_or_404(Restriction.objects.active(), pk=rpk)
+    restriction.lifted_at, restriction.lifted_by = timezone.now(), request.user
+    restriction.save(update_fields=["lifted_at", "lifted_by"])
+    log(request.user, AuditEntry.Action.UNRESTRICT, restriction.submission)
+    messages.success(request, _("Kısıtlama kaldırıldı; öğrenci yeniden paylaşım gönderebilir."))
+    if restriction.submission_id and request.POST.get("next") == "detail":
+        return redirect("union:detail", pk=restriction.submission_id)
+    return redirect("union:restrictions")
+
+
+@union_admin_required
+def restrictions(request):
+    qs = Restriction.objects.select_related("user", "submission", "created_by", "lifted_by")
+    active = list(qs.active().order_by("ends_at"))
+    past = list(qs.exclude(pk__in=[r.pk for r in active])[:30])
+    return render(request, "union/restrictions.html", _panel(request, "restrictions", active=active, past=past))
 
 
 # ---------------------------------------------------------------- ekip ve işlem kaydı

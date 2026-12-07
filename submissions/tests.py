@@ -330,7 +330,7 @@ def test_pages_in_english(signed_in, student):
     signed_in.post("/i18n/setlang/", {"language": "en", "next": "/"})
     s = make(student, kind=Kind.ISSUE, topic=topic(), title="Canteen")
     html = signed_in.get(f"/paylasimlarim/{s.pk}/").content.decode()
-    assert "Your post reached the Union. They&#x27;ll review it as soon as possible." in html
+    assert "Your post reached the Union. They&#x27;ll send a first reply within 3 days." in html
     assert "Your post reached the Union." in html.split("Replies from the Union")[1]  # sistem notu da İngilizce
     assert "Cafeteria" in html  # konu adı İngilizce
     html = signed_in.get("/paylas/sorun/").content.decode()

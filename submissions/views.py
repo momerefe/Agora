@@ -10,7 +10,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from .forms import SubmissionForm
-from .models import KIND_INFO, Kind, Status, Submission
+from .models import KIND_INFO, Kind, Restriction, Status, Submission
 
 
 def remaining_today(user):
@@ -19,9 +19,11 @@ def remaining_today(user):
 
 
 def quota_context(user):
-    remaining = remaining_today(user)
+    """Günlük hak ve (varsa) süren kısıtlama. Kısıtlı öğrencinin hakkı 0 sayılır."""
+    restriction = Restriction.objects.active_for(user)
+    remaining = 0 if restriction else remaining_today(user)
     limit = settings.SUBMISSIONS_DAILY_LIMIT
-    return {"remaining": remaining, "quota_dots": [i < remaining for i in range(limit)]}
+    return {"remaining": remaining, "quota_dots": [i < remaining for i in range(limit)], "restriction": restriction}
 
 
 def kind_cards():
@@ -38,9 +40,9 @@ def create(request, kind):
     if kind not in Kind.values:
         raise Http404
     kind = Kind(kind)
-    remaining = remaining_today(request.user)
+    quota = quota_context(request.user)
 
-    if request.method == "POST" and remaining > 0:
+    if request.method == "POST" and quota["remaining"] > 0:
         form = SubmissionForm(request.POST, request.FILES, kind=kind)
         if form.is_valid():
             with transaction.atomic():
@@ -56,7 +58,7 @@ def create(request, kind):
     return render(
         request,
         "submissions/form.html",
-        {"form": form, "kind": kind, "kind_info": KIND_INFO[kind], "kinds": kind_cards(), **quota_context(request.user)},
+        {"form": form, "kind": kind, "kind_info": KIND_INFO[kind], "kinds": kind_cards(), **quota},
     )
 
 

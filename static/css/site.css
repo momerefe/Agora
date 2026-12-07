@@ -789,3 +789,22 @@ dl.facts .chip{white-space:normal}
 [data-theme="dark"] .status-banner.st-postponed{background:rgba(232,137,43,.1);border-color:rgba(232,137,43,.35)}
 [data-theme="dark"] .status-banner.st-postponed .ic{color:#ffb86b}
 [data-theme="dark"] .datebox.tbd{background:rgba(232,137,43,.16);color:#ffb86b;box-shadow:inset 0 0 0 1px rgba(232,137,43,.35)}
+
+/* ---------- aşama 6: moderasyon ---------- */
+.status-banner.st-hidden{background:#eef1f6;border-color:#d6dce7}.status-banner.st-hidden .ic{color:#5b6680}
+.status-banner.st-restricted{background:#f3eefe;border-color:#dcd0fa}.status-banner.st-restricted .ic{color:#5b3ab0}
+[data-theme="dark"] .status-banner.st-hidden{background:rgba(135,146,168,.12);border-color:var(--line-2)}
+[data-theme="dark"] .status-banner.st-restricted{background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.35)}
+[data-theme="dark"] .status-banner.st-restricted .ic{color:#c9b6ff}
+.chip-hidden{background:#e9edf3;color:#4a5568}
+.chip-restricted{background:#efeafd;color:#5b3ab0}
+[data-theme="dark"] .chip-hidden{background:rgba(135,146,168,.18);color:#c3cad8}
+[data-theme="dark"] .chip-restricted{background:rgba(139,92,246,.18);color:#c9b6ff}
+.moderation-card .muted.small{font-size:13.5px;margin-bottom:10px}
+.mod-sep{height:1px;background:var(--line);margin:16px 0 14px}
+.mod-title{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:6px}
+.restrict-on{font-size:14px;color:var(--ink);margin-bottom:10px}
+.restrict-on small{display:block;color:var(--muted);margin-top:4px}
+.restrict-reason{font-size:14px;color:var(--ink-2);margin-top:6px}
+.lock-ic.sm{width:38px;height:38px}
+a.chip{text-decoration:none}

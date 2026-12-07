@@ -11,6 +11,12 @@ urlpatterns = [
     path("paylasim/<int:pk>/durum/", views.update_status, name="status"),
     path("paylasim/<int:pk>/takvime-ekle/", views.convert_to_event, name="convert"),
     path("paylasim/<int:pk>/rehberlik/", views.refer_to_guidance, name="guidance"),
+    # Aşama 6: moderasyon
+    path("paylasim/<int:pk>/gizle/", views.hide, name="hide"),
+    path("paylasim/<int:pk>/gizlemeyi-kaldir/", views.unhide, name="unhide"),
+    path("paylasim/<int:pk>/kisitla/", views.restrict, name="restrict"),
+    path("kisitlamalar/", views.restrictions, name="restrictions"),
+    path("kisitlamalar/<int:rpk>/kaldir/", views.unrestrict, name="unrestrict"),
     path("ekip/", views.team, name="team"),
     path("islem-kaydi/", views.audit, name="audit"),
     # Aşama 5: yalnızca Birlik yöneticisi

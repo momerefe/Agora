@@ -2,7 +2,7 @@
 
 {% blocktranslate with title=submission.title %}Öğrenci Birliği “{{ title }}” başlıklı paylaşımını güncelledi.{% endblocktranslate %}
 
-{% translate "Durum" %}: {{ submission.get_status_display }}
+{% translate "Durum" %}: {% if submission.is_hidden %}{% translate "Gizlendi" %}{% else %}{{ submission.get_status_display }}{% endif %}
 {% if update.note %}
 {% if submission.status == "reddedildi" %}{% translate "Gerekçe" %}{% else %}{% translate "Birliğin notu" %}{% endif %}:
 {{ update.note }}

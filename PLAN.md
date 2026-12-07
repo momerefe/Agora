@@ -1,6 +1,6 @@
 # Voice of Students — Proje Planı
 
-**Durum:** Aşama 1–5 tamamlandı. Sıradaki: güvenlik ve moderasyon (aşama 6).
+**Durum:** Aşama 1–6 tamamlandı. Sıradaki: pilot deneme (aşama 7).
 **Tarih:** 6 Aralık 2026
 
 ## 1. Amaç
@@ -41,6 +41,11 @@ Koç Okulu lise öğrencileri ile Öğrenci Birliği arasındaki bağı güçlen
   - Genel bakışta haftalık grafik, türlere/konulara göre dağılım, ortalama ilk yanıt süresi ve hedefi aşan paylaşımlar.
   - "Uzun bekleyen" eşiği şimdilik 3 gün (bölüm 9, soru 5 yanıtlanınca güncellenecek).
   - Duyuru ve etkinlik yönetimi panelde, yalnızca Birlik yöneticisinde; duyurular öğrencilere e-postayla gitmez (soru 11 açık).
+- **Aşama 6: moderasyon** (7 Aralık 2026):
+  - Uygunsuz içeriği her Birlik üyesi gizleyebilir, ancak gerekçe yazarak; öğrenci gerekçeyi görür.
+  - Paylaşım kısıtlama süreleri: 1 saat, 8 saat, 1 gün, 3 gün, 7 gün, 15 gün, 1 ay, 2 ay. Kısıtlamayı Birlik yöneticisi verir ve kaldırır.
+  - Yanıt süresi sözü: 3 gün (bölüm 9, soru 5).
+  - Gizli gönderenin kimliğini yalnızca site yöneticisi, gerekçe yazarak açar; her açılış kayda geçer, öğrenciye otomatik bildirim gitmez.
 - **İptal ve erteleme** (7 Aralık 2026):
   - Yaklaşan bir etkinlik silinirse öğrencilere "İptal edildi" duyurusu yayımlanır (yönetici isterse kapatabilir).
   - Ertelemenin iki yolu var: yeni tarih belliyse etkinlik o tarihe taşınır ve "Ertelendi" etiketiyle görünür; belli değilse takvimden çekilir, "Ertelenen, tarihi belli olmayanlar" listesinde durur ve tarih sonradan girilir.
@@ -217,7 +222,7 @@ Her aşama, bir öncekinin çıktısı görülüp onaylandıktan sonra başlar.
 2. **Gündem sayfası:** Açık paylaşımlar ve oy verme ilk sürümde mi olsun, ikinci sürüme mi kalsın? (Plan ikinci sürümü öneriyor: önce yanıt döngüsünün işlediğini görmek daha güvenli. Ancak etkinlik önerileri oy vermeye en uygun türdür; istenirse yalnızca etkinlik önerileri için ilk sürüme alınabilir.)
 3. ~~**Lise öğrencisini ayırt etme**~~ (varsayılan: öğrencinin beyanı, hazırlık dahil): `stu.koc.k12.tr` adresini ortaokul öğrencileri de kullanıyor mu? Kullanıyorsa lise öğrencisi nasıl ayırt edilecek: e-posta biçiminden mi, okuldan alınacak bir listeden mi, öğrencinin kendi beyanından mı? Hazırlık sınıfı dahil mi?
 4. ~~**Birlik yapısı**~~ (karar: ortak havuz; takvim ve duyuru yöneticide): Kaç Birlik üyesi panel kullanacak? Paylaşımlar türe göre belirli üyelere mi atanacak (örneğin sponsorluk önerileri sponsorluk sorumlusuna), hepsi ortak havuzda mı duracak?
-5. **Yanıt süresi sözü:** Birlik bir talebe kaç gün içinde ilk yanıtı vermeyi taahhüt ediyor? (Sitede yazılacak.)
+5. ~~**Yanıt süresi sözü**~~ (karar: 3 gün): Birlik bir talebe kaç gün içinde ilk yanıtı vermeyi taahhüt ediyor? (Sitede yazılacak.)
 6. **Okul yönetimi:** Okul yönetiminden bir kişi panele erişecek mi, yoksa Birlik talepleri okul yönetimine site dışında mı iletecek?
 7. ~~**Dil**~~ (varsayılan: ikisi birlikte): Türkçe + İngilizce birlikte mi, önce yalnızca Türkçe mi?
 8. **Barındırma ve alan adı:** Site nerede yayınlanacak, okul bir alt alan adı verebilir mi?

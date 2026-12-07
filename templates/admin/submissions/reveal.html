@@ -1,0 +1,35 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">{% translate "Home" %}</a> ›
+  <a href="{% url 'admin:submissions_submission_changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a> ›
+  <a href="{% url 'admin:submissions_submission_change' submission.pk %}">#{{ submission.pk }}</a> ›
+  {{ title }}
+</div>
+{% endblock %}
+{% block content %}
+<div style="max-width:720px">
+  <p><b>#{{ submission.pk }} · {{ submission.title }}</b> ({{ submission.get_kind_display }}, {{ submission.created_at|date:"j F Y H:i" }})</p>
+
+  {% if revealed %}
+    <div class="module" style="padding:14px 16px;border-left:4px solid #b42318">
+      <h2 style="margin:0 0 10px">{% translate "Gönderen" %}</h2>
+      <p style="font-size:15px;margin:0"><b>{{ revealed.full_name }}</b> · {{ revealed.get_grade_display }} · {{ revealed.email }}</p>
+      <p style="margin:10px 0 0;color:#666">{% translate "Bu açılış işlem kaydına geçti. Kimliği yalnızca güvenlik durumunu çözmek için gereken kişilerle paylaş." %}</p>
+    </div>
+  {% else %}
+    <p>{% translate "Öğrenci bu paylaşımı adı Birliğe gizli olarak gönderdi. Kimliği yalnızca ciddi bir güvenlik durumunda aç. Her açılış, gerekçesiyle birlikte işlem kaydına geçer; Birlik üyeleri kaydı (gerekçe olmadan) görür." %}</p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form.as_div }}
+      <input type="submit" class="default" value="{% translate 'Kimliği aç' %}">
+    </form>
+  {% endif %}
+
+  {% if previous %}
+  <h2 style="margin-top:24px">{% translate "Önceki açılışlar" %}</h2>
+  <ul>{% for e in previous %}<li>{{ e.created_at|date:"j F Y H:i" }} · {{ e.actor }} · {{ e.detail }}</li>{% endfor %}</ul>
+  {% endif %}
+</div>
+{% endblock %}

@@ -85,7 +85,7 @@
     {% if activity %}
     <ul class="feed">
       {% for a in activity %}
-      <li><span class="avatar sm">{{ a.actor.get_short_name|slice:":1"|upper|default:"?" }}</span><div><b>{{ a.actor.full_name|default:"—" }}</b> {{ a.get_action_display|lower }}{% if a.submission %} · <a href="{% url 'union:detail' a.submission.pk %}">{{ a.submission.title|truncatechars:40 }}</a>{% elif a.detail %} · {{ a.detail|truncatechars:40 }}{% endif %}<small>{% blocktranslate trimmed with ago=a.created_at|timesince %}{{ ago }} önce{% endblocktranslate %}</small></div></li>
+      <li><span class="avatar sm">{{ a.actor.get_short_name|slice:":1"|upper|default:"?" }}</span><div><b>{{ a.actor.full_name|default:"—" }}</b> {{ a.get_action_display|lower }}{% if a.submission %} · <a href="{% url 'union:detail' a.submission.pk %}">{{ a.submission.title|truncatechars:40 }}</a>{% elif a.panel_detail %} · {{ a.panel_detail|truncatechars:40 }}{% endif %}<small>{% blocktranslate trimmed with ago=a.created_at|timesince %}{{ ago }} önce{% endblocktranslate %}</small></div></li>
       {% endfor %}
     </ul>
     {% else %}<p class="muted">{% translate "Henüz işlem yapılmadı." %}</p>{% endif %}

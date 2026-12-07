@@ -14,11 +14,12 @@
       {% if is_admin %}
       <a href="{% url 'union:announcements' %}"{% if section == 'announcements' %} aria-current="true"{% endif %}>{% icon "mega" 18 %}<span>{% translate "Duyurular" %}</span></a>
       <a href="{% url 'union:events' %}"{% if section == 'events' %} aria-current="true"{% endif %}>{% icon "cal" 18 %}<span>{% translate "Etkinlikler" %}</span></a>
+      <a href="{% url 'union:restrictions' %}"{% if section == 'restrictions' %} aria-current="true"{% endif %}>{% icon "lock" 18 %}<span>{% translate "Kısıtlamalar" %}</span></a>
       {% endif %}
       <a href="{% url 'union:team' %}"{% if section == 'team' %} aria-current="true"{% endif %}>{% icon "users" 18 %}<span>{% translate "Ekip" %}</span></a>
       <a href="{% url 'union:audit' %}"{% if section == 'audit' %} aria-current="true"{% endif %}>{% icon "list" 18 %}<span>{% translate "İşlem kaydı" %}</span></a>
     </nav>
-    {% if not is_admin %}<p class="panel-note">{% translate "Duyuru ve etkinlik yönetimi Birlik yöneticisindedir." %}</p>{% endif %}
+    {% if not is_admin %}<p class="panel-note">{% translate "Duyuru, etkinlik ve kısıtlama yönetimi Birlik yöneticisindedir." %}</p>{% endif %}
   </aside>
   <div class="panel-main">{% block panel %}{% endblock %}</div>
 </div>

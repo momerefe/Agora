@@ -1,0 +1,24 @@
+{% load i18n ui %}
+{% comment %}Kısıtlama satırı. Değişken: r (Restriction). Gizli gönderilmiş paylaşımdan verilen kısıtlamada öğrencinin adı gösterilmez.{% endcomment %}
+<li class="manage-row{% if not r.is_active %} dim{% endif %}">
+  <span class="lock-ic sm">{% icon "lock" 18 %}</span>
+  <div class="mg-main">
+    <h3>{% if r.sender_hidden %}{% translate "Gizli gönderen" %}{% else %}{{ r.user.full_name }} <small class="muted">· {{ r.user.get_grade_display|default:"" }}</small>{% endif %}</h3>
+    <small class="muted">
+      {{ r.get_length_display }} · {{ r.starts_at|date:"j F, H:i" }} – {{ r.ends_at|date:"j F Y, H:i" }}
+      {% if r.created_by %} · {{ r.created_by.full_name }}{% endif %}
+    </small>
+    <p class="restrict-reason">{{ r.reason }}</p>
+    <div class="chips" style="margin-top:6px">
+      {% if r.is_active %}<span class="chip chip-restricted">{% blocktranslate trimmed with left=r.ends_at|timeuntil %}{{ left }} kaldı{% endblocktranslate %}</span>
+      {% elif r.lifted_at %}<span class="chip chip-plain">{% blocktranslate trimmed with when=r.lifted_at|date:"j F, H:i" %}Erken kaldırıldı · {{ when }}{% endblocktranslate %}</span>
+      {% else %}<span class="chip chip-plain">{% translate "Süresi doldu" %}</span>{% endif %}
+      {% if r.submission %}<a class="chip s-inceleniyor" href="{% url 'union:detail' r.submission_id %}">{% translate "Paylaşım" %} #{{ r.submission_id }}</a>{% endif %}
+    </div>
+  </div>
+  {% if r.is_active %}
+  <div class="mg-actions">
+    <form method="post" action="{% url 'union:unrestrict' r.pk %}" data-confirm="{% translate 'Kısıtlama şimdi kaldırılsın mı?' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% icon "undo" 14 %}{% translate "Kaldır" %}</button></form>
+  </div>
+  {% endif %}
+</li>

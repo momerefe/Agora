@@ -6,9 +6,13 @@ Gizlilik kuralı bu dosyada tek bir yerde uygulanır:
   (sahibi ve Birlik üyeleri)
 - Gönderenin kimliğini kimin görebileceği: Submission.sender_for(viewer)
 Birlik paneli ve diğer tüm ekranlar bunları kullanmalıdır.
+
+Moderasyon (aşama 6):
+- Birlik üyesi uygunsuz bir paylaşımı gerekçe yazarak gizler (hidden_*).
+- Birlik yöneticisi göndereni belirli bir süre paylaşım yapmaktan alıkoyar (Restriction).
 """
 import uuid
-from datetime import datetime, time
+from datetime import datetime, time, timedelta
 
 from django.conf import settings
 from django.db import models
@@ -66,7 +70,7 @@ FLOW = [Status.NEW, Status.IN_REVIEW, Status.FORWARDED, Status.DONE]
 CLOSED = {Status.DONE, Status.ANSWERED, Status.REJECTED, Status.WITHDRAWN}
 
 STATUS_HELP = {
-    Status.NEW: _("Paylaşımın Birliğe ulaştı. Birlik en kısa sürede inceleyecek."),
+    Status.NEW: _("Paylaşımın Birliğe ulaştı. Birlik en geç %(days)s gün içinde ilk yanıtı verecek."),
     Status.IN_REVIEW: _("Birlik paylaşımını inceliyor."),
     Status.FORWARDED: _("Birlik konuyu okul yönetimine iletti; oradan gelecek yanıtı bekliyor."),
     Status.DONE: _("Paylaşımın sonuçlandı."),
@@ -99,6 +103,13 @@ class SubmissionQuerySet(models.QuerySet):
         if user.is_union_member:
             return self.all()
         return self.filter(author=user)
+
+    def active(self):
+        """Gizlenmemiş paylaşımlar (panelin olağan listeleri ve sayıları)."""
+        return self.filter(hidden_at__isnull=True)
+
+    def hidden(self):
+        return self.filter(hidden_at__isnull=False)
 
     def created_today_by(self, user):
         start = timezone.make_aware(datetime.combine(timezone.localdate(), time.min))
@@ -148,6 +159,14 @@ class Submission(models.Model):
         settings.AUTH_USER_MODEL, verbose_name=_("aktaran"), null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
     )
 
+    # Uygunsuz içerik: bir Birlik üyesi paylaşımı gerekçesini yazarak gizledi.
+    # Gizlenen paylaşım işleme alınmaz; öğrenci gerekçeyi kendi sayfasında görür.
+    hidden_at = models.DateTimeField(_("gizlendi"), null=True, blank=True)
+    hidden_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, verbose_name=_("gizleyen"), null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    hidden_reason = models.CharField(_("gizleme gerekçesi"), max_length=300, blank=True)
+
     created_at = models.DateTimeField(_("gönderildi"), auto_now_add=True)
     updated_at = models.DateTimeField(_("son değişiklik"), auto_now=True)
 
@@ -178,12 +197,16 @@ class Submission(models.Model):
     # --- durum ---
 
     @property
+    def is_hidden(self):
+        return self.hidden_at is not None
+
+    @property
     def is_open(self):
-        return self.status not in CLOSED
+        return not self.is_hidden and self.status not in CLOSED
 
     @property
     def can_withdraw(self):
-        return self.status == Status.NEW
+        return self.status == Status.NEW and not self.is_hidden
 
     @property
     def kind_icon(self):
@@ -191,7 +214,10 @@ class Submission(models.Model):
 
     @property
     def status_help(self):
-        return STATUS_HELP[self.status]
+        text = STATUS_HELP[self.status]
+        if self.status == Status.NEW:
+            return text % {"days": settings.UNION_RESPONSE_TARGET_DAYS}
+        return text
 
     def progress_steps(self):
         """Aşama çubuğu: [(durum kodu, etiket, "done" | "current" | "todo"), …]"""
@@ -257,3 +283,84 @@ SYSTEM_NOTES = {
     Status.NEW: _("Paylaşımın Birliğe ulaştı."),
     Status.WITHDRAWN: _("Paylaşımını geri çektin."),
 }
+
+
+# ---------------------------------------------------------------- kısıtlama
+
+class RestrictionLength(models.TextChoices):
+    H1 = "1s", _("1 saat")
+    H8 = "8s", _("8 saat")
+    D1 = "1g", _("1 gün")
+    D3 = "3g", _("3 gün")
+    D7 = "7g", _("7 gün")
+    D15 = "15g", _("15 gün")
+    M1 = "1a", _("1 ay")
+    M2 = "2a", _("2 ay")
+
+
+RESTRICTION_DELTAS = {
+    RestrictionLength.H1: timedelta(hours=1),
+    RestrictionLength.H8: timedelta(hours=8),
+    RestrictionLength.D1: timedelta(days=1),
+    RestrictionLength.D3: timedelta(days=3),
+    RestrictionLength.D7: timedelta(days=7),
+    RestrictionLength.D15: timedelta(days=15),
+    RestrictionLength.M1: timedelta(days=30),
+    RestrictionLength.M2: timedelta(days=60),
+}
+
+
+class RestrictionQuerySet(models.QuerySet):
+    def active(self):
+        return self.filter(lifted_at__isnull=True, ends_at__gt=timezone.now())
+
+    def active_for(self, user):
+        """Öğrencinin şu an süren kısıtlaması (birden çoksa en geç biteni) ya da None."""
+        if not user.is_authenticated:
+            return None
+        return self.active().filter(user=user).order_by("-ends_at").first()
+
+
+class Restriction(models.Model):
+    """Öğrencinin belirli bir süre yeni paylaşım gönderememesi.
+
+    Siteye girmeye, paylaşımlarını ve yanıtları görmeye devam eder. Gizli bir
+    paylaşımdan verilen kısıtlamada Birlik öğrencinin kim olduğunu öğrenmez.
+    """
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name=_("öğrenci"), on_delete=models.CASCADE, related_name="restrictions")
+    submission = models.ForeignKey(
+        Submission, verbose_name=_("kaynak paylaşım"), null=True, blank=True, on_delete=models.SET_NULL, related_name="restrictions"
+    )
+    # Kaynak paylaşım gizli gönderildiyse Birlik ekranlarında öğrencinin adı gösterilmez.
+    sender_hidden = models.BooleanField(_("gönderen gizli"), default=False)
+    length = models.CharField(_("süre"), max_length=4, choices=RestrictionLength.choices)
+    reason = models.CharField(_("gerekçe"), max_length=300)
+    starts_at = models.DateTimeField(_("başlangıç"), default=timezone.now)
+    ends_at = models.DateTimeField(_("bitiş"))
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, verbose_name=_("kısıtlayan"), null=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    lifted_at = models.DateTimeField(_("erken kaldırıldı"), null=True, blank=True)
+    lifted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, verbose_name=_("kaldıran"), null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+
+    objects = RestrictionQuerySet.as_manager()
+
+    class Meta:
+        ordering = ["-starts_at"]
+        verbose_name = _("paylaşım kısıtlaması")
+        verbose_name_plural = _("paylaşım kısıtlamaları")
+
+    def __str__(self):
+        return f"{self.user} · {self.get_length_display()}"
+
+    def save(self, *args, **kwargs):
+        if not self.ends_at:
+            self.ends_at = self.starts_at + RESTRICTION_DELTAS[RestrictionLength(self.length)]
+        super().save(*args, **kwargs)
+
+    @property
+    def is_active(self):
+        return self.lifted_at is None and self.ends_at > timezone.now()

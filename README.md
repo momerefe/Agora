@@ -4,7 +4,7 @@ Koç Okulu lise öğrencileri ile Öğrenci Birliği arasındaki iletişim sites
 
 Kapsam, kararlar ve aşamalar: [PLAN.md](PLAN.md). Tasarım referansı olan tıklanabilir prototipler: [prototip/](prototip/).
 
-**Durum:** Aşama 1–5 tamamlandı: öğrenciler paylaşıyor ve izliyor; Birlik panelden yanıtlıyor, duyuru ve etkinlik yönetiyor. Sıradaki: güvenlik ve moderasyon (aşama 6).
+**Durum:** Aşama 1–6 tamamlandı: öğrenciler paylaşıyor ve izliyor; Birlik panelden yanıtlıyor, duyuru ve etkinlik yönetiyor, uygunsuz içeriği gizliyor ve gerektiğinde paylaşımı kısıtlıyor. Sıradaki: pilot deneme (aşama 7).
 
 ## Teknoloji
 
@@ -59,10 +59,20 @@ Adres: `/birlik/`. Yalnızca **Birlik üyesi** ve **Birlik yöneticisi** gruplar
 | Duyurular | Yönetici | Yayımlama, ileri tarihe planlama, sabitleme, arşivleme, düzenleme, silme, etkinliğe bağlama |
 | Etkinlikler | Yönetici | Ekleme (isteğe bağlı duyuruyla), düzenleme, erteleme, iptal; öğrenci önerisinden doğanlar işaretli |
 | Ekip | Herkes | Üyeler, rolleri, son 30 günde yazdıkları yanıt sayısı, son işlemleri |
+| Kısıtlamalar | Yönetici | Süren ve geçmiş paylaşım kısıtlamaları; erken kaldırma |
 | İşlem kaydı | Herkes | Paneldeki her işlem; işleme ve kişiye göre filtre. Değiştirilemez, silinemez |
 
 - Gizli gönderilen paylaşımlarda gönderen "Gizli gönderen" görünür. Öğrenciler yanıtları "Öğrenci Birliği" adıyla görür; panelde kimin yazdığı görünür.
-- "Uzun bekleyen" sayılan süre ayarlarda: `UNION_RESPONSE_TARGET_DAYS` (varsayılan 3; yanıt süresi sözü belirlenince güncellenecek).
+- "Uzun bekleyen" sayılan süre, öğrencilere verilen yanıt sözüyle aynıdır: `UNION_RESPONSE_TARGET_DAYS` (3 gün).
+
+## Moderasyon ve güvenlik
+
+- **Gizleme (her Birlik üyesi):** paylaşımın sayfasında "Uygunsuz içerik mi?" → gerekçe yaz → **Gizle ve bildir**. Gizlenen paylaşım olağan listelerden ve sayılardan çıkar, yalnızca "Gizlenenler" sekmesinde görünür, yanıtlanamaz. Öğrenci gerekçeyi paylaşımının sayfasında görür ve e-posta alır. **Gizlemeyi kaldır** ile geri alınır.
+- **Kısıtlama (yalnızca Birlik yöneticisi):** paylaşımın sayfasında "Göndereni kısıtla" → süre (1 saat, 8 saat, 1 gün, 3 gün, 7 gün, 15 gün, 1 ay, 2 ay) ve gerekçe. Öğrenci süre bitene kadar yeni paylaşım gönderemez; siteye girip yanıtları görmeye devam eder, gerekçeyi ve bitiş zamanını görür, e-posta alır. Süren ve geçmiş kısıtlamalar panelde **Kısıtlamalar** sayfasında; oradan erken kaldırılabilir. Birlik üyeleri kısıtlanamaz.
+  - Gizli gönderilmiş bir paylaşımdan verilen kısıtlamada Birlik öğrencinin adını görmez. Kısıtlama yalnızca verildiği paylaşımın sayfasında gösterilir; başka paylaşımlarda gösterilmez (aynı kişi olduğu anlaşılmasın diye).
+- **Kimlik açma (yalnızca site yöneticisi):** yönetim panelinde (`/yonetim/`) Paylaşımlar → gizli paylaşım → gönderen satırındaki **Kimliği aç**. En az 20 karakterlik gerekçe ve onay kutusu ister; kimlik yalnızca o sayfada gösterilir, her açılış işlem kaydına geçer. Birlik üyeleri işlem kaydında açılışı görür, gerekçeyi görmez.
+- **Yanıt sözü:** Birlik ilk yanıtı en geç 3 gün içinde verir (`UNION_RESPONSE_TARGET_DAYS`). Öğrencilere ana sayfada, paylaşım sayfasında ve aydınlatma metninde söylenir; panelde bu süreyi aşanlar "uzun bekleyen" sayılır.
+- **Yayın ayarları:** `DJANGO_DEBUG=false` olunca güvenli çerezler, HTTPS yönlendirmesi ve güvenlik başlıkları açılır. `.venv/bin/python manage.py check --deploy` yalnızca HSTS uyarısı verir; HSTS, alan adı ve HTTPS kesinleşince `DJANGO_HSTS_SECONDS` ile açılacak (`.env.example`).
 
 ## Duyurular ve takvim
 

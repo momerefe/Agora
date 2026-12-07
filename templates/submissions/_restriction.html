@@ -1,0 +1,7 @@
+{% load i18n ui %}
+{% comment %}Öğrencinin süren paylaşım kısıtlaması. Değişken: restriction{% endcomment %}
+<div class="status-banner st-restricted" role="status">
+  <span class="ic">{% icon "lock" 22 %}</span>
+  <div><b>{% blocktranslate trimmed with until=restriction.ends_at|date:"j F Y, H:i" %}{{ until }} tarihine kadar yeni paylaşım gönderemezsin{% endblocktranslate %}</b>
+  <span>{% blocktranslate trimmed with reason=restriction.reason %}Öğrenci Birliğinin gerekçesi: {{ reason }}{% endblocktranslate %} {% translate "Bu sürede paylaşımlarını ve yanıtları görmeye devam edebilirsin." %}</span></div>
+</div>

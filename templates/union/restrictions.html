@@ -1,0 +1,23 @@
+{% extends "union/_shell.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Kısıtlamalar" %} · {% translate "Birlik paneli" %}{% endblock %}
+{% block panel %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{% icon "lock" 15 %}{% translate "Kısıtlamalar" %}</p>
+    <h1>{% translate "Paylaşım kısıtlamaları" %}</h1>
+    <p class="lead">{% translate "Kısıtlanan öğrenci süre bitene kadar yeni paylaşım gönderemez; siteye girip yanıtları görmeye devam eder. Kısıtlama bir paylaşımın sayfasından verilir." %}</p>
+  </div>
+</div>
+
+<section class="card panel-card">
+  <h2 class="group-title">{% translate "Süren" %} <span class="muted">({{ active|length }})</span></h2>
+  {% if active %}<ul class="rows manage">{% for r in active %}{% include "union/_restriction_row.html" %}{% endfor %}</ul>
+  {% else %}<p class="muted pad">{% translate "Şu an süren kısıtlama yok." %}</p>{% endif %}
+</section>
+<section class="card panel-card" style="margin-top:18px">
+  <h2 class="group-title">{% translate "Geçmiş" %}</h2>
+  {% if past %}<ul class="rows manage">{% for r in past %}{% include "union/_restriction_row.html" %}{% endfor %}</ul>
+  {% else %}<p class="muted pad">{% translate "Henüz kısıtlama verilmedi." %}</p>{% endif %}
+</section>
+{% endblock %}

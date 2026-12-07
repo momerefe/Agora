@@ -20,6 +20,9 @@
         </div>
       </div>
 
+      {% if s.is_hidden %}
+      <div class="status-banner st-hidden"><span class="ic">{% icon "eye" 22 %}</span><div><b>{% translate "Gizlendi: işleme alınmıyor" %}</b><span>{{ s.hidden_at|date:"j F Y, H:i" }}{% if s.hidden_by %} · {{ s.hidden_by.full_name }}{% endif %} · {% blocktranslate trimmed with reason=s.hidden_reason %}Gerekçe: {{ reason }}{% endblocktranslate %}</span></div></div>
+      {% endif %}
       {% if s.referred_at %}
       <div class="status-banner st-guidance"><span class="ic">{% icon "shield" 22 %}</span><div><b>{% translate "Rehberlik servisine aktarıldı" %}</b><span>{{ s.referred_at|date:"j F Y, H:i" }}{% if s.referred_by %} · {{ s.referred_by.full_name }}{% endif %}</span></div></div>
       {% endif %}
@@ -101,6 +104,8 @@
       <button class="btn btn-primary" type="submit" data-label="{% translate 'Kaydediliyor…' %}">{% icon "send" 16 %}{% translate "Kaydet ve öğrenciye bildir" %}</button>
       <p class="muted" style="font-size:12.5px">{% translate "Öğrenci okul e-postasına bir bildirim alır." %}</p>
     </form>
+    {% elif s.is_hidden %}
+    <section class="card"><p class="muted">{% translate "Gizlenen paylaşım yanıtlanamaz. Yanlışlıkla gizlendiyse aşağıdan gizlemeyi kaldırabilirsin." %}</p></section>
     {% else %}
     <section class="card"><p class="muted">{% translate "Öğrenci bu paylaşımı geri çekti; artık güncellenemez." %}</p></section>
     {% endif %}
@@ -138,6 +143,52 @@
           {% csrf_token %}
           <button class="btn btn-danger" type="submit">{% icon "shield" 16 %}{% translate "Rehberlik servisine aktar" %}</button>
         </form>
+      {% endif %}
+    </section>
+
+    <section class="card moderation-card">
+      <div class="card-head" style="margin-bottom:8px"><h2>{% icon "eye" 20 %}{% translate "Uygunsuz içerik mi?" %}</h2></div>
+      {% if s.is_hidden %}
+        <p class="muted small">{% translate "Bu paylaşım gizli; listede yalnızca “Gizlenenler” sekmesinde görünür." %}</p>
+        <form method="post" action="{% url 'union:unhide' s.pk %}" data-confirm="{% translate 'Gizleme kaldırılsın mı? Paylaşım yeniden listeye döner ve öğrenciye bildirilir.' %}">
+          {% csrf_token %}
+          <button class="btn btn-ghost" type="submit">{% icon "undo" 16 %}{% translate "Gizlemeyi kaldır" %}</button>
+        </form>
+      {% else %}
+        <p class="muted small">{% translate "Kişileri hedef alan, hakaret içeren ya da konuyla ilgisi olmayan paylaşımları gizle. Öğrenci gerekçeni görür." %}</p>
+        <details class="convert"{% if hide_form.errors %} open{% endif %}>
+          <summary class="btn btn-ghost">{% icon "eye" 16 %}{% translate "Paylaşımı gizle" %}</summary>
+          <form class="form" method="post" action="{% url 'union:hide' s.pk %}" data-once>
+            {% csrf_token %}
+            {% include "partials/_field.html" with f=hide_form.reason help=hide_form.reason.help_text %}
+            <button class="btn btn-danger" type="submit">{% icon "eye" 16 %}{% translate "Gizle ve bildir" %}</button>
+          </form>
+        </details>
+      {% endif %}
+
+      {% if is_admin %}
+      <div class="mod-sep"></div>
+      <h3 class="mod-title">{% icon "lock" 16 %}{% translate "Göndereni kısıtla" %}</h3>
+      {% if restriction %}
+        <p class="restrict-on">{% blocktranslate trimmed with until=restriction.ends_at|date:"j F Y, H:i" %}Gönderen {{ until }} tarihine kadar yeni paylaşım gönderemiyor.{% endblocktranslate %}<small>{% blocktranslate trimmed with reason=restriction.reason %}Gerekçe: {{ reason }}{% endblocktranslate %}</small></p>
+        <form method="post" action="{% url 'union:unrestrict' restriction.pk %}" data-confirm="{% translate 'Kısıtlama şimdi kaldırılsın mı?' %}">
+          {% csrf_token %}<input type="hidden" name="next" value="detail">
+          <button class="btn btn-ghost" type="submit">{% icon "undo" 16 %}{% translate "Kısıtlamayı kaldır" %}</button>
+        </form>
+      {% elif can_restrict %}
+        <p class="muted small">{% if sender %}{% translate "Öğrenci bu süre boyunca yeni paylaşım gönderemez; siteye girip yanıtları görmeye devam eder." %}{% else %}{% translate "Öğrenci bu süre boyunca yeni paylaşım gönderemez. Gönderen gizli kalır; kim olduğunu öğrenmezsin." %}{% endif %}</p>
+        <details class="convert"{% if restrict_form.errors %} open{% endif %}>
+          <summary class="btn btn-ghost">{% icon "lock" 16 %}{% translate "Kısıtlama ver" %}</summary>
+          <form class="form" method="post" action="{% url 'union:restrict' s.pk %}" data-once>
+            {% csrf_token %}
+            {% include "partials/_field.html" with f=restrict_form.length %}
+            {% include "partials/_field.html" with f=restrict_form.reason help=restrict_form.reason.help_text %}
+            <button class="btn btn-danger" type="submit">{% icon "lock" 16 %}{% translate "Kısıtla ve bildir" %}</button>
+          </form>
+        </details>
+      {% else %}
+        <p class="muted small">{% translate "Birlik üyeleri kısıtlanamaz." %}</p>
+      {% endif %}
       {% endif %}
     </section>
 

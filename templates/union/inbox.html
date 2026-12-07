@@ -37,7 +37,7 @@
         <span style="min-width:0"><span class="r-title">{{ s.title }}</span><span class="r-meta">{{ s.get_kind_display }}{% if s.topic %} · {{ s.topic }}{% endif %} · {{ s.created_at|date:"j M, H:i" }}{% if s.photo %} · {% icon "photo" 13 %}{% endif %}{% if s.referred_at %} · <span class="flag">{% icon "shield" 13 %}{% translate "Rehberlik" %}</span>{% endif %}</span></span>
       </span>
       <span class="ir-who">{% if r.sender %}{{ r.sender.full_name }}<small>{{ r.sender.get_grade_display }}</small>{% else %}<span class="chip chip-lock">{% icon "lock" 12 %}{% translate "Gizli gönderen" %}</span>{% endif %}</span>
-      <span class="ir-status"><span class="chip st s-{{ s.status }}">{{ s.get_status_display }}</span></span>
+      <span class="ir-status">{% if s.is_hidden %}<span class="chip chip-hidden">{% icon "eye" 12 %}{% translate "Gizlendi" %}</span>{% else %}<span class="chip st s-{{ s.status }}">{{ s.get_status_display }}</span>{% endif %}</span>
       <span class="ir-when">{% if s.is_open %}<span class="wait{% if r.late %} late{% endif %}" title="{% if r.late %}{% blocktranslate with n=target %}{{ n }} günden uzun süredir yanıt bekliyor{% endblocktranslate %}{% endif %}">{% if r.days %}{% blocktranslate trimmed count n=r.days %}{{ n }} gün{% plural %}{{ n }} gün{% endblocktranslate %}{% else %}{% translate "Bugün" %}{% endif %}</span>{% else %}<span class="muted">—</span>{% endif %}</span>
     </a></li>
     {% endwith %}{% endfor %}

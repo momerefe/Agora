@@ -1,0 +1,13 @@
+{% load i18n %}{% autoescape off %}{% translate "Merhaba," %}
+
+{% blocktranslate trimmed with until=r.ends_at|date:"j F Y l, H:i" %}Öğrenci Birliği, hesabının yeni paylaşım göndermesini {{ until }} tarihine kadar durdurdu.{% endblocktranslate %}
+
+{% translate "Gerekçe" %}:
+{{ r.reason }}
+
+{% translate "Bu sürede siteye girebilir, paylaşımlarını ve Birliğin yanıtlarını görebilirsin. Süre bitince yeniden paylaşım gönderebilirsin." %}
+{{ url }}
+
+{% translate "Voice of Students · Lise Öğrenci Birliği" %}
+{% translate "Bu e-posta otomatik gönderildi; yanıtlamana gerek yok." %}
+{% endautoescape %}

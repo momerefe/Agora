@@ -18,7 +18,9 @@
       <div><h1>{{ kind.label }}</h1><p>{{ kind_info.desc }}</p></div>
     </div>
 
-    {% if not remaining %}
+    {% if restriction %}
+      {% include "submissions/_restriction.html" %}
+    {% elif not remaining %}
       <div class="form-errors">{% translate "Bugünkü paylaşım hakkın doldu. Yarın yeniden paylaşabilirsin." %}</div>
     {% endif %}
     {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}

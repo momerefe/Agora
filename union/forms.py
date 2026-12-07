@@ -4,7 +4,7 @@ from django import forms
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
-from submissions.models import Kind, Status
+from submissions.models import Kind, RestrictionLength, Status
 
 # Birliğin seçebileceği durumlar. "Yeni" ve "Geri çekildi" yalnızca sistem ve öğrenci içindir.
 UNION_STATUSES = [Status.IN_REVIEW, Status.FORWARDED, Status.ANSWERED, Status.DONE, Status.REJECTED]
@@ -93,6 +93,7 @@ class EventFromIdeaForm(forms.Form):
 def can_convert_to_event(submission):
     return (
         submission.kind == Kind.EVENT
+        and not submission.is_hidden
         and submission.status not in (Status.REJECTED, Status.WITHDRAWN)
         and not submission.events.exists()
     )
@@ -222,3 +223,30 @@ class EventPostponeForm(forms.Form):
             if start and end and end <= start:
                 self.add_error("ends_at", _("Bitiş, başlangıçtan sonra olmalı."))
         return data
+
+
+# ---------------------------------------------------------------- aşama 6: moderasyon
+
+class HideForm(forms.Form):
+    """Uygunsuz paylaşımı gizleme. Gerekçe öğrenciye gösterilir."""
+
+    reason = forms.CharField(
+        label=_("Gizleme gerekçesi"),
+        max_length=300,
+        widget=forms.Textarea(attrs={"rows": 3, "maxlength": 300}),
+        help_text=_("Öğrenci bu gerekçeyi paylaşımının sayfasında görür ve e-postayla haberdar olur."),
+        error_messages={"required": _("Gerekçe yazmadan gizleyemezsin.")},
+    )
+
+
+class RestrictForm(forms.Form):
+    """Göndereni bir süre yeni paylaşım göndermekten alıkoyma (yalnızca Birlik yöneticisi)."""
+
+    length = forms.ChoiceField(label=_("Süre"), choices=RestrictionLength.choices, initial=RestrictionLength.D1)
+    reason = forms.CharField(
+        label=_("Kısıtlama gerekçesi"),
+        max_length=300,
+        widget=forms.Textarea(attrs={"rows": 3, "maxlength": 300}),
+        help_text=_("Öğrenci bu gerekçeyi ve kısıtlamanın ne zaman biteceğini görür."),
+        error_messages={"required": _("Gerekçe yazmadan kısıtlayamazsın.")},
+    )

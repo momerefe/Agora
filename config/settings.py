@@ -160,7 +160,8 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024
 # Bir öğrencinin bir günde gönderebileceği paylaşım sayısı
 SUBMISSIONS_DAILY_LIMIT = 3
 
-# Birlik panelinde "uzun bekleyen" sayılan süre (gün). Yanıt süresi sözü belirlenince güncellenir.
+# Birliğin ilk yanıt sözü (gün): öğrencilere sitede söylenir; panelde bu süreyi aşanlar
+# "uzun bekleyen" sayılır. Karar: 3 gün (7 Aralık 2026).
 UNION_RESPONSE_TARGET_DAYS = 3
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
@@ -168,6 +169,11 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # Geliştirmede e-postalar gönderilmez, terminale yazılır.
 EMAIL_BACKEND = os.environ.get("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Voice of Students <noreply@localhost>")
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "localhost")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "25"))
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS")
 
 if not DEBUG:
     SESSION_COOKIE_SECURE = True
@@ -177,3 +183,4 @@ if not DEBUG:
     SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "0"))
     SECURE_CONTENT_TYPE_NOSNIFF = True
     SECURE_REFERRER_POLICY = "same-origin"
+    SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"

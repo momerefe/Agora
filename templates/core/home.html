@@ -15,9 +15,11 @@
   <div class="stats" aria-label="{% translate 'Özet' %}">
     <div class="stat"><b>{{ open_count }}</b><span>{% translate "Devam eden paylaşım" %}</span></div>
     <div class="stat"><b>{{ closed_count }}</b><span>{% translate "Sonuçlanan paylaşım" %}</span></div>
-    <div class="stat wide">{% icon "send" 26 %}<span>{% if remaining %}{% blocktranslate trimmed count n=remaining %}Bugün {{ n }} paylaşım hakkın kaldı{% plural %}Bugün {{ n }} paylaşım hakkın kaldı{% endblocktranslate %}{% else %}{% translate "Bugünkü paylaşım hakkın doldu" %}{% endif %}</span></div>
+    <div class="stat wide">{% icon "send" 26 %}<span>{% if restriction %}{% blocktranslate trimmed with until=restriction.ends_at|date:"j F, H:i" %}{{ until }} tarihine kadar paylaşım gönderemezsin{% endblocktranslate %}{% elif remaining %}{% blocktranslate trimmed count n=remaining %}Bugün {{ n }} paylaşım hakkın kaldı{% plural %}Bugün {{ n }} paylaşım hakkın kaldı{% endblocktranslate %}{% else %}{% translate "Bugünkü paylaşım hakkın doldu" %}{% endif %}</span></div>
   </div>
 </section>
+
+{% if restriction %}<div style="margin-top:22px">{% include "submissions/_restriction.html" %}</div>{% endif %}
 
 <section class="news">
   <div class="section-title"><h2>{% icon "mega" 22 %}{% translate "Duyurular" %}</h2><a class="link-arrow" href="{% url 'board:announcements' %}">{% translate "Tüm duyurular" %} {% icon "arrow-right" 16 %}</a></div>
@@ -44,7 +46,7 @@
 <div class="steps3">
   <div class="step3"><span class="n">1</span><div><b>{% translate "Paylaş" %}</b><span>{% translate "Türünü seç, birkaç satırda anlat. İstersen adın Birliğe görünmez." %}</span></div></div>
   <div class="step3"><span class="n">2</span><div><b>{% translate "İzle" %}</b><span>{% translate "Paylaşımının hangi aşamada olduğunu her an gör. Durum değişince e-posta gelir." %}</span></div></div>
-  <div class="step3"><span class="n">3</span><div><b>{% translate "Sonucu gör" %}</b><span>{% translate "Her paylaşım Birlikten bir yanıt alır; reddedilenler bile gerekçesiyle." %}</span></div></div>
+  <div class="step3"><span class="n">3</span><div><b>{% translate "Sonucu gör" %}</b><span>{% blocktranslate trimmed with days=RESPONSE_DAYS %}Birlik ilk yanıtı en geç {{ days }} gün içinde verir; reddedilenler bile gerekçesiyle.{% endblocktranslate %}</span></div></div>
 </div>
 
 <div class="grid-2" style="margin-top:34px">

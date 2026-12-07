@@ -612,3 +612,165 @@ def test_postpone_notifies_idea_author_and_rules(client, chair, member, student)
     past = _event(-3)
     r = client.get(f"/birlik/etkinlikler/{past.pk}/ertele/")
     assert r.status_code == 302  # geçmiş etkinlik ertelenemez
+
+
+# ---------- aşama 6: moderasyon ----------
+
+from datetime import timedelta  # noqa: E402
+
+from django.utils import timezone  # noqa: E402
+
+from submissions.models import Restriction  # noqa: E402
+
+
+@pytest.mark.django_db
+def test_member_hides_with_reason_and_student_sees_it(client, member, student):
+    s = make(student, title="Hakaret içeren paylaşım")
+    client.force_login(member)
+    # gerekçesiz gizlenemez
+    r = client.post(f"/birlik/paylasim/{s.pk}/gizle/", {"reason": "  "})
+    assert r.status_code == 400
+    s.refresh_from_db()
+    assert not s.is_hidden
+    r = client.post(f"/birlik/paylasim/{s.pk}/gizle/", {"reason": "Bir öğretmeni adıyla hedef alıyor."})
+    assert r.status_code == 302
+    s.refresh_from_db()
+    assert s.is_hidden and s.hidden_by == member and s.hidden_reason == "Bir öğretmeni adıyla hedef alıyor."
+    assert AuditEntry.objects.filter(action="gizle", submission=s).exists()
+    assert len(mail.outbox) == 1 and "Gizlendi" in mail.outbox[0].body and "adıyla hedef" in mail.outbox[0].body
+    # panel: olağan listelerde ve sayaçta yok, "Gizlenenler" sekmesinde var
+    assert "Hakaret içeren" not in client.get("/birlik/paylasimlar/").content.decode()
+    assert "Hakaret içeren" not in client.get("/birlik/paylasimlar/?durum=hepsi").content.decode()
+    assert "Hakaret içeren" in client.get("/birlik/paylasimlar/?durum=gizli").content.decode()
+    assert client.get("/birlik/").context["stats"]["new"] == 0
+    # gizlenen paylaşım yanıtlanamaz
+    client.post(f"/birlik/paylasim/{s.pk}/durum/", {"status": "inceleniyor", "note": "x"})
+    s.refresh_from_db()
+    assert s.status == Status.NEW
+    # öğrenci gerekçeyi görür, geri çekemez; paylaşım "sonuçlanan" tarafta
+    client.force_login(student)
+    page = client.get(f"/paylasimlarim/{s.pk}/").content.decode()
+    assert "Paylaşımın gizlendi" in page and "adıyla hedef alıyor" in page and "Paylaşımı geri çek" not in page
+    assert not s.is_open
+
+
+@pytest.mark.django_db
+def test_unhide_returns_submission(client, member, student):
+    s = make(student)
+    client.force_login(member)
+    client.post(f"/birlik/paylasim/{s.pk}/gizle/", {"reason": "Yanlışlıkla."})
+    client.post(f"/birlik/paylasim/{s.pk}/gizlemeyi-kaldir/")
+    s.refresh_from_db()
+    assert not s.is_hidden and s.hidden_reason == ""
+    assert AuditEntry.objects.filter(action="gizle_kaldir").exists()
+    assert "Kütüphane geç kapansın" in client.get("/birlik/paylasimlar/").content.decode()
+
+
+@pytest.mark.django_db
+def test_restriction_admin_only_and_blocks_posting(client, member, chair, student):
+    s = make(student)
+    client.force_login(member)
+    assert client.post(f"/birlik/paylasim/{s.pk}/kisitla/", {"length": "1g", "reason": "x"}).status_code == 404
+    assert client.get("/birlik/kisitlamalar/").status_code == 404
+    client.force_login(chair)
+    assert client.post(f"/birlik/paylasim/{s.pk}/kisitla/", {"length": "1g", "reason": ""}).status_code == 400
+    assert client.post(f"/birlik/paylasim/{s.pk}/kisitla/", {"length": "5g", "reason": "x"}).status_code == 400  # geçersiz süre
+    before = timezone.now()
+    client.post(f"/birlik/paylasim/{s.pk}/kisitla/", {"length": "1g", "reason": "Aynı şikâyeti 10 kez gönderdi."})
+    r = Restriction.objects.get()
+    assert r.user == student and r.created_by == chair and r.is_active
+    assert timedelta(hours=23, minutes=59) < r.ends_at - before < timedelta(days=1, minutes=1)
+    assert AuditEntry.objects.filter(action="kisitla", submission=s).exists()
+    assert mail.outbox[-1].to == [student.email] and "Aynı şikâyeti" in mail.outbox[-1].body
+    assert "Aynı şikâyeti" in client.get("/birlik/kisitlamalar/").content.decode()
+    # öğrenci yeni paylaşım gönderemez ama siteyi kullanır
+    client.force_login(student)
+    page = client.get("/paylas/").content.decode()
+    assert "tarihine kadar yeni paylaşım gönderemezsin" in page and "Aynı şikâyeti" in page
+    client.post("/paylas/diger/", {"title": "Yeni deneme", "body": "Metin"})
+    assert Submission.objects.filter(author=student).count() == 1
+    assert client.get(f"/paylasimlarim/{s.pk}/").status_code == 200
+    # yönetici erken kaldırır, öğrenci yeniden paylaşabilir
+    client.force_login(chair)
+    client.post(f"/birlik/kisitlamalar/{r.pk}/kaldir/")
+    r.refresh_from_db()
+    assert not r.is_active and r.lifted_by == chair
+    assert AuditEntry.objects.filter(action="kisit_kaldir").exists()
+    client.force_login(student)
+    client.post("/paylas/diger/", {"title": "Yeni deneme", "body": "Metin"})
+    assert Submission.objects.filter(author=student).count() == 2
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("length,delta", [
+    ("1s", timedelta(hours=1)), ("8s", timedelta(hours=8)), ("3g", timedelta(days=3)), ("7g", timedelta(days=7)),
+    ("15g", timedelta(days=15)), ("1a", timedelta(days=30)), ("2a", timedelta(days=60)),
+])
+def test_restriction_lengths(student, length, delta):
+    r = Restriction.objects.create(user=student, length=length, reason="x")
+    assert r.ends_at - r.starts_at == delta
+
+
+@pytest.mark.django_db
+def test_expired_restriction_does_not_block(student):
+    Restriction.objects.create(user=student, length="1s", reason="x", starts_at=timezone.now() - timedelta(hours=2))
+    assert Restriction.objects.active_for(student) is None
+
+
+@pytest.mark.django_db
+def test_restricting_anonymous_sender_keeps_identity_hidden(client, chair, student):
+    named = make(student, title="Adlı paylaşım")
+    anon = make(student, title="Gizli paylaşım", is_anonymous=True)
+    client.force_login(chair)
+    client.post(f"/birlik/paylasim/{anon.pk}/kisitla/", {"length": "1g", "reason": "Kural ihlali."})
+    page = client.get("/birlik/kisitlamalar/").content.decode()
+    assert "Gizli gönderen" in page and "Deniz" not in page
+    # başka bir paylaşımda (adlı) bu kısıtlama gösterilmez: aynı kişi olduğu anlaşılmasın
+    assert "yeni paylaşım gönderemiyor" not in client.get(f"/birlik/paylasim/{named.pk}/").content.decode()
+    assert "yeni paylaşım gönderemiyor" in client.get(f"/birlik/paylasim/{anon.pk}/").content.decode()
+    assert "Deniz" not in AuditEntry.objects.get(action="kisitla").detail
+
+
+@pytest.mark.django_db
+def test_union_members_cannot_be_restricted(client, chair, member):
+    s = make(member)
+    client.force_login(chair)
+    client.post(f"/birlik/paylasim/{s.pk}/kisitla/", {"length": "1g", "reason": "x"})
+    assert not Restriction.objects.exists()
+
+
+@pytest.mark.django_db
+def test_identity_reveal_only_superuser_with_reason(client, chair, student):
+    anon = make(student, title="Gizli paylaşım", is_anonymous=True)
+    url = f"/yonetim/submissions/submission/{anon.pk}/kimlik/"
+    staff = User.objects.create_user("staff@example.com", PW, full_name="Personel", is_staff=True)
+    client.force_login(staff)
+    assert client.get(url).status_code == 403
+    admin = User.objects.create_superuser("admin@example.com", PW, full_name="Site Yöneticisi")
+    client.force_login(admin)
+    change = client.get(f"/yonetim/submissions/submission/{anon.pk}/change/").content.decode()
+    assert "Kimliği aç" in change and "deniz@" not in change
+    r = client.post(url, {"reason": "kısa", "confirm": "on"})
+    assert "deniz@" not in r.content.decode() and not AuditEntry.objects.filter(action="kimlik").exists()
+    r = client.post(url, {"reason": "Kendine zarar verme riski içeren bir paylaşım; rehberlik istedi."})
+    assert "deniz@" not in r.content.decode()  # onay kutusu işaretlenmedi
+    r = client.post(url, {"reason": "Kendine zarar verme riski içeren bir paylaşım; rehberlik istedi.", "confirm": "on"})
+    html = r.content.decode()
+    assert "Deniz Yılmaz" in html and "deniz@stu.koc.k12.tr" in html
+    entry = AuditEntry.objects.get(action="kimlik")
+    assert entry.actor == admin and entry.submission == anon and "rehberlik" in entry.detail
+    # Birlik panelinde kayıt görünür ama gerekçesi görünmez
+    client.force_login(chair)
+    audit = client.get("/birlik/islem-kaydi/").content.decode()
+    assert "Gizli gönderenin kimliğini açtı" in audit and "Kendine zarar" not in audit
+    # adlı paylaşımda kimlik açma sayfası yok
+    client.force_login(admin)
+    assert client.get(f"/yonetim/submissions/submission/{make(student).pk}/kimlik/").status_code == 404
+
+
+@pytest.mark.django_db
+def test_response_promise_shown_to_students(client, student):
+    client.force_login(student)
+    assert "en geç 3 gün içinde" in client.get("/").content.decode()
+    s = make(student)
+    assert "en geç 3 gün içinde ilk yanıtı" in client.get(f"/paylasimlarim/{s.pk}/").content.decode()

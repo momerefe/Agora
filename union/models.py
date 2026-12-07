@@ -7,8 +7,11 @@ class AuditEntry(models.Model):
     """Birlik panelinde yapılan her işlemin kaydı: kim, ne zaman, neyi yaptı.
 
     Öğrenciler bu kaydı görmez. Birlik üyeleri bir paylaşımın kendi kaydını
-    panelde, site yöneticisi tümünü yönetim panelinde görür.
+    panelde, site yöneticisi tümünü yönetim panelinde görür. Kimlik açma
+    kayıtlarının gerekçesi panelde gösterilmez (yalnızca site yöneticisi görür).
     """
+
+    PRIVATE_DETAIL = {"kimlik"}
 
     class Action(models.TextChoices):
         STATUS = "durum", _("Durum değiştirdi")
@@ -22,6 +25,11 @@ class AuditEntry(models.Model):
         EVENT_UPDATE = "etk_duzen", _("Etkinliği düzenledi")
         EVENT_DELETE = "etk_sil", _("Etkinliği sildi")
         EVENT_POSTPONE = "etk_ertele", _("Etkinliği erteledi")
+        HIDE = "gizle", _("Paylaşımı gizledi")
+        UNHIDE = "gizle_kaldir", _("Gizlemeyi kaldırdı")
+        RESTRICT = "kisitla", _("Göndereni kısıtladı")
+        UNRESTRICT = "kisit_kaldir", _("Kısıtlamayı kaldırdı")
+        REVEAL = "kimlik", _("Gizli gönderenin kimliğini açtı")
 
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name=_("yapan"), null=True, on_delete=models.SET_NULL, related_name="+")
     action = models.CharField(_("işlem"), max_length=12, choices=Action.choices)
@@ -38,6 +46,11 @@ class AuditEntry(models.Model):
 
     def __str__(self):
         return f"{self.created_at:%Y-%m-%d %H:%M} · {self.get_action_display()}"
+
+    @property
+    def panel_detail(self):
+        """Birlik panelinde gösterilecek ayrıntı."""
+        return "" if self.action in self.PRIVATE_DETAIL else self.detail
 
 
 def log(actor, action, submission=None, detail=""):

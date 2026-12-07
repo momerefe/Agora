@@ -19,10 +19,17 @@
       </div>
     </div>
 
+    {% if s.is_hidden %}
+    <div class="status-banner st-hidden">
+      <span class="ic">{% icon "eye" 22 %}</span>
+      <div><b>{% translate "Paylaşımın gizlendi" %}</b><span>{% blocktranslate trimmed with reason=s.hidden_reason %}Öğrenci Birliği bu paylaşımı işleme almayacak. Gerekçe: {{ reason }}{% endblocktranslate %}</span></div>
+    </div>
+    {% else %}
     <div class="status-banner st-{{ s.status }}">
       <span class="ic">{% if s.status == "tamamlandi" %}{% icon "check" 22 %}{% elif s.status == "reddedildi" %}{% icon "alert" 22 %}{% elif s.status == "geri_cekildi" %}{% icon "undo" 22 %}{% else %}{% icon "clock" 22 %}{% endif %}</span>
       <div><b>{{ s.get_status_display }}</b><span>{{ s.status_help }}</span></div>
     </div>
+    {% endif %}
 
     {% for e in events %}
     <a class="linked" href="{% url 'board:event' e.pk %}">{% icon "star" 18 %}<span><b>{% blocktranslate trimmed with title=e.title %}Takvime alındı: {{ title }}{% endblocktranslate %}</b><small>{{ e.starts_at|date:"l, j F · H:i" }} · {{ e.location }}</small></span>{% icon "arrow-right" 16 %}</a>
