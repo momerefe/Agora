@@ -110,7 +110,16 @@ E-postadaki bağlantılar `SITE_URL` ayarından üretilir (`.env.example`).
   - **Erteleme** (Etkinlikler → Ertele): yeni tarih belliyse etkinlik o tarihe taşınır ve takvimde "Ertelendi" etiketiyle görünür. Belli değilse takvimden çekilir ve Takvim sayfasında "Ertelenen, tarihi belli olmayanlar" bölümünde durur; tarih belli olunca **Yeni tarih belirle** ile girilir. Her adımda öğrencilere duyuru yayımlanabilir, eski duyurular arşive alınır.
   - İptal ve erteleme duyuruları ayrı bir türdür: kartta renkli etiket ("İptal edildi", "Ertelendi", "Yeni tarih belli"), etkinlik adı ve alt alta kısa satırlar (Yeni tarih, Eski tarih, Yer, Neden) görünür.
   - Etkinlik bir öğrenci önerisinden doğduysa iptal ve ertelemede öneren öğrencinin paylaşımına not düşer ve kendisine Türkçe e-posta gider.
+  - **Özel duyuru:** duyuru formunda "Kimler görsün?" → **Belirli öğrenciler**. Öğrenciler ad ya da okul e-postasıyla aranıp eklenir; e-posta listesi (virgülle ya da alt alta) yapıştırılınca bulunanların hepsi eklenir, bulunamayanlar yazılır. Yalnızca okul e-postalı, etkin hesaplar seçilebilir.
+    - Duyuruyu yalnızca alıcıları görür ("Sana özel" etiketiyle); diğer öğrenciler, Birlik üyeleri dahil, öğrenci sayfalarında görmez. Panelin duyuru listesinde "Özel · N öğrenci" ve e-posta durumu görünür.
+    - "E-postayla da bildir" işaretliyse her alıcıya ayrı Türkçe e-posta gider (alıcılar birbirini görmez). Duyuru düzenlenip yeni öğrenci eklenirse yalnızca yeni eklenene gider.
+    - İleri tarihe planlanan özel duyurunun e-postası yayın anında gider; bunun için yayında şu komut birkaç dakikada bir çalışmalı (e-posta sunucusu bir an yanıt vermezse yeniden de dener):
+
+      ```
+      */10 * * * * cd /yol/VoiceofStudents && .venv/bin/python manage.py duyuru_bildir
+      ```
 - Denemek için örnek içerik: `.venv/bin/python manage.py ornek_pano` (başlıkları `[örnek]` ile başlar). Silmek için: `… ornek_pano --sil`.
+- Paylaşım akışı için örnek hesaplar ve paylaşımlar (bir özel duyuru dahil): `.venv/bin/python manage.py ornek_paylasim`. Hesapların hepsi `ornek.` ile başlar, şifreleri `Ornek-Deneme-2026`. Silmek için: `… ornek_paylasim --sil`.
 
 ## Tema
 

@@ -1,0 +1,1 @@
+{% load i18n %}{% blocktranslate trimmed with title=a.title %}Sana özel duyuru: {{ title }}{% endblocktranslate %}

@@ -97,6 +97,120 @@
     });
   });
 
+  // Duyuru formu: "Belirli öğrenciler" seçilince öğrenci seçici açılır
+  document.querySelectorAll('[data-audience]').forEach(function (box) {
+    var picker = box.querySelector('[data-picker]');
+    if (!picker) return;
+    var chips = picker.querySelector('[data-chips]');
+    var q = picker.querySelector('[data-q]');
+    var list = picker.querySelector('[data-results]');
+    var count = picker.querySelector('[data-count]');
+    var msg = picker.querySelector('[data-msg]');
+    var timer = null, results = [], active = -1, seq = 0;
+
+    function sync() {
+      var private_ = box.querySelector('input[name=audience]:checked');
+      picker.hidden = !(private_ && private_.value === 'ozel');
+      count.textContent = chips.children.length;
+    }
+    box.querySelectorAll('input[name=audience]').forEach(function (r) { r.addEventListener('change', sync); });
+
+    function has(id) { return !!chips.querySelector('input[value="' + id + '"]'); }
+    function say(text) { msg.textContent = text || ''; msg.hidden = !text; }
+
+    function add(u) {
+      if (has(u.id)) return false;
+      var li = document.createElement('li');
+      li.className = 'pchip';
+      var input = document.createElement('input');
+      input.type = 'hidden'; input.name = 'recipients'; input.value = u.id;
+      var name = document.createElement('span'); name.textContent = u.name;
+      li.appendChild(input); li.appendChild(name);
+      if (u.grade) { var g = document.createElement('small'); g.textContent = u.grade; li.appendChild(g); }
+      var x = document.createElement('button');
+      x.type = 'button'; x.setAttribute('data-remove', ''); x.setAttribute('aria-label', picker.dataset.removeLabel || '×'); x.textContent = '×';
+      li.appendChild(x);
+      chips.appendChild(li);
+      sync();
+      return true;
+    }
+    chips.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-remove]');
+      if (b) { b.closest('li').remove(); sync(); q.focus(); }
+    });
+
+    function close() { list.hidden = true; list.innerHTML = ''; results = []; active = -1; q.removeAttribute('aria-activedescendant'); }
+    function render() {
+      list.innerHTML = '';
+      results.forEach(function (u, i) {
+        var li = document.createElement('li');
+        li.id = 'pr-' + u.id; li.setAttribute('role', 'option');
+        li.className = (i === active ? 'on ' : '') + (has(u.id) ? 'taken' : '');
+        var b = document.createElement('b'); b.textContent = u.name;
+        var sm = document.createElement('small'); sm.textContent = (u.grade ? u.grade + ' · ' : '') + u.email;
+        li.appendChild(b); li.appendChild(sm);
+        li.addEventListener('mousedown', function (e) { e.preventDefault(); pick(u); });
+        list.appendChild(li);
+      });
+      list.hidden = !results.length;
+      if (active >= 0 && results[active]) q.setAttribute('aria-activedescendant', 'pr-' + results[active].id);
+    }
+    function pick(u) { add(u); q.value = ''; close(); say(''); q.focus(); }
+
+    function isList(text) {
+      var parts = text.split(/[\s,;]+/).filter(Boolean);
+      return parts.length > 1 && parts.every(function (t) { return t.indexOf('@') > 0; });
+    }
+    function search(text, bulk) {
+      var my = ++seq;
+      fetch(picker.dataset.url + '?q=' + encodeURIComponent(text), { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (my !== seq) return;
+          if (bulk) {
+            var found = data.results.map(function (u) { return u.email; });
+            var added = data.results.filter(add).length;
+            var missing = text.split(/[\s,;]+/).filter(Boolean).map(function (t) { return t.toLowerCase().replace(/[<>]/g, ''); })
+              .filter(function (t) { return found.indexOf(t) < 0; });
+            q.value = ''; close();
+            say(added + ' ' + (picker.dataset.addedLabel || 'eklendi') + (missing.length ? ' · ' + (picker.dataset.missingLabel || 'bulunamadı') + ': ' + missing.join(', ') : ''));
+          } else {
+            results = data.results; active = results.length ? 0 : -1; render();
+            if (!results.length && text.length >= 2) say(picker.dataset.noneLabel || '');
+            else say('');
+          }
+        });
+    }
+    q.addEventListener('input', function () {
+      clearTimeout(timer);
+      var text = q.value.trim();
+      if (isList(text)) { close(); return; }
+      if (text.length < 2) { close(); say(''); return; }
+      timer = setTimeout(function () { search(text, false); }, 200);
+    });
+    // Yapıştırılan metni panodan oku: tek satırlık kutu alt satırları siler, e-postalar birleşirdi
+    q.addEventListener('paste', function (e) {
+      var clip = e.clipboardData || window.clipboardData;
+      var text = clip ? clip.getData('text').trim() : '';
+      if (isList(text)) { e.preventDefault(); search(text, true); }
+    });
+    q.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' && results.length) { e.preventDefault(); active = (active + 1) % results.length; render(); }
+      else if (e.key === 'ArrowUp' && results.length) { e.preventDefault(); active = (active - 1 + results.length) % results.length; render(); }
+      else if (e.key === 'Escape') { close(); }
+      else if (e.key === 'Enter') {
+        e.preventDefault();  // formu göndermesin
+        var t = q.value.trim();
+        if (isList(t)) search(t, true);
+        else if (active >= 0 && results[active]) pick(results[active]);
+      } else if (e.key === 'Backspace' && !q.value && chips.lastElementChild) {
+        chips.lastElementChild.remove(); sync();
+      }
+    });
+    q.addEventListener('blur', function () { setTimeout(close, 100); });
+    sync();
+  });
+
   // Onay isteyen düğmeler (ör. geri çekme)
   document.querySelectorAll('form[data-confirm]').forEach(function (form) {
     form.addEventListener('submit', function (e) {

@@ -25,6 +25,7 @@ urlpatterns = [
     path("duyurular/", views.announcements, name="announcements"),
     path("duyurular/yeni/", views.announcement_edit, name="announcement_new"),
     path("duyurular/<int:pk>/", views.announcement_edit, name="announcement_edit"),
+    path("duyurular/ogrenci-ara/", views.student_search, name="student_search"),
     path("duyurular/<int:pk>/<str:action>/", views.announcement_action, name="announcement_action"),
     path("etkinlikler/", views.events, name="events"),
     path("etkinlikler/yeni/", views.event_edit, name="event_new"),

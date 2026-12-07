@@ -1,10 +1,11 @@
 {% load i18n ui %}
 {% comment %}Duyuru kartı. Değişkenler: a (Announcement), compact (bool), hide_event (bool: etkinlik sayfasının kendisindeyiz){% endcomment %}
-<article class="ann{% if a.is_pinned and not a.is_archived %} pinned{% endif %}{% if compact %} compact{% endif %}{% if a.is_notice %} ev-notice k-{{ a.kind }}{% endif %}" id="duyuru-{{ a.pk }}">
+<article class="ann{% if a.is_pinned and not a.is_archived %} pinned{% endif %}{% if a.is_private %} private{% endif %}{% if compact %} compact{% endif %}{% if a.is_notice %} ev-notice k-{{ a.kind }}{% endif %}" id="duyuru-{{ a.pk }}">
   <div class="ann-meta">
     {% if a.is_notice %}
       <span class="chip ann-kind">{% if a.kind == "iptal" %}{% icon "alert" 12 %}{% elif a.kind == "ertelendi" %}{% icon "clock" 12 %}{% else %}{% icon "check" 12 %}{% endif %}{{ a.get_kind_display }}</span>
     {% else %}
+      {% if a.is_private %}<span class="chip chip-private">{% icon "lock" 12 %}{% translate "Sana özel" %}</span>{% endif %}
       {% if a.is_pinned and not a.is_archived %}<span class="pin">{% icon "pin" 13 %}{% translate "Sabitlendi" %}</span>{% endif %}
       {% if a.is_new and not a.is_archived %}<span class="chip s-yeni">{% translate "Yeni" %}</span>{% endif %}
     {% endif %}

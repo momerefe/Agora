@@ -934,3 +934,157 @@ def test_reminder_command(client, member, chair, student, settings):
     mail.outbox.clear()
     call_command("hatirlat")
     assert mail.outbox == []
+
+
+def test_sample_data_command_adds_and_removes_only_its_own(student):
+    call_command("ornek_paylasim")
+    call_command("ornek_paylasim")  # ikinci kez çalışınca çoğalmaz
+    sample = Submission.objects.filter(author__email__startswith="ornek.")
+    assert sample.count() == 10
+    assert sample.filter(feedback=Feedback.NO).count() == 1
+    assert sample.awaiting_union().count() == 2
+    assert InternalNote.objects.filter(submission__in=sample).count() == 3
+    deniz = get_user_model().objects.get(email="ornek.deniz@stu.koc.k12.tr")
+    assert sorted(s.title for s in Submission.objects.unread_by_student(deniz)) == [
+        "Kulüp odası anahtarı", "Kütüphanede ısıtma çalışmıyor",
+    ]
+    from board.models import Announcement
+    assert Announcement.objects.for_user(deniz).filter(is_private=True).count() == 1
+    call_command("ornek_paylasim", "--sil")
+    assert not Announcement.objects.filter(is_private=True).exists()
+    assert not get_user_model().objects.filter(email__startswith="ornek.").exists()
+    assert not Submission.objects.filter(author__email__startswith="ornek.").exists()
+    assert get_user_model().objects.filter(pk=student.pk).exists()
+
+
+# ---------- özel duyurular ----------
+
+from board.models import Announcement, AnnouncementRecipient  # noqa: E402
+
+
+def _ann_post(client, recipients, **extra):
+    data = {
+        "title": "Voleybol turnuvası takımları", "body": "Takım kaptanları cuma 12.30'da spor salonunda toplanıyor.",
+        "publish_at": timezone.localtime().strftime("%Y-%m-%dT%H:%M"), "audience": "ozel",
+        "recipients": [u.pk for u in recipients], "notify_by_email": "on",
+    }
+    data.update(extra)
+    return client.post("/birlik/duyurular/yeni/", data)
+
+
+@pytest.mark.django_db
+def test_private_announcement_only_recipients_see_it(client, chair, member, student):
+    other = user("mert@stu.koc.k12.tr", "Mert Şahin", grade="12")
+    client.force_login(chair)
+    assert _ann_post(client, [student]).status_code == 302
+    a = Announcement.objects.get()
+    assert a.is_private and list(a.recipients.all()) == [student]
+
+    # Alıcı: ana sayfada ve duyurularda "Sana özel" etiketiyle görür
+    client.force_login(student)
+    for url in ["/", "/duyurular/"]:
+        html = client.get(url).content.decode()
+        assert "Voleybol turnuvası takımları" in html and "Sana özel" in html
+    # Başkası (Birlik üyesi dahil) öğrenci sayfalarında görmez; panelin genel bakışında da çıkmaz
+    for viewer in (other, member):
+        client.force_login(viewer)
+        for url in ["/", "/duyurular/"]:
+            assert "Voleybol turnuvası" not in client.get(url).content.decode()
+    # Genel bakıştaki "Yayındaki duyurular" yalnızca herkese açık olanları listeler
+    # (işlem kaydında başlık ve alıcı sayısı görünür, alıcıların adları görünmez)
+    html = client.get("/birlik/").content.decode()
+    assert "<b>Voleybol turnuvası takımları</b>" not in html and "Deniz Yılmaz" not in html
+    # Yönetici panelde alıcı sayısıyla görür
+    client.force_login(chair)
+    html = client.get("/birlik/duyurular/").content.decode()
+    assert "Özel · 1 öğrenci" in html and "E-posta gönderildi" in html
+
+
+@pytest.mark.django_db
+def test_private_announcement_email_each_recipient_separately(client, chair, student):
+    other = user("mert@stu.koc.k12.tr", "Mert Şahin", grade="12")
+    client.force_login(chair)
+    _ann_post(client, [student, other])
+    assert len(mail.outbox) == 2
+    assert sorted(m.to[0] for m in mail.outbox) == ["deniz@stu.koc.k12.tr", "mert@stu.koc.k12.tr"]
+    m = mail.outbox[0]
+    assert "Sana özel duyuru: Voleybol turnuvası takımları" in m.subject
+    assert "spor salonunda" in m.body and "/duyurular/#duyuru-" in m.body
+    assert "mert@" not in m.body and "deniz@" not in m.body  # alıcılar birbirini görmez
+    assert AuditEntry.objects.filter(action=AuditEntry.Action.ANN_CREATE, detail__contains="özel: 2 öğrenci").exists()
+
+    # Düzenleyince eskilere yeniden gitmez; yeni eklenen alıcıya gider, çıkarılan görmez olur
+    third = user("zeynep@stu.koc.k12.tr", "Zeynep Aydın", grade="hazirlik")
+    a = Announcement.objects.get()
+    mail.outbox.clear()
+    client.post(f"/birlik/duyurular/{a.pk}/", {
+        "title": a.title, "body": a.body, "publish_at": timezone.localtime(a.publish_at).strftime("%Y-%m-%dT%H:%M"),
+        "audience": "ozel", "recipients": [student.pk, third.pk], "notify_by_email": "on",
+    })
+    assert [m.to[0] for m in mail.outbox] == ["zeynep@stu.koc.k12.tr"]
+    assert set(a.recipients.all()) == {student, third}
+    assert AnnouncementRecipient.objects.get(announcement=a, user=student).emailed_at is not None
+
+
+@pytest.mark.django_db
+def test_private_announcement_without_email_and_validation(client, chair, student):
+    client.force_login(chair)
+    r = _ann_post(client, [])
+    assert r.status_code == 200 and "En az bir öğrenci seç." in r.content.decode()
+    assert not Announcement.objects.exists()
+    _ann_post(client, [student], notify_by_email="")
+    assert Announcement.objects.get().is_private and not mail.outbox
+
+
+@pytest.mark.django_db
+def test_scheduled_private_announcement_emails_when_published(client, chair, student):
+    client.force_login(chair)
+    later = timezone.localtime() + timedelta(hours=2)
+    _ann_post(client, [student], publish_at=later.strftime("%Y-%m-%dT%H:%M"))
+    assert not mail.outbox
+    a = Announcement.objects.get()
+    client.force_login(student)
+    assert "Voleybol" not in client.get("/duyurular/").content.decode()  # henüz yayında değil
+    call_command("duyuru_bildir")
+    assert not mail.outbox
+    Announcement.objects.filter(pk=a.pk).update(publish_at=timezone.now() - timedelta(minutes=1))
+    call_command("duyuru_bildir")
+    call_command("duyuru_bildir")  # ikinci kez göndermez
+    assert [m.to[0] for m in mail.outbox] == ["deniz@stu.koc.k12.tr"]
+
+
+@pytest.mark.django_db
+def test_switching_to_everyone_drops_recipients(client, chair, student, member):
+    client.force_login(chair)
+    _ann_post(client, [student])
+    a = Announcement.objects.get()
+    client.post(f"/birlik/duyurular/{a.pk}/", {
+        "title": a.title, "body": a.body, "publish_at": timezone.localtime(a.publish_at).strftime("%Y-%m-%dT%H:%M"),
+        "audience": "herkes", "recipients": [student.pk],
+    })
+    a.refresh_from_db()
+    assert not a.is_private and not a.recipients.exists()
+    client.force_login(member)
+    assert "Voleybol turnuvası" in client.get("/duyurular/").content.decode()
+
+
+@pytest.mark.django_db
+def test_student_search_is_admin_only_and_school_accounts_only(client, chair, member, student):
+    User.objects.create_user("veli@gmail.com", PW, full_name="Deniz Veli")
+    gone = user("deniz.eski@stu.koc.k12.tr", "Deniz Eski")
+    gone.is_active = False
+    gone.save()
+    client.force_login(member)
+    assert client.get("/birlik/duyurular/ogrenci-ara/?q=deniz").status_code == 404
+    client.force_login(chair)
+    res = client.get("/birlik/duyurular/ogrenci-ara/?q=deniz").json()["results"]
+    assert [r["email"] for r in res] == ["deniz@stu.koc.k12.tr"]
+    assert res[0]["grade"] == "10. sınıf"
+    assert client.get("/birlik/duyurular/ogrenci-ara/?q=d").json()["results"] == []
+    pasted = "deniz@stu.koc.k12.tr, ece@stu.koc.k12.tr\nyok@stu.koc.k12.tr"
+    res = client.get("/birlik/duyurular/ogrenci-ara/", {"q": pasted}).json()["results"]
+    assert sorted(r["email"] for r in res) == ["deniz@stu.koc.k12.tr", "ece@stu.koc.k12.tr"]
+    # Okul dışı hesap alıcı yapılamaz
+    outsider = User.objects.get(email="veli@gmail.com")
+    r = _ann_post(client, [outsider])
+    assert r.status_code == 200 and not Announcement.objects.exists()

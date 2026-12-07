@@ -857,3 +857,40 @@ a.chip{text-decoration:none}
 .grade-check span{font-size:14px;color:var(--ink-2)}
 a.who{text-decoration:none;color:inherit;border-radius:10px}
 a.who:hover strong{color:var(--blue-600)}
+
+/* ---------- Özel duyuru: öğrenci seçici ---------- */
+.audience{border:none;margin:0;padding:0;display:grid;gap:10px}
+.audience legend{font-weight:700;font-size:14px;margin-bottom:8px;padding:0}
+.aud-options{grid-template-columns:1fr 1fr}
+@media (max-width:640px){.aud-options{grid-template-columns:1fr}}
+.aud-options b{display:flex;align-items:center;gap:6px}
+.picker{position:relative;display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.picker[hidden]{display:none}
+.picker>label{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
+.picker p.small{margin:0}
+.picker-count{font-weight:500;color:var(--muted);font-size:13px}
+.picker-count b{color:var(--ink)}
+.picker-box{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-height:48px}
+.picker-box:focus-within{border-color:var(--blue-400);box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+.picker.bad .picker-box{border-color:#e0584a}
+.picker-chips{display:contents;list-style:none;margin:0;padding:0}
+.pchip{display:inline-flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;border-radius:999px;background:var(--blue-50);color:var(--blue-700);font-size:13px;font-weight:600;max-width:100%}
+.pchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pchip small{color:var(--muted);font-weight:500}
+.pchip button{border:0;background:transparent;color:inherit;width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1}
+.pchip button:hover{background:rgba(37,99,235,.15)}
+.form .picker-box input{flex:1;min-width:180px;width:auto;border:0;outline:0;background:transparent;padding:6px 4px;font:inherit;font-size:15px;color:var(--ink);box-shadow:none;-webkit-appearance:none;appearance:none}
+.form .picker-box input:focus{box-shadow:none;border:0}
+.picker-box input::-webkit-search-cancel-button{display:none}
+.picker-field{position:relative}
+.picker-results{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;list-style:none;margin:0;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px rgba(15,23,42,.14);max-height:280px;overflow:auto}
+.picker-results li{display:grid;padding:8px 10px;border-radius:8px;cursor:pointer}
+.picker-results li small{color:var(--muted);font-size:12px}
+.picker-results li.on,.picker-results li:hover{background:var(--blue-50)}
+.picker-results li.taken b::after{content:" ✓";color:var(--blue-600)}
+.chip-private{background:#efe9ff;color:#5b3cc4}
+.ann.private{border-color:#d9cdfd}
+[data-theme="dark"] .pchip{background:rgba(59,130,246,.18);color:#cfe0ff}
+[data-theme="dark"] .picker-results li.on,[data-theme="dark"] .picker-results li:hover{background:rgba(59,130,246,.16)}
+[data-theme="dark"] .chip-private{background:rgba(139,92,246,.2);color:#d6c8ff}
+[data-theme="dark"] .ann.private{border-color:rgba(139,92,246,.35)}

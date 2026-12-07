@@ -1,6 +1,8 @@
 from datetime import datetime, timedelta
 
 from django import forms
+from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -110,10 +112,30 @@ def _dt_widget():
     return forms.DateTimeInput(attrs={"type": "datetime-local"}, format=DT_FORMAT)
 
 
+def students():
+    """Özel duyurunun gönderilebileceği hesaplar: okul e-postalı, etkin hesaplar."""
+    return get_user_model().objects.filter(
+        is_active=True, email__iendswith="@" + settings.SCHOOL_EMAIL_DOMAIN
+    ).order_by("full_name")
+
+
 class AnnouncementForm(forms.ModelForm):
+    EVERYONE, SELECTED = "herkes", "ozel"
+
+    audience = forms.ChoiceField(
+        label=_("Kimler görsün?"),
+        choices=[(EVERYONE, _("Tüm öğrenciler")), (SELECTED, _("Belirli öğrenciler"))],
+        initial=EVERYONE,
+        required=False,  # boş gelirse herkese açık sayılır
+        widget=forms.RadioSelect,
+    )
+    recipients = forms.ModelMultipleChoiceField(
+        label=_("Öğrenciler"), queryset=students(), required=False, widget=forms.MultipleHiddenInput
+    )
+
     class Meta:
         model = Announcement
-        fields = ["title", "body", "publish_at", "event", "is_pinned", "is_archived"]
+        fields = ["title", "body", "publish_at", "event", "is_pinned", "is_archived", "notify_by_email"]
         labels = {
             "title": _("Başlık"),
             "body": _("Metin"),
@@ -133,9 +155,49 @@ class AnnouncementForm(forms.ModelForm):
         self.fields["event"].empty_label = _("Yok")
         self.fields["event"].required = False
         self.fields["title"].widget.attrs.update(maxlength=120)
+        self.fields["recipients"].queryset = students()
+        if self.instance.pk and self.instance.is_private:
+            self.initial["audience"] = self.SELECTED
+            self.initial["recipients"] = list(self.instance.recipients.values_list("pk", flat=True))
         if not self.instance.pk:
             self.fields.pop("is_archived")
             self.initial.setdefault("publish_at", timezone.localtime().replace(second=0, microsecond=0))
+
+    @property
+    def is_private(self):
+        return (self["audience"].value() or self.EVERYONE) == self.SELECTED
+
+    @property
+    def selected_students(self):
+        """Seçili öğrenciler (form yeniden gösterilirken çipleri çizmek için)."""
+        ids = self["recipients"].value() or []
+        return list(students().filter(pk__in=[i for i in ids if str(i).isdigit()]))
+
+    def clean(self):
+        data = super().clean()
+        data["audience"] = data.get("audience") or self.EVERYONE
+        if data["audience"] == self.SELECTED and not data.get("recipients"):
+            self.add_error("recipients", _("En az bir öğrenci seç."))
+        return data
+
+    def save(self, commit=True):
+        a = super().save(commit=False)
+        a.is_private = self.cleaned_data["audience"] == self.SELECTED
+        if commit:
+            a.save()
+            self.save_recipients(a)
+        return a
+
+    def save_recipients(self, a):
+        """Alıcıları eşitler; önceden e-posta almış alıcıların kaydı korunur."""
+        from board.models import AnnouncementRecipient
+
+        wanted = {u.pk for u in self.cleaned_data["recipients"]} if a.is_private else set()
+        AnnouncementRecipient.objects.filter(announcement=a).exclude(user_id__in=wanted).delete()
+        have = set(AnnouncementRecipient.objects.filter(announcement=a).values_list("user_id", flat=True))
+        AnnouncementRecipient.objects.bulk_create(
+            [AnnouncementRecipient(announcement=a, user_id=pk) for pk in wanted - have]
+        )
 
 
 class EventForm(forms.ModelForm):

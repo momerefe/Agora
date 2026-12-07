@@ -4,6 +4,7 @@ from datetime import timedelta
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -94,6 +95,16 @@ class AnnouncementQuerySet(models.QuerySet):
     def archived(self):
         return self.published().filter(is_archived=True).order_by("-publish_at")
 
+    def public(self):
+        return self.filter(is_private=False)
+
+    def for_user(self, user):
+        """Herkese açık duyurular + kullanıcıya özel olanlar. Özel duyuruyu yalnızca alıcıları görür."""
+        if not user.is_authenticated:
+            return self.public()
+        mine = AnnouncementRecipient.objects.filter(user=user).values("announcement")
+        return self.filter(Q(is_private=False) | Q(pk__in=mine))
+
 
 class Announcement(models.Model):
     class Kind(models.TextChoices):
@@ -117,6 +128,13 @@ class Announcement(models.Model):
     event = models.ForeignKey(
         Event, verbose_name=_("bağlı etkinlik"), null=True, blank=True, on_delete=models.SET_NULL, related_name="announcements"
     )
+    # Özel duyuru: yalnızca seçilen öğrenciler görür (Birlik paneli hepsini görür).
+    is_private = models.BooleanField(_("özel duyuru"), default=False)
+    recipients = models.ManyToManyField(
+        settings.AUTH_USER_MODEL, through="AnnouncementRecipient", blank=True,
+        verbose_name=_("alıcılar"), related_name="private_announcements",
+    )
+    notify_by_email = models.BooleanField(_("e-postayla da bildir"), default=True)
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+", editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -162,3 +180,19 @@ class Announcement(models.Model):
     @property
     def is_new(self):
         return self.is_published and timezone.now() - self.publish_at < timedelta(days=3)
+
+
+class AnnouncementRecipient(models.Model):
+    """Özel duyurunun bir alıcısı; e-postanın gidip gitmediği burada tutulur."""
+
+    announcement = models.ForeignKey(Announcement, on_delete=models.CASCADE, related_name="deliveries")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name=_("öğrenci"), on_delete=models.CASCADE, related_name="+")
+    emailed_at = models.DateTimeField(_("e-posta gönderildi"), null=True, blank=True)
+
+    class Meta:
+        verbose_name = _("duyuru alıcısı")
+        verbose_name_plural = _("duyuru alıcıları")
+        constraints = [models.UniqueConstraint(fields=["announcement", "user"], name="board_recipient_unique")]
+
+    def __str__(self):
+        return f"{self.announcement} → {self.user}"

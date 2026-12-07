@@ -27,15 +27,16 @@ def _parse_month(value, today):
 @login_required
 def announcements(request):
     show_archive = request.GET.get("arsiv") == "1"
-    items = Announcement.objects.archived() if show_archive else Announcement.objects.current()
+    mine = Announcement.objects.for_user(request.user)
+    items = mine.archived() if show_archive else mine.current()
     return render(
         request,
         "board/announcements.html",
         {
             "items": items.select_related("event"),
             "show_archive": show_archive,
-            "current_count": Announcement.objects.current().count(),
-            "archive_count": Announcement.objects.archived().count(),
+            "current_count": mine.current().count(),
+            "archive_count": mine.archived().count(),
         },
     )
 
@@ -84,7 +85,7 @@ def event_detail(request, pk):
         "board/event_detail.html",
         {
             "event": event,
-            "announcements": event.announcements.current(),
+            "announcements": event.announcements.for_user(request.user).current(),
             # Öneriyi gönderen öğrenci kendi paylaşımına gidebilir; başkalarına kim olduğu söylenmez.
             "own_idea": source if source and source.author_id == request.user.id else None,
         },

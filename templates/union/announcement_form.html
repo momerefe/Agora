@@ -14,6 +14,27 @@
       {% include "partials/_field.html" with f=form.publish_at help=form.publish_at.help_text %}
       {% include "partials/_field.html" with f=form.event optional=True %}
     </div>
+    <fieldset class="audience" data-audience>
+      <legend>{{ form.audience.label }}</legend>
+      <div class="mode-choice aud-options">
+        <label class="check check-box"><input type="radio" name="audience" value="herkes"{% if not form.is_private %} checked{% endif %}><span><b>{% icon "users" 14 %} {% translate "Tüm öğrenciler" %}</b><small>{% translate "Ana sayfada ve Duyurular sayfasında herkes görür." %}</small></span></label>
+        <label class="check check-box"><input type="radio" name="audience" value="ozel"{% if form.is_private %} checked{% endif %}><span><b>{% icon "lock" 14 %} {% translate "Belirli öğrenciler" %}</b><small>{% translate "Yalnızca seçtiğin öğrenciler görür; diğer öğrenciler duyurunun varlığını bile görmez." %}</small></span></label>
+      </div>
+      <div class="picker{% if form.recipients.errors %} bad{% endif %}" data-picker data-url="{% url 'union:student_search' %}" data-remove-label="{% translate 'Çıkar' %}" data-added-label="{% translate 'öğrenci eklendi' %}" data-missing-label="{% translate 'Bulunamayan' %}" data-none-label="{% translate 'Bu adla ya da e-postayla bir öğrenci bulunamadı.' %}"{% if not form.is_private %} hidden{% endif %}>
+        <label for="picker-q">{% translate "Öğrenciler" %} <span class="picker-count" data-count-wrap><b data-count>{{ form.selected_students|length }}</b> {% translate "seçili" %}</span></label>
+        <div class="picker-field"><div class="picker-box">
+          <ul class="picker-chips" data-chips>
+            {% for u in form.selected_students %}<li class="pchip"><input type="hidden" name="recipients" value="{{ u.pk }}"><span>{{ u.full_name|default:u.email }}</span>{% if u.grade %}<small>{{ u.get_grade_display }}</small>{% endif %}<button type="button" data-remove aria-label="{% translate 'Çıkar' %}">×</button></li>{% endfor %}
+          </ul>
+          <input id="picker-q" type="search" autocomplete="off" data-q placeholder="{% translate 'Ad ya da okul e-postası yaz…' %}" aria-controls="picker-results" aria-autocomplete="list">
+        </div>
+        <ul class="picker-results" id="picker-results" data-results role="listbox" hidden></ul></div>
+        <p class="muted small">{% translate "Birden çok kişiyi eklemek için okul e-postalarını virgülle ya da alt alta ayırarak yapıştır." %}</p>
+        {{ form.recipients.errors }}
+        <p class="picker-msg muted small" data-msg hidden></p>
+        <label class="check check-box"><input type="checkbox" name="notify_by_email"{% if form.notify_by_email.value %} checked{% endif %}><span><b>{% icon "send" 14 %} {% translate "E-postayla da bildir" %}</b><small>{% translate "Her öğrenciye ayrı e-posta gider; alıcılar birbirini görmez. Planlanan duyurularda e-posta yayın anında gider." %}</small></span></label>
+      </div>
+    </fieldset>
     <label class="check check-box"><input type="checkbox" name="is_pinned"{% if form.is_pinned.value %} checked{% endif %}><span><b>{% icon "pin" 14 %} {% translate "En üste sabitle" %}</b><small>{% translate "Önemli duyurular için. Arşive alınan duyurunun sabitlemesi kalkar." %}</small></span></label>
     {% if form.is_archived %}<label class="check check-box"><input type="checkbox" name="is_archived"{% if form.is_archived.value %} checked{% endif %}><span><b>{% translate "Arşive al" %}</b><small>{% translate "Arşivdeki duyuru ana sayfadan kalkar, Arşiv sekmesinde görünür." %}</small></span></label>{% endif %}
     <div class="form-foot">
@@ -28,9 +49,10 @@
         <li>{% icon "check" 18 %}<span>{% translate "Başlık tek başına anlaşılsın: ne, ne zaman, nerede." %}</span></li>
         <li>{% icon "check" 18 %}<span>{% translate "Bir etkinlikle ilgiliyse etkinliği bağla; öğrenciler tek tıkla ayrıntıya geçer." %}</span></li>
         <li>{% icon "check" 18 %}<span>{% translate "Bir öğrenci önerisinin sonucunu duyuruyorsan bunu söyle; sitenin işe yaradığını gösterir." %}</span></li>
+        <li>{% icon "check" 18 %}<span>{% translate "Yalnızca bazı öğrencileri ilgilendiren duyuruyu (ör. turnuva takımları, kulüp üyeleri) “Belirli öğrenciler” ile yalnızca onlara gönder." %}</span></li>
       </ul>
     </section>
-    <section class="card"><p class="muted small">{% translate "Duyurular şimdilik yalnızca sitede görünür; öğrencilere e-posta gönderilmez." %}</p></section>
+    <section class="card"><p class="muted small">{% translate "Herkese açık duyurular yalnızca sitede görünür. Belirli öğrencilere yapılan duyurular istenirse onlara e-postayla da gider." %}</p></section>
   </aside>
 </div>
 {% endblock %}

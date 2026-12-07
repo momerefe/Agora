@@ -24,7 +24,7 @@ def home(request):
             "total": len(mine),
             **quota_context(request.user),
             "kinds": kind_cards(),
-            "announcements": Announcement.objects.current().select_related("event")[:3],
+            "announcements": Announcement.objects.for_user(request.user).current().select_related("event")[:3],
             "upcoming": Event.objects.upcoming()[:3],
         },
     )

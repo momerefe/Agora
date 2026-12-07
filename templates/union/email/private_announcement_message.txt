@@ -1,0 +1,17 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate trimmed with name=user.get_short_name %}Merhaba {{ name }},{% endblocktranslate %}
+
+{% translate "Öğrenci Birliği sana özel bir duyuru paylaştı:" %}
+
+{{ a.title }}
+
+{{ a.body }}
+{% if a.event %}
+{% translate "Etkinlik" %}: {{ a.event.title }}{% if not a.event.date_tbd %} · {{ a.event.starts_at|date:"j F Y l, H:i" }}{% endif %} · {{ a.event.location }}
+{% endif %}
+{% translate "Duyuruyu sitede görmek için:" %}
+{{ url }}
+
+{% translate "Bu duyuruyu yalnızca seçilen öğrenciler görür." %}
+{% translate "Voice of Students · Lise Öğrenci Birliği" %}
+{% translate "Bu e-posta otomatik gönderildi; yanıtlamana gerek yok." %}
+{% endautoescape %}

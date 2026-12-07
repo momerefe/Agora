@@ -1,3 +1,5 @@
+import logging
+import re
 from datetime import datetime, time, timedelta
 
 from django.conf import settings
@@ -5,12 +7,12 @@ from django.contrib import messages
 from django.core.paginator import Paginator
 from django.db import transaction
 from django.db.models import Count, Max, Min, Q
-from django.http import Http404
+from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
-from django.utils.translation import gettext_lazy
+from django.utils.translation import gettext_lazy, ngettext
 from django.views.decorators.http import require_POST
 
 from accounts.models import UNION_ADMIN_GROUP, UNION_MEMBER_GROUP, User
@@ -20,10 +22,12 @@ from submissions.models import CLOSED, KIND_INFO, Kind, Restriction, Restriction
 from . import notify
 from .forms import (
     AnnouncementForm, EventDeleteForm, EventForm, EventFromIdeaForm, EventPostponeForm, HideForm, InternalNoteForm, RestrictForm,
-    StatusForm, can_convert_to_event,
+    StatusForm, can_convert_to_event, students,
 )
 from .models import AuditEntry, InternalNote, log
 from .permissions import is_union_admin, union_admin_required, union_required
+
+logger = logging.getLogger(__name__)
 
 OPEN_STATUSES = [s for s in Status if s not in CLOSED]
 RESOLVED = [Status.DONE, Status.ANSWERED, Status.REJECTED]
@@ -150,7 +154,7 @@ def dashboard(request):
             oldest=[{"s": s, "sender": s.sender_for(request.user), "days": _waiting_days(s)} for s in oldest],
             activity=AuditEntry.objects.select_related("actor", "submission")[:8],
             upcoming=Event.objects.upcoming()[:3],
-            announcements=Announcement.objects.current()[:3],
+            announcements=Announcement.objects.current().public()[:3],
         ),
     )
 
@@ -535,7 +539,11 @@ def audit(request):
 
 @union_admin_required
 def announcements(request):
-    items = Announcement.objects.select_related("event").order_by("is_archived", "-is_pinned", "-publish_at")
+    items = (
+        Announcement.objects.select_related("event")
+        .annotate(n_recipients=Count("deliveries"), n_emailed=Count("deliveries", filter=Q(deliveries__emailed_at__isnull=False)))
+        .order_by("is_archived", "-is_pinned", "-publish_at")
+    )
     return render(request, "union/announcements.html", _panel(request, "announcements", items=items, now=timezone.now()))
 
 
@@ -544,18 +552,55 @@ def announcement_edit(request, pk=None):
     instance = get_object_or_404(Announcement, pk=pk) if pk else None
     form = AnnouncementForm(request.POST or None, instance=instance)
     if request.method == "POST" and form.is_valid():
-        a = form.save(commit=False)
-        if not instance:
-            a.created_by = request.user
-        a.save()
-        log(request.user, AuditEntry.Action.ANN_UPDATE if instance else AuditEntry.Action.ANN_CREATE, None, a.title)
+        with transaction.atomic():
+            a = form.save(commit=False)
+            if not instance:
+                a.created_by = request.user
+            a.save()
+            form.save_recipients(a)
+            detail = a.title
+            if a.is_private:
+                detail += f" · özel: {a.deliveries.count()} öğrenci"
+            log(request.user, AuditEntry.Action.ANN_UPDATE if instance else AuditEntry.Action.ANN_CREATE, None, detail)
         if a.publish_at > timezone.now():
             when = timezone.localtime(a.publish_at).strftime("%d.%m.%Y %H:%M")
             messages.success(request, _("Duyuru planlandı; %(when)s tarihinde yayımlanacak.") % {"when": when})
         else:
             messages.success(request, _("Duyuru kaydedildi ve yayında."))
+        if a.is_private and a.notify_by_email and a.is_published:
+            try:
+                sent = notify.private_announcement(a)
+            except Exception:  # e-posta sunucusu yanıt vermezse duyuru yine de yayında kalır
+                logger.exception("Özel duyuru e-postası gönderilemedi (duyuru %s)", a.pk)
+                messages.warning(request, _("E-posta gönderilemedi; duyuru sitede görünüyor. E-postalar daha sonra yeniden denenecek."))
+            else:
+                if sent:
+                    messages.success(request, ngettext(
+                        "Duyuru %(n)s öğrenciye e-postayla da gönderildi.",
+                        "Duyuru %(n)s öğrenciye e-postayla da gönderildi.", sent) % {"n": sent})
         return redirect("union:announcements")
     return render(request, "union/announcement_form.html", _panel(request, "announcements", form=form, instance=instance))
+
+
+@union_admin_required
+def student_search(request):
+    """Özel duyuru alıcısı seçmek için öğrenci arama (JSON). Yalnızca Birlik yöneticisi."""
+    q = request.GET.get("q", "").strip()
+    tokens = [t for t in re.split(r"[\s,;]+", q) if t]
+    qs = students()
+    if len(tokens) > 1 and all("@" in t for t in tokens):
+        # Yapıştırılan e-posta listesi: tam eşleşmeler
+        qs = qs.filter(email__in=[t.lower().strip("<>") for t in tokens])[:200]
+    elif len(q) >= 2:
+        qs = qs.filter(Q(full_name__icontains=q) | Q(email__icontains=q))[:10]
+    else:
+        qs = qs.none()
+    return JsonResponse({
+        "results": [
+            {"id": u.pk, "name": u.full_name or u.email, "grade": u.get_grade_display(), "email": u.email}
+            for u in qs
+        ]
+    })
 
 
 @union_admin_required

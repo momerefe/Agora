@@ -22,6 +22,9 @@
           {% elif a.publish_at > now %}<span class="chip s-inceleniyor">{% icon "clock" 12 %}{% blocktranslate trimmed with when=a.publish_at|date:"j M, H:i" %}Planlandı · {{ when }}{% endblocktranslate %}</span>
           {% else %}<span class="chip s-tamamlandi">{% translate "Yayında" %}</span>{% endif %}
           {% if a.is_notice %}<span class="chip ann-kind k-{{ a.kind }}">{{ a.get_kind_display }}</span>{% endif %}
+          {% if a.is_private %}<span class="chip chip-private">{% icon "lock" 12 %}{% blocktranslate trimmed count n=a.n_recipients %}Özel · {{ n }} öğrenci{% plural %}Özel · {{ n }} öğrenci{% endblocktranslate %}</span>
+            {% if a.notify_by_email %}<span class="muted small">{% icon "send" 12 %} {% if a.n_emailed == a.n_recipients %}{% translate "E-posta gönderildi" %}{% elif a.publish_at > now %}{% translate "E-posta yayın anında gidecek" %}{% else %}{% blocktranslate trimmed with sent=a.n_emailed total=a.n_recipients %}E-posta {{ sent }}/{{ total }}{% endblocktranslate %}{% endif %}</span>{% endif %}
+          {% endif %}
           {% if a.is_pinned and not a.is_archived %}<span class="pin">{% icon "pin" 13 %}{% translate "Sabitlendi" %}</span>{% endif %}
         </div>
         <h3><a href="{% url 'union:announcement_edit' a.pk %}">{{ a.title }}</a></h3>
