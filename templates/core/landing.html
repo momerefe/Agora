@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Voice of Students · {% translate "Lise Öğrenci Birliği" %}</title>
+<title>Agora · {% translate "Lise Öğrenci Birliği" %}</title>
 <meta name="description" content="{% translate 'Okulda değişmesini istediğin her şeyi doğrudan Öğrenci Birliğine ilet.' %}">
 <link rel="stylesheet" href="{% vstatic 'css/landing.css' %}">
 </head>
@@ -13,7 +13,7 @@
 <header class="top" id="top">
   <a class="brand" href="{% url 'core:home' %}">
     <span class="mark"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/><path d="M9 9.5v3M12 8v6M15 9.5v3"/></svg></span>
-    <span><strong>Voice of Students</strong><small>{% translate "Lise Öğrenci Birliği" %}</small></span>
+    <span><strong>Agora</strong><small>{% translate "Lise Öğrenci Birliği" %}</small></span>
   </a>
   {% include "_language_switch.html" %}
   <span id="top-actions">
@@ -27,7 +27,7 @@
 {% endif %}
 
 <!-- ============ KAYDIRMALI HİKÂYE ============ -->
-<section class="story" id="story" aria-label="{% translate 'Voice of Students nedir?' %}"
+<section class="story" id="story" aria-label="{% translate 'Agora nedir?' %}"
   data-typed="{% translate 'Kantin sırası çok uzun' %}" data-send="{% translate 'Birliğe gönder' %}" data-sent="{% translate 'Gönderildi ✓' %}">
   <div class="stage" id="stage">
     <div class="stars" id="stars"></div>
@@ -38,7 +38,7 @@
       <div class="obj shadow" id="shadow"></div>
 
       <div class="obj phone" id="phone">
-        <div class="face ph-back"><span class="logo"><svg class="i" width="38" height="38" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/><path d="M9 9.5v3M12 8v6M15 9.5v3"/></svg></span><span class="wordmark">Voice of Students</span></div>
+        <div class="face ph-back"><span class="logo"><svg class="i" width="38" height="38" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/><path d="M9 9.5v3M12 8v6M15 9.5v3"/></svg></span><span class="wordmark">Agora</span></div>
         <div class="face cam" id="cam"><i class="lens l1"></i><i class="lens l2"></i><i class="lens l3"></i><i class="cam-flash"></i><i class="mic"></i></div>
         <div class="face ph-front">
           <div class="screen">
@@ -51,7 +51,7 @@
               <h4>{% translate "Okulda değişmesini istediğin bir şey mi var?" %}</h4>
               <div class="m-btn">+ {% translate "Bir şey paylaş" %}</div>
               <p class="m-label">{% translate "Duyurular" %}</p>
-              <div class="m-card"><small style="color:#e4572e;font-weight:700">{% translate "Sabitlendi" %}</small><b>{% translate "Voice of Students açıldı" %}</b></div>
+              <div class="m-card"><small style="color:#e4572e;font-weight:700">{% translate "Sabitlendi" %}</small><b>{% translate "Agora açıldı" %}</b></div>
               <p class="m-label">{% translate "Yaklaşan etkinlikler" %}</p>
               <div class="m-card m-row"><span class="m-date"><b>9</b><span>{% translate "ARA" %}</span></span><span><b>{% translate "Birlik açık oturumu" %}</b><small>15:45 · {% translate "Konferans salonu" %}</small></span></div>
               <div class="m-card m-row"><span class="m-date"><b>18</b><span>{% translate "ARA" %}</span></span><span><b>{% translate "Yılbaşı pazarı" %}</b><small>12:30 · {% translate "Avlu" %}</small></span></div>
@@ -95,7 +95,7 @@
 
             <div class="scr logo-scr" data-s="4">
               <span class="mark"><svg class="i" width="34" height="34" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/><path d="M9 9.5v3M12 8v6M15 9.5v3"/></svg></span>
-              <strong>Voice of Students</strong>
+              <strong>Agora</strong>
               <span>{% translate "Okulun sesi sensin." %}</span>
             </div>
           </div>
@@ -120,7 +120,7 @@
 
     <div class="copy" id="copy">
       <article class="chap">
-        <p class="eyebrow">Voice of Students · {% translate "Lise Öğrenci Birliği" %}</p>
+        <p class="eyebrow">Agora · {% translate "Lise Öğrenci Birliği" %}</p>
         <h1>{% blocktranslate trimmed %}Sesin okulda <em>duyulsun.</em>{% endblocktranslate %}</h1>
         <p>{% translate "Okulda değişmesini istediğin her şeyi doğrudan Öğrenci Birliğine ilet: yaşadığın sorunları, etkinlik fikirlerini, sponsorluk önerilerini." %}</p>
       </article>
@@ -174,7 +174,7 @@
 <section class="auth" id="giris" aria-labelledby="auth-h">
   <div class="auth-intro">
     <h2 id="auth-h">{% blocktranslate trimmed %}Hadi <em>başlayalım.</em>{% endblocktranslate %}</h2>
-    <p>{% translate "Voice of Students, Koç Okulu lise öğrencileri içindir. Hesabını okul e-postanla oluşturursun." %}</p>
+    <p>{% translate "Agora, Koç Okulu lise öğrencileri içindir. Hesabını okul e-postanla oluşturursun." %}</p>
     <ul class="facts">
       <li><svg class="i" width="20" height="20" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>{% blocktranslate trimmed with domain=SCHOOL_EMAIL_DOMAIN %}<b>Yalnızca okul e-postası.</b> Adresin <b>@{{ domain }}</b> ile bitmeli.{% endblocktranslate %}</span></li>
       <li><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>{% blocktranslate trimmed %}<b>E-postanı doğruladığın anda</b> hesabın açılır.{% endblocktranslate %}</span></li>
@@ -189,7 +189,7 @@
   </div>
 </section>
 
-<footer><span>Voice of Students · {% translate "Lise Öğrenci Birliği" %}</span><a href="{% url 'core:privacy' %}">{% translate "Aydınlatma metni" %}</a></footer>
+<footer><span>Agora · {% translate "Lise Öğrenci Birliği" %}</span><a href="{% url 'core:privacy' %}">{% translate "Aydınlatma metni" %}</a></footer>
 
 <script src="{% vstatic 'js/landing.js' %}"></script>
 </body>

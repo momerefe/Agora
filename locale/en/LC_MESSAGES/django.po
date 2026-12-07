@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 00:00+0300\n"
+"POT-Creation-Date: 2026-12-08 00:21+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -896,7 +896,9 @@ msgstr "Something went wrong"
 msgid ""
 "Tarayıcının gönderdiği istek anlaşılamadı. Sayfayı yenile; sorun sürerse "
 "bağlantıyı yeniden aç."
-msgstr "We couldn't understand the request your browser sent. Refresh the page; if it keeps happening, open the link again."
+msgstr ""
+"We couldn't understand the request your browser sent. Refresh the page; if "
+"it keeps happening, open the link again."
 
 #: templates/403.html:3
 msgid "Erişim yok"
@@ -910,7 +912,9 @@ msgstr "You don't have access to this page"
 msgid ""
 "Bu sayfa başka bir hesaba ya da yalnızca belirli bir role açık. Doğru "
 "hesapla giriş yaptığından emin ol."
-msgstr "This page belongs to another account or is only open to a certain role. Make sure you're signed in with the right account."
+msgstr ""
+"This page belongs to another account or is only open to a certain role. Make "
+"sure you're signed in with the right account."
 
 #: templates/404.html:3
 msgid "Sayfa bulunamadı"
@@ -924,7 +928,9 @@ msgstr "We couldn't find this page"
 msgid ""
 "Adres yanlış yazılmış ya da sayfa kaldırılmış olabilir. Bir bağlantıdan "
 "geldiysen, açtığın paylaşım ya da duyuru silinmiş olabilir."
-msgstr "The address may be mistyped or the page may have been removed. If you followed a link, the post or announcement may have been deleted."
+msgstr ""
+"The address may be mistyped or the page may have been removed. If you "
+"followed a link, the post or announcement may have been deleted."
 
 #: templates/500.html:11
 msgid "Bir sorun oluştu"
@@ -942,13 +948,17 @@ msgstr "Something went wrong on our side"
 
 #: templates/500.html:39
 msgid "Sayfa şu an açılamadı. Sorun kayda geçti; düzeltmek için çalışıyoruz."
-msgstr "This page can't be opened right now. The problem has been logged and we're working on it."
+msgstr ""
+"This page can't be opened right now. The problem has been logged and we're "
+"working on it."
 
 #: templates/500.html:40
 msgid ""
 "Bir form gönderiyorduysan bilgilerin kaydedilmemiş olabilir. Birkaç dakika "
 "sonra Paylaşımlarım sayfasından kontrol et."
-msgstr "If you were submitting a form, your information may not have been saved. Check My posts in a few minutes."
+msgstr ""
+"If you were submitting a form, your information may not have been saved. "
+"Check My posts in a few minutes."
 
 #: templates/500.html:42 templates/account/verification_sent.html:13
 #: templates/partials/_error.html:13
@@ -966,11 +976,9 @@ msgstr "Language"
 #: templates/account/email/account_already_exists_message.txt:3
 #, python-format
 msgid ""
-"Birisi %(email)s adresiyle Voice of Students'a kayıt olmaya çalıştı, ama bu "
-"adresle zaten bir hesabın var."
-msgstr ""
-"Someone tried to sign up for Voice of Students with %(email)s, but you "
-"already have an account with this address."
+"Birisi %(email)s adresiyle Agora'ya kayıt olmaya çalıştı, ama bu adresle "
+"zaten bir hesabın var."
+msgstr "Someone tried to sign up for Agora with %(email)s, but you already have an account with this address."
 
 #: templates/account/email/account_already_exists_message.txt:5
 msgid "Şifreni hatırlamıyorsan buradan yenisini belirleyebilirsin:"
@@ -995,8 +1003,8 @@ msgstr "Hi,"
 #: templates/union/email/reminder_message.txt:10
 #: templates/union/email/restriction_message.txt:11
 #: templates/union/email/status_message.txt:13
-msgid "Voice of Students · Lise Öğrenci Birliği"
-msgstr "Voice of Students · High School Student Union"
+msgid "Agora · Lise Öğrenci Birliği"
+msgstr "Agora · High School Student Union"
 
 #: templates/account/email/base_message.txt:6
 #: templates/union/email/private_announcement_message.txt:16
@@ -1008,11 +1016,8 @@ msgstr "This email was sent automatically; no need to reply."
 
 #: templates/account/email/email_confirmation_message.txt:3
 msgid ""
-"Voice of Students hesabını açmak için okul e-postanı doğrula. Aşağıdaki "
-"bağlantıya tıkla:"
-msgstr ""
-"Verify your school email to open your Voice of Students account. Click the "
-"link below:"
+"Agora hesabını açmak için okul e-postanı doğrula. Aşağıdaki bağlantıya tıkla:"
+msgstr "Verify your school email to open your Agora account. Click the link below:"
 
 #: templates/account/email/email_confirmation_message.txt:7
 msgid ""
@@ -1029,11 +1034,9 @@ msgstr "Verify your email address"
 
 #: templates/account/email/password_reset_key_message.txt:3
 msgid ""
-"Voice of Students hesabın için şifre sıfırlama istendi. Yeni şifre "
-"belirlemek için aşağıdaki bağlantıya tıkla:"
-msgstr ""
-"A password reset was requested for your Voice of Students account. Click the "
-"link below to set a new password:"
+"Agora hesabın için şifre sıfırlama istendi. Yeni şifre belirlemek için "
+"aşağıdaki bağlantıya tıkla:"
+msgstr "A password reset was requested for your Agora account. Click the link below to set a new password:"
 
 #: templates/account/email/password_reset_key_message.txt:7
 msgid ""
@@ -1692,8 +1695,8 @@ msgid "Kapat"
 msgstr "Close"
 
 #: templates/core/landing.html:31
-msgid "Voice of Students nedir?"
-msgstr "What is Voice of Students?"
+msgid "Agora nedir?"
+msgstr "What is Agora?"
 
 #: templates/core/landing.html:32 templates/core/landing.html:80
 #: templates/core/landing.html:106
@@ -1719,8 +1722,8 @@ msgid "Sabitlendi"
 msgstr "Pinned"
 
 #: templates/core/landing.html:55
-msgid "Voice of Students açıldı"
-msgstr "Voice of Students is live"
+msgid "Agora açıldı"
+msgstr "Agora is live"
 
 #: templates/core/landing.html:57 templates/core/landing.html:58
 msgid "ARA"
@@ -1977,11 +1980,9 @@ msgstr "Let's <em>get started.</em>"
 
 #: templates/core/landing.html:178
 msgid ""
-"Voice of Students, Koç Okulu lise öğrencileri içindir. Hesabını okul e-"
-"postanla oluşturursun."
-msgstr ""
-"Voice of Students is for Koç School high school students. You create your "
-"account with your school email."
+"Agora, Koç Okulu lise öğrencileri içindir. Hesabını okul e-postanla "
+"oluşturursun."
+msgstr "Agora is for Koç School high school students. You create your account with your school email."
 
 #: templates/core/landing.html:180
 #, python-format

@@ -1,6 +1,8 @@
-# Voice of Students
+# Agora
 
 Koç Okulu lise öğrencileri ile Öğrenci Birliği arasındaki iletişim sitesi. Öğrenciler sorunlarını, etkinlik ve sponsorluk önerilerini iletir; Birlik yanıtlar, duyuru ve etkinlik yayımlar.
+
+Önceki çalışma adı Voice of Students'tı (8 Aralık 2026'da Agora oldu); proje klasörü, veritabanı (`voiceofstudents`) ve depo adı değişmedi.
 
 Kapsam, kararlar ve aşamalar: [PLAN.md](PLAN.md). Tasarım referansı olan tıklanabilir prototipler: [prototip/](prototip/).
 

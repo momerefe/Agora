@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Voice of Students{% endblock %}</title>
+<title>{% block title %}Agora{% endblock %}</title>
 <script>
   /* Tema: öğrencinin seçimi (localStorage) yoksa sistemin açık/koyu tercihi. */
   (function () {
@@ -25,7 +25,7 @@
   <div class="wrap">
     <a class="brand" href="{% url 'core:home' %}">
       <span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/><path d="M9 9.5v3M12 8v6M15 9.5v3"/></svg></span>
-      <span><strong>Voice of Students</strong><small>{% translate "Lise Öğrenci Birliği" %}</small></span>
+      <span><strong>Agora</strong><small>{% translate "Lise Öğrenci Birliği" %}</small></span>
     </a>
     {% if user.is_authenticated %}
     <nav class="nav" aria-label="{% translate 'Ana menü' %}">
@@ -61,7 +61,7 @@
 {% endif %}
 <main class="wrap" id="main">{% block main %}{% block content %}{% endblock %}{% endblock %}</main>
 <footer class="foot"><div class="wrap">
-  <span>Voice of Students · {% translate "Lise Öğrenci Birliği" %}</span>
+  <span>Agora · {% translate "Lise Öğrenci Birliği" %}</span>
   <a href="{% url 'core:privacy' %}">{% translate "Aydınlatma metni" %}</a>
 </div></footer>
 {% if user.is_authenticated %}

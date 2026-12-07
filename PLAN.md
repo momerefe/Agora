@@ -1,4 +1,4 @@
-# Voice of Students — Proje Planı
+# Agora — Proje Planı
 
 **Durum:** Aşama 1–6 tamamlandı. Sıradaki: pilot deneme (aşama 7).
 **Tarih:** 6 Aralık 2026
@@ -9,6 +9,7 @@ Koç Okulu lise öğrencileri ile Öğrenci Birliği arasındaki bağı güçlen
 
 ### Verilen kararlar
 
+- **Sitenin adı Agora** (önceki çalışma adı: Voice of Students). Tasarım ve sloganlar aynı kalır; proje klasörü, veritabanı ve depo adı `VoiceofStudents` olarak kalır. (8 Aralık 2026)
 - **Yalnızca lise.** Ortaokul kapsam dışıdır. (6 Aralık 2026)
 - **Üç ana paylaşım türü:** sorun, etkinlik önerisi, sponsorluk önerisi; bunlara uymayanlar için "diğer". (6 Aralık 2026)
 - **Duyurular ve etkinlik takvimi** sitenin parçasıdır ve ilk sürümde yer alır. (6 Aralık 2026)
@@ -160,7 +161,7 @@ Kullanıcılar reşit olmayan öğrenciler olduğu için bu bölüm, özellikler
 
 ## 7. Teknik yaklaşım
 
-Voice of Students, Kabine101'den kod ya da teknoloji taşımayan bağımsız bir projedir (6 Aralık 2026 kararı). Kabine101 ayrı bir Go sunucusu ve React arayüzünden oluşur; bu proje ise sayfalarını sunucuda üreten tek parça bir Django sitesidir.
+Agora, Kabine101'den kod ya da teknoloji taşımayan bağımsız bir projedir (6 Aralık 2026 kararı). Kabine101 ayrı bir Go sunucusu ve React arayüzünden oluşur; bu proje ise sayfalarını sunucuda üreten tek parça bir Django sitesidir.
 
 | Parça | Seçim |
 | --- | --- |

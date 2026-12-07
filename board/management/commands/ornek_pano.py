@@ -15,6 +15,7 @@ from django.utils import timezone
 from board.models import Announcement, Event
 
 LEGACY_MARK = "[örnek]"  # eski sürümün başlık ön eki; yalnızca temizlik için
+LEGACY_TITLES = ["Voice of Students açıldı"]  # site adı değişmeden önceki örnek başlıklar
 
 
 def at(days, hour, minute=0):
@@ -32,7 +33,7 @@ EVENTS = [
 ]
 
 ANNOUNCEMENTS = [
-    ("Voice of Students açıldı", "Artık sorunlarını, etkinlik ve sponsorluk önerilerini buradan doğrudan Öğrenci Birliğine iletebilirsin. Her paylaşımı okuyoruz ve her birine yanıt veriyoruz.", -2, True, False, None),
+    ("Agora açıldı", "Artık sorunlarını, etkinlik ve sponsorluk önerilerini buradan doğrudan Öğrenci Birliğine iletebilirsin. Her paylaşımı okuyoruz ve her birine yanıt veriyoruz.", -2, True, False, None),
     ("Yılbaşı pazarı için stant başvuruları açık", "Stant açmak isteyen kulüpler ve öğrenci grupları bu Cuma gününe kadar Birlik üyelerinden birine haber verebilir.", -1, False, False, "Yılbaşı pazarı"),
     ("Birlik açık oturumu bu hafta", "Gelen paylaşımlar ve bu dönem yapılanlar hakkında konuşacağız. Sorularını getir.", -3, False, False, "Birlik açık oturumu"),
     ("Kantin sırası hakkında", "Öğle arası kantin sırasıyla ilgili çok sayıda paylaşım aldık. Kantin işletmesiyle görüşme talep ettik; sonucu buradan duyuracağız.", -4, False, False, None),
@@ -69,4 +70,5 @@ class Command(BaseCommand):
         Announcement.objects.filter(title__in=[a[0] for a in ANNOUNCEMENTS], **mine).delete()
         Event.objects.filter(title__in=[e[0] for e in EVENTS], **mine).delete()
         Announcement.objects.filter(title__startswith=LEGACY_MARK).delete()
+        Announcement.objects.filter(title__in=LEGACY_TITLES, created_by__isnull=True).delete()
         Event.objects.filter(title__startswith=LEGACY_MARK).delete()

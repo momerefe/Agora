@@ -1,8 +1,8 @@
 from django.contrib import admin
 from django.urls import include, path
 
-admin.site.site_header = "Voice of Students · Site yönetimi"
-admin.site.site_title = "Voice of Students"
+admin.site.site_header = "Agora · Site yönetimi"
+admin.site.site_title = "Agora"
 admin.site.index_title = "Yönetim"
 
 urlpatterns = [

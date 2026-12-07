@@ -58,7 +58,7 @@ def test_signup_creates_account_and_sends_verification(client):
 
     assert len(mail.outbox) == 1
     assert mail.outbox[0].to == ["ayse.demir@stu.koc.k12.tr"]
-    assert mail.outbox[0].subject.startswith("[Voice of Students]")
+    assert mail.outbox[0].subject.startswith("[Agora]")
     # Doğrulanmadan oturum açılmaz
     assert "_auth_user_id" not in client.session
 

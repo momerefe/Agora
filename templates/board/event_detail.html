@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load i18n ui %}
-{% block title %}{{ event.title }} · Voice of Students{% endblock %}
+{% block title %}{{ event.title }} · Agora{% endblock %}
 {% block content %}
 <a class="back" href="{% url 'board:calendar' %}{% if not event.date_tbd %}?ay={{ event.starts_at|date:'Y-m' }}{% endif %}">{% icon "arrow-left" 16 %}{% translate "Takvim" %}</a>
 

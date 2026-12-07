@@ -1,6 +1,6 @@
 {% extends "account/email/base_message.txt" %}
 {% load i18n %}
-{% block content %}{% autoescape off %}{% translate "Voice of Students hesabını açmak için okul e-postanı doğrula. Aşağıdaki bağlantıya tıkla:" %}
+{% block content %}{% autoescape off %}{% translate "Agora hesabını açmak için okul e-postanı doğrula. Aşağıdaki bağlantıya tıkla:" %}
 
 {{ activate_url }}
 

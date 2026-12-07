@@ -121,7 +121,7 @@ def test_status_update_notifies_student_in_turkish(client, member, student):
     assert len(mail.outbox) == 1
     email = mail.outbox[0]
     assert email.to == ["deniz@stu.koc.k12.tr"]
-    assert email.subject == "[Voice of Students] Paylaşımının durumu: İnceleniyor · Kütüphane geç kapansın"
+    assert email.subject == "[Agora] Paylaşımının durumu: İnceleniyor · Kütüphane geç kapansın"
     assert "Kütüphane sorumlusuyla görüşüyoruz." in email.body
     assert f"/paylasimlarim/{s.pk}/" in email.body
     assert "Ece" not in email.body  # üyenin adı öğrenciye gitmez
@@ -162,7 +162,7 @@ def test_add_note_without_changing_status(client, member, student):
     s.refresh_from_db()
     assert s.status == Status.FORWARDED
     assert s.updates.last().note == "Yönetimden henüz yanıt gelmedi."
-    assert mail.outbox[0].subject.startswith("[Voice of Students] Paylaşımına yeni bir not")
+    assert mail.outbox[0].subject.startswith("[Agora] Paylaşımına yeni bir not")
     assert AuditEntry.objects.get().action == AuditEntry.Action.NOTE
 
 

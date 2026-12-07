@@ -1,4 +1,4 @@
-"""Voice of Students ayarları.
+"""Agora ayarları.
 
 Gizli ve ortama göre değişen değerler .env dosyasından okunur (örnek: .env.example).
 """
@@ -120,7 +120,7 @@ ACCOUNT_LOGOUT_REDIRECT_URL = "core:home"
 # SESSION_COOKIE_AGE kadar (2 hafta) açık kalır, değilse tarayıcı kapanınca kapanır.
 ACCOUNT_SESSION_REMEMBER = None
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 14
-ACCOUNT_EMAIL_SUBJECT_PREFIX = "[Voice of Students] "
+ACCOUNT_EMAIL_SUBJECT_PREFIX = "[Agora] "
 ACCOUNT_USER_DISPLAY = "accounts.models.user_display"
 # Hatalı giriş ve e-posta gönderimi için deneme sınırları (allauth varsayılanları
 # üzerine). Yayında paylaşılan bir önbellek (ör. Redis) gerekir.
@@ -171,7 +171,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Geliştirmede e-postalar gönderilmez, terminale yazılır.
 EMAIL_BACKEND = os.environ.get("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
-DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Voice of Students <noreply@localhost>")
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Agora <noreply@localhost>")
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "localhost")
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "25"))
 EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
