@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 19:57+0300\n"
+"POT-Creation-Date: 2026-12-08 00:00+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -884,6 +884,81 @@ msgstr ""
 "This post can no longer be withdrawn because the Union has started reviewing "
 "it."
 
+#: templates/400.html:3
+msgid "İstek anlaşılamadı"
+msgstr "Request not understood"
+
+#: templates/400.html:5
+msgid "Bir şeyler ters gitti"
+msgstr "Something went wrong"
+
+#: templates/400.html:6
+msgid ""
+"Tarayıcının gönderdiği istek anlaşılamadı. Sayfayı yenile; sorun sürerse "
+"bağlantıyı yeniden aç."
+msgstr "We couldn't understand the request your browser sent. Refresh the page; if it keeps happening, open the link again."
+
+#: templates/403.html:3
+msgid "Erişim yok"
+msgstr "No access"
+
+#: templates/403.html:5
+msgid "Bu sayfayı açma iznin yok"
+msgstr "You don't have access to this page"
+
+#: templates/403.html:6
+msgid ""
+"Bu sayfa başka bir hesaba ya da yalnızca belirli bir role açık. Doğru "
+"hesapla giriş yaptığından emin ol."
+msgstr "This page belongs to another account or is only open to a certain role. Make sure you're signed in with the right account."
+
+#: templates/404.html:3
+msgid "Sayfa bulunamadı"
+msgstr "Page not found"
+
+#: templates/404.html:5
+msgid "Bu sayfayı bulamadık"
+msgstr "We couldn't find this page"
+
+#: templates/404.html:6
+msgid ""
+"Adres yanlış yazılmış ya da sayfa kaldırılmış olabilir. Bir bağlantıdan "
+"geldiysen, açtığın paylaşım ya da duyuru silinmiş olabilir."
+msgstr "The address may be mistyped or the page may have been removed. If you followed a link, the post or announcement may have been deleted."
+
+#: templates/500.html:11
+msgid "Bir sorun oluştu"
+msgstr "Something went wrong"
+
+#: templates/500.html:28 templates/base.html:28 templates/base.html:64
+#: templates/core/landing.html:7 templates/core/landing.html:17
+#: templates/core/landing.html:124 templates/core/landing.html:193
+msgid "Lise Öğrenci Birliği"
+msgstr "High School Student Union"
+
+#: templates/500.html:38
+msgid "Bizden kaynaklı bir sorun oluştu"
+msgstr "Something went wrong on our side"
+
+#: templates/500.html:39
+msgid "Sayfa şu an açılamadı. Sorun kayda geçti; düzeltmek için çalışıyoruz."
+msgstr "This page can't be opened right now. The problem has been logged and we're working on it."
+
+#: templates/500.html:40
+msgid ""
+"Bir form gönderiyorduysan bilgilerin kaydedilmemiş olabilir. Birkaç dakika "
+"sonra Paylaşımlarım sayfasından kontrol et."
+msgstr "If you were submitting a form, your information may not have been saved. Check My posts in a few minutes."
+
+#: templates/500.html:42 templates/account/verification_sent.html:13
+#: templates/partials/_error.html:13
+msgid "Ana sayfaya dön"
+msgstr "Back to home"
+
+#: templates/500.html:43
+msgid "Yeniden dene"
+msgstr "Try again"
+
 #: templates/_language_switch.html:2
 msgid "Dil"
 msgstr "Language"
@@ -979,6 +1054,7 @@ msgstr "Change password"
 
 #: templates/account/password_change.html:5 templates/accounts/profile.html:3
 #: templates/accounts/profile.html:7 templates/base.html:43
+#: templates/base.html:73
 msgid "Hesabım"
 msgstr "My account"
 
@@ -1019,10 +1095,6 @@ msgid ""
 msgstr ""
 "Development mode: emails are not sent. The verification link appears in the "
 "terminal window where the server is running."
-
-#: templates/account/verification_sent.html:13
-msgid "Ana sayfaya dön"
-msgstr "Back to home"
 
 #: templates/accounts/profile.html:8
 msgid "Hesap bilgilerin"
@@ -1120,12 +1192,6 @@ msgstr "Previous reveals"
 msgid "İçeriğe geç"
 msgstr "Skip to content"
 
-#: templates/base.html:28 templates/base.html:64 templates/core/landing.html:7
-#: templates/core/landing.html:17 templates/core/landing.html:124
-#: templates/core/landing.html:193
-msgid "Lise Öğrenci Birliği"
-msgstr "High School Student Union"
-
 #: templates/base.html:31
 msgid "Ana menü"
 msgstr "Main menu"
@@ -1135,15 +1201,16 @@ msgstr "Main menu"
 msgid "Ana sayfa"
 msgstr "Home"
 
-#: templates/base.html:33 templates/base.html:70 templates/core/home.html:55
+#: templates/base.html:33 templates/base.html:71 templates/core/home.html:55
 #: templates/core/landing.html:62 templates/core/landing.html:129
 #: templates/core/landing.html:153 templates/submissions/choose.html:3
 msgid "Paylaş"
 msgstr "Share"
 
-#: templates/base.html:34 templates/base.html:71 templates/core/home.html:12
-#: templates/core/landing.html:79 templates/submissions/detail.html:5
-#: templates/submissions/list.html:3 templates/submissions/list.html:7
+#: templates/base.html:34 templates/base.html:70 templates/core/home.html:12
+#: templates/core/landing.html:79 templates/partials/_error.html:21
+#: templates/submissions/detail.html:5 templates/submissions/list.html:3
+#: templates/submissions/list.html:7
 msgid "Paylaşımlarım"
 msgstr "My posts"
 
@@ -1153,7 +1220,7 @@ msgstr "Unread reply"
 
 #: templates/base.html:35 templates/base.html:72
 #: templates/board/calendar.html:7 templates/board/event_detail.html:5
-#: templates/core/home.html:77
+#: templates/core/home.html:77 templates/partials/_error.html:23
 msgid "Takvim"
 msgstr "Calendar"
 
@@ -1196,7 +1263,8 @@ msgstr "Union"
 
 #: templates/board/announcements.html:3 templates/board/announcements.html:8
 #: templates/core/home.html:33 templates/core/landing.html:54
-#: templates/union/_shell.html:16 templates/union/announcement_form.html:5
+#: templates/partials/_error.html:22 templates/union/_shell.html:16
+#: templates/union/announcement_form.html:5
 #: templates/union/announcements.html:3 templates/union/announcements.html:7
 msgid "Duyurular"
 msgstr "Announcements"
@@ -1461,7 +1529,8 @@ msgstr ""
 "Union. Every post gets an answer."
 
 #: templates/core/home.html:11 templates/core/home.html:70
-#: templates/core/landing.html:53 templates/submissions/list.html:19
+#: templates/core/landing.html:53 templates/partials/_error.html:20
+#: templates/submissions/list.html:19
 msgid "Bir şey paylaş"
 msgstr "Share something"
 
@@ -2081,6 +2150,14 @@ msgstr "Event page"
 msgid "Tarih belli değil"
 msgstr "Date not set"
 
+#: templates/partials/_error.html:14
+msgid "Geri git"
+msgstr "Go back"
+
+#: templates/partials/_error.html:17 templates/partials/_error.html:18
+msgid "Şunlar işine yarayabilir"
+msgstr "These might help"
+
 #: templates/partials/_event_item.html:10
 msgid "Ertelendi · yeni tarih duyurulacak"
 msgstr "Postponed · new date TBA"
@@ -2619,7 +2696,9 @@ msgstr "Type a name or school email…"
 msgid ""
 "Birden çok kişiyi eklemek için okul e-postalarını virgülle ya da alt alta "
 "ayırarak yapıştır."
-msgstr "To add several people at once, paste their school emails separated by commas or on separate lines."
+msgstr ""
+"To add several people at once, paste their school emails separated by commas "
+"or on separate lines."
 
 #: templates/union/announcement_form.html:35
 msgid "E-postayla da bildir"

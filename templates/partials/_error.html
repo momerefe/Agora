@@ -1,0 +1,33 @@
+{% load i18n ui %}
+{% comment %}Hata sayfası gövdesi. Değişkenler: code, icon, title, text, (isteğe bağlı) hint{% endcomment %}
+<section class="err-page" aria-labelledby="err-title">
+  <div class="err-art" aria-hidden="true">
+    <span class="err-code">{{ code }}</span>
+    <span class="err-ic">{% icon icon 34 %}</span>
+  </div>
+  <h1 id="err-title">{{ title }}</h1>
+  <p class="lead">{{ text }}</p>
+  {% if hint %}<p class="err-hint">{{ hint }}</p>{% endif %}
+  <div class="err-actions">
+    <a class="btn btn-primary btn-lg" href="{% url 'core:home' %}">{% icon "home" 16 %}{% translate "Ana sayfaya dön" %}</a>
+    <button class="btn btn-ghost btn-lg" type="button" data-back hidden>{% icon "arrow-left" 16 %}{% translate "Geri git" %}</button>
+  </div>
+  {% if user.is_authenticated %}
+  <nav class="err-links" aria-label="{% translate 'Şunlar işine yarayabilir' %}">
+    <p>{% translate "Şunlar işine yarayabilir" %}</p>
+    <ul>
+      <li><a href="{% url 'submissions:choose' %}">{% icon "plus" 20 %}<span>{% translate "Bir şey paylaş" %}</span></a></li>
+      <li><a href="{% url 'submissions:list' %}">{% icon "list" 20 %}<span>{% translate "Paylaşımlarım" %}</span></a></li>
+      <li><a href="{% url 'board:announcements' %}">{% icon "mega" 20 %}<span>{% translate "Duyurular" %}</span></a></li>
+      <li><a href="{% url 'board:calendar' %}">{% icon "cal" 20 %}<span>{% translate "Takvim" %}</span></a></li>
+    </ul>
+  </nav>
+  {% endif %}
+</section>
+<script>
+  /* "Geri git" yalnızca bu siteden gelindiyse görünür */
+  (function () {
+    var b = document.querySelector('[data-back]');
+    try { if (b && document.referrer && new URL(document.referrer).host === location.host) { b.hidden = false; b.onclick = function () { history.back(); }; } } catch (e) {}
+  })();
+</script>

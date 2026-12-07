@@ -2,6 +2,10 @@
 
     .venv/bin/python manage.py ornek_pano          # ekler (bugüne göre tarihli)
     .venv/bin/python manage.py ornek_pano --sil    # yalnızca bu komutun eklediklerini siler
+
+Örnekler demoda gerçek gibi görünsün diye başlıklarda işaret yoktur. Komut kendi
+eklediklerini başlığından ve kimsenin eklemediğinden (created_by boş) tanır; Birliğin
+panelden aynı adla eklediği bir duyuruya dokunmaz.
 """
 from datetime import datetime, time, timedelta
 
@@ -10,7 +14,7 @@ from django.utils import timezone
 
 from board.models import Announcement, Event
 
-MARK = "[örnek]"
+LEGACY_MARK = "[örnek]"  # eski sürümün başlık ön eki; yalnızca temizlik için
 
 
 def at(days, hour, minute=0):
@@ -43,8 +47,7 @@ class Command(BaseCommand):
         parser.add_argument("--sil", action="store_true", help="Bu komutun eklediği örnekleri sil.")
 
     def handle(self, *args, sil=False, **options):
-        Announcement.objects.filter(title__startswith=MARK).delete()
-        Event.objects.filter(title__startswith=MARK).delete()
+        self.remove()
         if sil:
             self.stdout.write(self.style.SUCCESS("Örnek duyuru ve etkinlikler silindi."))
             return
@@ -52,11 +55,18 @@ class Command(BaseCommand):
         events = {}
         for title, day, start, end, place, desc in EVENTS:
             events[title] = Event.objects.create(
-                title=f"{MARK} {title}", starts_at=at(day, *start), ends_at=at(day, *end), location=place, description=desc
+                title=title, starts_at=at(day, *start), ends_at=at(day, *end), location=place, description=desc
             )
         for title, body, day, pinned, archived, event_title in ANNOUNCEMENTS:
             Announcement.objects.create(
-                title=f"{MARK} {title}", body=body, publish_at=at(day, 9), is_pinned=pinned, is_archived=archived,
+                title=title, body=body, publish_at=at(day, 9), is_pinned=pinned, is_archived=archived,
                 event=events.get(event_title),
             )
         self.stdout.write(self.style.SUCCESS(f"{len(EVENTS)} etkinlik ve {len(ANNOUNCEMENTS)} duyuru eklendi."))
+
+    def remove(self):
+        mine = dict(created_by__isnull=True)
+        Announcement.objects.filter(title__in=[a[0] for a in ANNOUNCEMENTS], **mine).delete()
+        Event.objects.filter(title__in=[e[0] for e in EVENTS], **mine).delete()
+        Announcement.objects.filter(title__startswith=LEGACY_MARK).delete()
+        Event.objects.filter(title__startswith=LEGACY_MARK).delete()

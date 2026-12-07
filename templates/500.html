@@ -1,0 +1,48 @@
+{% load i18n ui %}<!doctype html>
+{% comment %}
+Sunucu hatası sayfası. Django bunu isteğe ve oturuma dayanmadan çizer (veritabanı
+çökmüş olabilir), bu yüzden base.html'i kullanmaz ve kullanıcı bilgisine bakmaz.
+{% endcomment %}
+{% get_current_language as LANG %}
+<html lang="{{ LANG|default:'tr' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% translate "Bir sorun oluştu" %} · Voice of Students</title>
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('vos-tema');
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="{% vstatic 'css/site.css' %}">
+</head>
+<body class="anon err-standalone">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/><path d="M9 9.5v3M12 8v6M15 9.5v3"/></svg></span>
+      <span><strong>Voice of Students</strong><small>{% translate "Lise Öğrenci Birliği" %}</small></span>
+    </a>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <section class="err-page" aria-labelledby="err-title">
+    <div class="err-art" aria-hidden="true">
+      <span class="err-code">500</span>
+      <span class="err-ic">{% icon "alert" 34 %}</span>
+    </div>
+    <h1 id="err-title">{% translate "Bizden kaynaklı bir sorun oluştu" %}</h1>
+    <p class="lead">{% translate "Sayfa şu an açılamadı. Sorun kayda geçti; düzeltmek için çalışıyoruz." %}</p>
+    <p class="err-hint">{% translate "Bir form gönderiyorduysan bilgilerin kaydedilmemiş olabilir. Birkaç dakika sonra Paylaşımlarım sayfasından kontrol et." %}</p>
+    <div class="err-actions">
+      <a class="btn btn-primary btn-lg" href="/">{% icon "home" 16 %}{% translate "Ana sayfaya dön" %}</a>
+      <button class="btn btn-ghost btn-lg" type="button" onclick="location.reload()">{% icon "undo" 16 %}{% translate "Yeniden dene" %}</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>

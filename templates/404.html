@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Sayfa bulunamadı" %} · Voice of Students{% endblock %}
+{% block content %}
+{% translate "Bu sayfayı bulamadık" as title %}
+{% translate "Adres yanlış yazılmış ya da sayfa kaldırılmış olabilir. Bir bağlantıdan geldiysen, açtığın paylaşım ya da duyuru silinmiş olabilir." as text %}
+{% include "partials/_error.html" with code="404" icon="search" %}
+{% endblock %}

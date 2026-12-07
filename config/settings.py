@@ -178,12 +178,28 @@ EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS")
 
-if not DEBUG:
+# Site HTTPS ile mi sunuluyor? Yayında her zaman evet. Yalnızca bilgisayarda yapılan
+# demoda (DEBUG kapalı ama HTTP) DJANGO_HTTPS=false verilir; yoksa güvenli çerezler
+# HTTP'de gönderilmez ve giriş yapılamaz. Bkz. README "Demo".
+HTTPS = env_bool("DJANGO_HTTPS", not DEBUG)
+if HTTPS:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_SSL_REDIRECT = env_bool("DJANGO_SECURE_SSL_REDIRECT", True)
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "0"))
+if not DEBUG:
     SECURE_CONTENT_TYPE_NOSNIFF = True
     SECURE_REFERRER_POLICY = "same-origin"
     SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
+
+# Hatalar (500 sayfası gösterilen her durum dahil) ayrıntılarıyla standart hata akışına
+# yazılır; sunucu bunları kendi günlüğünde tutar. Django'nun varsayılanı DEBUG kapalıyken
+# hiçbir şey yazmaz.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"plain": {"format": "{asctime} {levelname} {name}: {message}", "style": "{"}},
+    "handlers": {"stderr": {"class": "logging.StreamHandler", "formatter": "plain"}},
+    "root": {"handlers": ["stderr"], "level": "WARNING"},
+}

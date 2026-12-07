@@ -157,12 +157,16 @@ def test_menu_has_calendar_and_theme_toggle(signed_in):
 
 @pytest.mark.django_db
 def test_sample_content_command():
-    real = Announcement.objects.create(title="Gerçek duyuru", body="x")
+    other = Announcement.objects.create(title="Gerçek duyuru", body="x")
+    from board.management.commands.ornek_pano import ANNOUNCEMENTS, EVENTS
     call_command("ornek_pano")
-    assert Event.objects.filter(title__startswith="[örnek]").count() == 6
-    assert Announcement.objects.filter(title__startswith="[örnek]").count() == 5
+    assert Event.objects.count() == len(EVENTS) == 6
+    assert Announcement.objects.exclude(pk=other.pk).count() == len(ANNOUNCEMENTS) == 5
+    assert not Announcement.objects.filter(title__startswith="[").exists()  # başlıkta işaret yok
     call_command("ornek_pano")  # iki kez çalıştırılınca çoğalmaz
-    assert Event.objects.filter(title__startswith="[örnek]").count() == 6
+    assert Event.objects.count() == 6
+    # Birliğin panelden aynı adla eklediği duyuru örnek sayılmaz, silinmez
+    real = Announcement.objects.create(title=ANNOUNCEMENTS[0][0], body="Gerçek", created_by=get_user_model().objects.create_user("can@stu.koc.k12.tr", "Gecerli-Sifre-2026", full_name="Can"))
     call_command("ornek_pano", sil=True)
-    assert not Event.objects.filter(title__startswith="[örnek]").exists()
-    assert Announcement.objects.filter(pk=real.pk).exists()  # gerçek içeriğe dokunmaz
+    assert not Event.objects.exists()
+    assert set(Announcement.objects.all()) == {other, real}  # gerçek içeriğe dokunmaz

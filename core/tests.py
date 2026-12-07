@@ -105,3 +105,58 @@ def test_static_assets_are_versioned(client):
     html = client.get("/").content.decode()
     assert re.search(r"/static/js/landing\.js\?v=\d+", html)
     assert re.search(r"/static/css/landing\.css\?v=\d+", html)
+
+
+# ---------- hata sayfaları ----------
+
+from django.contrib.auth.models import AnonymousUser  # noqa: E402
+from django.core.exceptions import PermissionDenied  # noqa: E402
+from django.test import RequestFactory  # noqa: E402
+from django.utils import translation  # noqa: E402
+from django.views import defaults  # noqa: E402
+
+
+@pytest.mark.django_db
+def test_404_page_is_friendly_and_does_not_leak_urls(client, settings):
+    settings.DEBUG = False
+    r = client.get("/olmayan-sayfa/")
+    assert r.status_code == 404
+    html = r.content.decode()
+    assert "Bu sayfayı bulamadık" in html and "Ana sayfaya dön" in html
+    assert "URLconf" not in html and "yonetim/" not in html  # adres listesi görünmez
+    assert "Şunlar işine yarayabilir" not in html  # girişsiz ziyaretçiye menü bağlantısı yok
+
+    user = get_user_model().objects.create_user("deniz@stu.koc.k12.tr", "Gecerli-Sifre-2026", full_name="Deniz Yılmaz", grade="10")
+    client.force_login(user)
+    html = client.get("/paylasimlarim/999999/").content.decode()
+    assert "Bu sayfayı bulamadık" in html and "Şunlar işine yarayabilir" in html and "Deniz" in html
+
+
+@pytest.mark.django_db
+def test_404_page_in_english(client, settings):
+    settings.DEBUG = False
+    client.cookies["django_language"] = "en"
+    html = client.get("/olmayan-sayfa/").content.decode()
+    assert "We couldn't find this page" in html and "Back to home" in html
+
+
+@pytest.mark.django_db
+def test_403_and_400_pages():
+    request = RequestFactory().get("/")
+    request.user = AnonymousUser()
+    with translation.override("tr"):
+        r = defaults.permission_denied(request, PermissionDenied())
+        assert r.status_code == 403 and "Bu sayfayı açma iznin yok" in r.content.decode()
+        r = defaults.bad_request(request, Exception())
+        assert r.status_code == 400 and "Bir şeyler ters gitti" in r.content.decode()
+
+
+def test_500_page_renders_without_database_or_user():
+    # Veritabanı işaretlenmeden (django_db yok) çizilebilmeli: çöküşte de açılır.
+    request = RequestFactory().get("/")
+    with translation.override("tr"):
+        r = defaults.server_error(request)
+    html = r.content.decode()
+    assert r.status_code == 500
+    assert "Bizden kaynaklı bir sorun oluştu" in html and "Yeniden dene" in html
+    assert "css/site.css" in html

@@ -118,8 +118,26 @@ E-postadaki bağlantılar `SITE_URL` ayarından üretilir (`.env.example`).
       ```
       */10 * * * * cd /yol/VoiceofStudents && .venv/bin/python manage.py duyuru_bildir
       ```
-- Denemek için örnek içerik: `.venv/bin/python manage.py ornek_pano` (başlıkları `[örnek]` ile başlar). Silmek için: `… ornek_pano --sil`.
+- Denemek için örnek içerik: `.venv/bin/python manage.py ornek_pano` (6 etkinlik, 5 duyuru; tarihler bugüne göre). Başlıklarda işaret yoktur; komut kendi eklediklerini tanır, Birliğin eklediklerine dokunmaz. Silmek için: `… ornek_pano --sil`.
 - Paylaşım akışı için örnek hesaplar ve paylaşımlar (bir özel duyuru dahil): `.venv/bin/python manage.py ornek_paylasim`. Hesapların hepsi `ornek.` ile başlar, şifreleri `Ornek-Deneme-2026`. Silmek için: `… ornek_paylasim --sil`.
+
+## Demo (bu bilgisayardan, telefonla aynı Wi-Fi'de)
+
+Geliştirme modunda (`DJANGO_DEBUG=true`) hatalarda Django'nun teknik sayfası çıkar. Demoda öğrencilerin göreceği hata sayfalarının (404, 403, 500) görünmesi için sunucuyu demo modunda başlat:
+
+```bash
+DJANGO_DEBUG=false DJANGO_HTTPS=false .venv/bin/python manage.py runserver 0.0.0.0:8000 --insecure
+```
+
+- `DJANGO_HTTPS=false`: site bu bilgisayarda HTTP ile açıldığı için güvenli çerez zorunluluğunu kapatır; yoksa giriş yapılamaz. **Yayında kullanılmaz.**
+- `--insecure`: DEBUG kapalıyken stil ve betik dosyalarını sunar. Yalnızca demo içindir; yayında statik dosyaları web sunucusu verir.
+- Telefondan açmak için bilgisayarın yerel adresi `.env` içindeki `DJANGO_ALLOWED_HOSTS`'a eklenmiş olmalı (ör. `192.168.1.110`).
+- Hatalar terminale yazılır (`LOGGING`).
+- Örnek veriyi tazelemek için: `ornek_pano` ve `ornek_paylasim`.
+
+## Hata sayfaları
+
+`templates/404.html`, `403.html`, `400.html` siteyle aynı görünümdedir; giriş yapmış öğrenciye Paylaş, Paylaşımlarım, Duyurular ve Takvim bağlantılarını gösterir. `500.html` bilerek bağımsızdır: sunucu ya da veritabanı çöktüğünde de açılabilsin diye oturuma ve veritabanına dayanmaz. Süresi dolmuş form için ayrıca `core/csrf_failure.html` vardır. Bu sayfalar yalnızca `DJANGO_DEBUG=false` iken görünür.
 
 ## Tema
 
