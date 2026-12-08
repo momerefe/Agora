@@ -3,7 +3,7 @@
 Hemen yayımlanan özel duyurular kaydedilirken gönderilir; bu komut ileri tarihe
 planlananlar içindir. Yayında birkaç dakikada bir çalışacak şekilde zamanlanır:
 
-    */10 * * * * cd /yol/VoiceofStudents && .venv/bin/python manage.py duyuru_bildir
+    */10 * * * * cd /yol/Agora && .venv/bin/python manage.py duyuru_bildir
 """
 from django.core.management.base import BaseCommand
 

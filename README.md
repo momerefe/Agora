@@ -2,7 +2,7 @@
 
 Koç Okulu lise öğrencileri ile Öğrenci Birliği arasındaki iletişim sitesi. Öğrenciler sorunlarını, etkinlik ve sponsorluk önerilerini iletir; Birlik yanıtlar, duyuru ve etkinlik yayımlar.
 
-Önceki çalışma adı Voice of Students'tı (8 Aralık 2026'da Agora oldu); proje klasörü, veritabanı (`voiceofstudents`) ve depo adı değişmedi.
+Önceki çalışma adı Voice of Students'tı (8 Aralık 2026'da Agora oldu); proje klasörü ve GitHub deposu da `Agora` oldu; yalnızca veritabanı adı (`voiceofstudents`) değişmedi.
 
 Kapsam, kararlar ve aşamalar: [PLAN.md](PLAN.md). Tasarım referansı olan tıklanabilir prototipler: [prototip/](prototip/).
 
@@ -17,7 +17,7 @@ Python 3.13, Django 5.2, PostgreSQL. Ayrıntılar ve gerekçe PLAN.md bölüm 7'
 Gerekenler Homebrew ile kuruludur: `python@3.13`, `postgresql@18` (arka planda çalışır), `uv`.
 
 ```sh
-cd VoiceofStudents
+cd Agora
 .venv/bin/python manage.py runserver
 ```
 
@@ -88,7 +88,7 @@ Yanıt süresi dolan ya da yarın dolacak paylaşımları Birliğe tek e-postada
 Yayında her sabah çalışacak biçimde zamanlanır (crontab):
 
 ```
-0 8 * * * cd /yol/VoiceofStudents && .venv/bin/python manage.py hatirlat
+0 8 * * * cd /yol/Agora && .venv/bin/python manage.py hatirlat
 ```
 
 E-postadaki bağlantılar `SITE_URL` ayarından üretilir (`.env.example`).
@@ -118,7 +118,7 @@ E-postadaki bağlantılar `SITE_URL` ayarından üretilir (`.env.example`).
     - İleri tarihe planlanan özel duyurunun e-postası yayın anında gider; bunun için yayında şu komut birkaç dakikada bir çalışmalı (e-posta sunucusu bir an yanıt vermezse yeniden de dener):
 
       ```
-      */10 * * * * cd /yol/VoiceofStudents && .venv/bin/python manage.py duyuru_bildir
+      */10 * * * * cd /yol/Agora && .venv/bin/python manage.py duyuru_bildir
       ```
 - Denemek için örnek içerik: `.venv/bin/python manage.py ornek_pano` (6 etkinlik, 5 duyuru; tarihler bugüne göre). Başlıklarda işaret yoktur; komut kendi eklediklerini tanır, Birliğin eklediklerine dokunmaz. Silmek için: `… ornek_pano --sil`.
 - Paylaşım akışı için örnek hesaplar ve paylaşımlar (bir özel duyuru dahil): `.venv/bin/python manage.py ornek_paylasim`. Hesapların hepsi `ornek.` ile başlar, şifreleri `Ornek-Deneme-2026`. Silmek için: `… ornek_paylasim --sil`.
@@ -158,7 +158,7 @@ brew install python@3.13 postgresql@18 uv
 brew services start postgresql@18
 createdb voiceofstudents
 
-cd VoiceofStudents
+cd Agora
 python3.13 -m venv .venv
 uv pip install --python .venv/bin/python -r requirements.txt
 cp .env.example .env        # sonra DJANGO_SECRET_KEY değerini doldur

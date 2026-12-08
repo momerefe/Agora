@@ -9,7 +9,7 @@ Koç Okulu lise öğrencileri ile Öğrenci Birliği arasındaki bağı güçlen
 
 ### Verilen kararlar
 
-- **Sitenin adı Agora** (önceki çalışma adı: Voice of Students). Tasarım ve sloganlar aynı kalır; proje klasörü, veritabanı ve depo adı `VoiceofStudents` olarak kalır. (8 Aralık 2026)
+- **Sitenin adı Agora** (önceki çalışma adı: Voice of Students). Tasarım ve sloganlar aynı kalır; proje klasörü ve GitHub deposu da `Agora` oldu; yalnızca veritabanı adı `voiceofstudents` olarak kalır. (8 Aralık 2026)
 - **Yalnızca lise.** Ortaokul kapsam dışıdır. (6 Aralık 2026)
 - **Üç ana paylaşım türü:** sorun, etkinlik önerisi, sponsorluk önerisi; bunlara uymayanlar için "diğer". (6 Aralık 2026)
 - **Duyurular ve etkinlik takvimi** sitenin parçasıdır ve ilk sürümde yer alır. (6 Aralık 2026)
