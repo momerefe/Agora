@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 08:25+0300\n"
+"POT-Creation-Date: 2026-12-08 08:29+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -138,7 +138,7 @@ msgstr "Thanks, your grade is confirmed."
 msgid "öğrenci önerisi"
 msgstr "student idea"
 
-#: board/admin.py:53 submissions/models.py:156 submissions/models.py:343
+#: board/admin.py:53 submissions/models.py:156 submissions/models.py:371
 msgid "durum"
 msgstr "status"
 
@@ -162,7 +162,7 @@ msgstr "Announcements and calendar"
 msgid "etkinlik adı"
 msgstr "event name"
 
-#: board/models.py:30 submissions/models.py:150 submissions/models.py:344
+#: board/models.py:30 submissions/models.py:150 submissions/models.py:372
 msgid "açıklama"
 msgstr "description"
 
@@ -170,11 +170,11 @@ msgstr "description"
 msgid "yer"
 msgstr "location"
 
-#: board/models.py:32 submissions/models.py:434
+#: board/models.py:32 submissions/models.py:462
 msgid "başlangıç"
 msgstr "starts"
 
-#: board/models.py:33 submissions/models.py:435
+#: board/models.py:33 submissions/models.py:463
 msgid "bitiş"
 msgstr "ends"
 
@@ -243,7 +243,7 @@ msgstr "title"
 msgid "metin"
 msgstr "text"
 
-#: board/models.py:122 submissions/models.py:148
+#: board/models.py:122 submissions/models.py:148 submissions/models.py:353
 msgid "tür"
 msgstr "type"
 
@@ -287,7 +287,7 @@ msgstr "announcement"
 msgid "duyurular"
 msgstr "announcements"
 
-#: board/models.py:189 submissions/models.py:426
+#: board/models.py:189 submissions/models.py:352 submissions/models.py:454
 msgid "öğrenci"
 msgstr "student"
 
@@ -635,7 +635,7 @@ msgstr "The Union replied to your post."
 msgid "Birlik bu paylaşımı gerekçesini yazarak kapattı."
 msgstr "The Union closed this post and explained why."
 
-#: submissions/models.py:79 submissions/models.py:379
+#: submissions/models.py:79 submissions/models.py:407
 msgid "Paylaşımını geri çektin."
 msgstr "You withdrew your post."
 
@@ -739,7 +739,7 @@ msgstr "rated at"
 msgid "son hatırlatma"
 msgstr "last reminder"
 
-#: submissions/models.py:208
+#: submissions/models.py:208 submissions/models.py:354
 msgid "gönderildi"
 msgstr "sent"
 
@@ -755,134 +755,154 @@ msgstr "post"
 msgid "paylaşımlar"
 msgstr "posts"
 
-#: submissions/models.py:276
+#: submissions/models.py:281
 msgid "Sorunun çözüldü mü?"
 msgstr "Was your issue solved?"
 
-#: submissions/models.py:277
+#: submissions/models.py:282
 msgid "Birliğin yanıtı işine yaradı mı?"
 msgstr "Did the Union's reply help you?"
 
-#: submissions/models.py:347 union/models.py:63
+#: submissions/models.py:355
+msgid "silindi"
+msgstr "deleted"
+
+#: submissions/models.py:359
+msgid "silinen paylaşım"
+msgstr "deleted post"
+
+#: submissions/models.py:360
+msgid "silinen paylaşımlar"
+msgstr "deleted posts"
+
+#: submissions/models.py:375 union/models.py:63
 msgid "yazan"
 msgstr "written by"
 
-#: submissions/models.py:350
+#: submissions/models.py:378
 msgid "öğrenciden"
 msgstr "from the student"
 
-#: submissions/models.py:355
+#: submissions/models.py:383
 msgid "durum değişikliği"
 msgstr "status change"
 
-#: submissions/models.py:356
+#: submissions/models.py:384
 msgid "durum değişiklikleri"
 msgstr "status changes"
 
-#: submissions/models.py:378 templates/core/landing.html:84
+#: submissions/models.py:406 templates/core/landing.html:84
 msgid "Paylaşımın Birliğe ulaştı."
 msgstr "Your post reached the Union."
 
-#: submissions/models.py:386
+#: submissions/models.py:414
 msgid "1 saat"
 msgstr "1 hour"
 
-#: submissions/models.py:387
+#: submissions/models.py:415
 msgid "8 saat"
 msgstr "8 hours"
 
-#: submissions/models.py:388
+#: submissions/models.py:416
 msgid "1 gün"
 msgstr "1 day"
 
-#: submissions/models.py:389
+#: submissions/models.py:417
 msgid "3 gün"
 msgstr "3 days"
 
-#: submissions/models.py:390
+#: submissions/models.py:418
 msgid "7 gün"
 msgstr "7 days"
 
-#: submissions/models.py:391
+#: submissions/models.py:419
 msgid "15 gün"
 msgstr "15 days"
 
-#: submissions/models.py:392
+#: submissions/models.py:420
 msgid "1 ay"
 msgstr "1 month"
 
-#: submissions/models.py:393
+#: submissions/models.py:421
 msgid "2 ay"
 msgstr "2 months"
 
-#: submissions/models.py:428
+#: submissions/models.py:456
 msgid "kaynak paylaşım"
 msgstr "source post"
 
-#: submissions/models.py:431
+#: submissions/models.py:459
 msgid "gönderen gizli"
 msgstr "sender hidden"
 
-#: submissions/models.py:432
+#: submissions/models.py:460
 msgid "süre"
 msgstr "length"
 
-#: submissions/models.py:433
+#: submissions/models.py:461
 msgid "gerekçe"
 msgstr "reason"
 
-#: submissions/models.py:437
+#: submissions/models.py:465
 msgid "kısıtlayan"
 msgstr "restricted by"
 
-#: submissions/models.py:439
+#: submissions/models.py:467
 msgid "erken kaldırıldı"
 msgstr "lifted early"
 
-#: submissions/models.py:441
+#: submissions/models.py:469
 msgid "kaldıran"
 msgstr "lifted by"
 
-#: submissions/models.py:448
+#: submissions/models.py:476
 msgid "paylaşım kısıtlaması"
 msgstr "posting restriction"
 
-#: submissions/models.py:449
+#: submissions/models.py:477
 msgid "paylaşım kısıtlamaları"
 msgstr "posting restrictions"
 
-#: submissions/views.py:54
+#: submissions/views.py:60
 msgid "Paylaşımın Birliğe ulaştı. Durumunu bu sayfadan izleyebilirsin."
 msgstr "Your post reached the Union. You can follow its status on this page."
 
-#: submissions/views.py:129
+#: submissions/views.py:135
 msgid "Şu an bu paylaşıma yanıt yazamazsın."
 msgstr "You can't reply to this post right now."
 
-#: submissions/views.py:135
+#: submissions/views.py:141
 msgid "Yanıtın Birliğe iletildi."
 msgstr "Your reply was sent to the Union."
 
-#: submissions/views.py:156
+#: submissions/views.py:162
 msgid "Teşekkürler! Değerlendirmen Birliğe iletildi."
 msgstr "Thanks! Your feedback was sent to the Union."
 
-#: submissions/views.py:158
+#: submissions/views.py:164
 msgid ""
 "Teşekkürler. Birlik değerlendirmeni görecek ve gerekirse paylaşımı yeniden "
 "açacak."
 msgstr ""
 "Thanks. The Union will see your feedback and reopen the post if needed."
 
-#: submissions/views.py:168
+#: submissions/views.py:174
 msgid "Paylaşımın geri çekildi."
 msgstr "Your post was withdrawn."
 
-#: submissions/views.py:170
+#: submissions/views.py:176
 msgid "Birlik incelemeye başladığı için bu paylaşım artık geri çekilemez."
 msgstr ""
 "This post can no longer be withdrawn because the Union has started reviewing "
 "it."
+
+#: submissions/views.py:186
+msgid "Birlik bu paylaşımı gizlediği için silinemez."
+msgstr "This post can't be deleted because the Union has hidden it."
+
+#: submissions/views.py:195
+msgid "Paylaşımın silindi."
+msgstr "Your post was deleted."
 
 #: templates/400.html:3
 msgid "İstek anlaşılamadı"
@@ -2004,7 +2024,7 @@ msgstr "Your account opens <b>as soon as you verify your email</b>."
 msgid "<b>Az bilgi:</b> yalnızca adın, okul e-postan ve sınıf düzeyin."
 msgstr "<b>Minimal data:</b> only your name, school email and grade."
 
-#: templates/core/landing.html:185 templates/core/privacy.html:39
+#: templates/core/landing.html:185 templates/core/privacy.html:40
 #: templates/submissions/choose.html:33 templates/submissions/form.html:108
 msgid ""
 "Bu site bir acil durum kanalı değildir. Zorbalık, taciz ya da kendini kötü "
@@ -2141,7 +2161,15 @@ msgid "Saklama süresi okul yönetimiyle birlikte belirlenecek."
 msgstr ""
 "The retention period will be set together with the school administration."
 
-#: templates/core/privacy.html:38
+#: templates/core/privacy.html:37
+msgid ""
+"Paylaşımını istediğin zaman kendi sayfasından silebilirsin: başlık, "
+"açıklama, fotoğraf ve Birlikle yazışman kalıcı olarak silinir. Yalnızca "
+"günlük paylaşım hakkın için, o gün bir paylaşım gönderip sildiğin bilgisi "
+"kalır. Birliğin kötüye kullanım nedeniyle gizlediği paylaşımlar silinemez."
+msgstr "You can delete a post at any time from its page: the title, description, photo and your conversation with the Union are permanently deleted. Only the fact that you sent and deleted a post that day is kept, for your daily post limit. Posts the Union has hidden for misuse can't be deleted."
+
+#: templates/core/privacy.html:39
 msgid "Acil durumlar"
 msgstr "Emergencies"
 
@@ -2356,7 +2384,7 @@ msgstr "Your feedback: it helped. Thanks!"
 msgid "Değerlendirmen: işine yaramadı. Birlik bunu gördü."
 msgstr "Your feedback: it didn't help. The Union has seen this."
 
-#: templates/submissions/detail.html:129
+#: templates/submissions/detail.html:130
 msgid ""
 "Birlik incelemeye başlamadan önce paylaşımını geri çekebilirsin. Geri "
 "çekilen paylaşım kapanır ve Birlik onu işleme almaz."
@@ -2364,13 +2392,29 @@ msgstr ""
 "You can withdraw your post before the Union starts reviewing it. A withdrawn "
 "post is closed and the Union won't act on it."
 
-#: templates/submissions/detail.html:130
+#: templates/submissions/detail.html:131
 msgid "Bu paylaşımı geri çekmek istediğine emin misin? Bu işlem geri alınamaz."
 msgstr "Are you sure you want to withdraw this post? This can't be undone."
 
-#: templates/submissions/detail.html:132
+#: templates/submissions/detail.html:133
 msgid "Paylaşımı geri çek"
 msgstr "Withdraw post"
+
+#: templates/submissions/detail.html:137
+msgid ""
+"Paylaşımını istediğin zaman silebilirsin. Silinen paylaşım, fotoğrafı ve "
+"Birlikle yazışman hem senden hem Birlikten tamamen kalkar."
+msgstr "You can delete your post at any time. The post, its photo and your conversation with the Union are removed completely, for you and for the Union."
+
+#: templates/submissions/detail.html:138
+msgid ""
+"Bu paylaşımı silmek istediğine emin misin? Paylaşım, fotoğrafı ve yazışma "
+"kalıcı olarak silinir; geri alınamaz."
+msgstr "Are you sure you want to delete this post? The post, its photo and the conversation will be permanently deleted. This can't be undone."
+
+#: templates/submissions/detail.html:140
+msgid "Paylaşımı sil"
+msgstr "Delete post"
 
 #: templates/submissions/form.html:5
 msgid "Tür seçimine dön"

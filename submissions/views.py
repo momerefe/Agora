@@ -1,3 +1,4 @@
+import logging
 import mimetypes
 
 from django.conf import settings
@@ -11,11 +12,16 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from .forms import FeedbackForm, ReplyForm, SubmissionForm
-from .models import KIND_INFO, Feedback, Kind, Restriction, Status, Submission
+from .models import KIND_INFO, Feedback, Kind, Restriction, Status, Submission, SubmissionDeletion
+
+logger = logging.getLogger(__name__)
 
 
 def remaining_today(user):
-    used = Submission.objects.created_today_by(user).count()
+    # Bugün gönderip sonra sildikleri de sayılır: "gönder, sil, yeniden gönder" ile sınır aşılmaz.
+    today = Submission.objects.created_today_by(user)
+    deleted = SubmissionDeletion.objects.filter(user=user, submitted_at__date=timezone.localdate())
+    used = today.count() + deleted.count()
     return max(0, settings.SUBMISSIONS_DAILY_LIMIT - used)
 
 
@@ -169,6 +175,32 @@ def withdraw(request, pk):
     else:
         messages.error(request, _("Birlik incelemeye başladığı için bu paylaşım artık geri çekilemez."))
     return redirect("submissions:detail", pk=pk)
+
+
+@login_required
+@require_POST
+def delete(request, pk):
+    """Öğrenci kendi paylaşımını tamamen siler: içerik, fotoğraf ve yazışma kalmaz."""
+    submission = get_object_or_404(Submission.objects.mine(request.user), pk=pk)
+    if not submission.can_delete:
+        messages.error(request, _("Birlik bu paylaşımı gizlediği için silinemez."))
+        return redirect("submissions:detail", pk=pk)
+    photo = submission.photo.name if submission.photo else None
+    storage = submission.photo.storage if submission.photo else None
+    with transaction.atomic():
+        SubmissionDeletion.objects.create(user=request.user, kind=submission.kind, submitted_at=submission.created_at)
+        submission.delete()
+        if photo:
+            transaction.on_commit(lambda: _remove_file(storage, photo))
+    messages.success(request, _("Paylaşımın silindi."))
+    return redirect("submissions:list")
+
+
+def _remove_file(storage, name):
+    try:
+        storage.delete(name)
+    except OSError:
+        logger.warning("Silinen paylaşımın fotoğrafı kaldırılamadı: %s", name)
 
 
 @login_required

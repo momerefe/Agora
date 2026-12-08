@@ -8,7 +8,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.utils import timezone
 from PIL import Image
 
-from .models import Kind, Status, Submission, Topic
+from .models import Kind, Status, Submission, SubmissionUpdate, Topic
 
 User = get_user_model()
 PASSWORD = "Kantin-Sirasi-2026"
@@ -160,7 +160,7 @@ def test_withdrawn_submissions_still_count_towards_limit(signed_in, student, set
     settings.SUBMISSIONS_DAILY_LIMIT = 1
     s = make(student)
     signed_in.post(f"/paylasimlarim/{s.pk}/geri-cek/")
-    signed_in.post("/paylas/diger/", {"title": "Yeni", "body": "Açıklama"})
+    signed_in.post(f"/paylas/{Kind.OTHER}/", {"title": "Yeni", "body": "Açıklama"})
     assert Submission.objects.count() == 1
 
 
@@ -336,3 +336,61 @@ def test_pages_in_english(signed_in, student):
     html = signed_in.get("/paylas/sorun/").content.decode()
     assert "Tips for a good post" in html
     assert "2 posts left today" in html  # bugün 1 paylaşım yapıldı, çoğul biçim
+
+
+# ---------- silme ----------
+
+@pytest.mark.django_db
+def test_delete_own_submission_at_any_stage(signed_in, student):
+    s = make(student)
+    s.record(Status.IN_REVIEW, "Bakıyoruz.")
+    s.student_reply("Ek bilgi")
+    response = signed_in.post(f"/paylasimlarim/{s.pk}/sil/")
+    assert response.status_code == 302 and response.url == "/paylasimlarim/"
+    assert not Submission.objects.filter(pk=s.pk).exists()
+    assert not SubmissionUpdate.objects.filter(submission_id=s.pk).exists()
+    assert signed_in.get(f"/paylasimlarim/{s.pk}/").status_code == 404
+
+
+@pytest.mark.django_db
+def test_cannot_delete_someone_elses_submission(signed_in, other):
+    s = make(other)
+    assert signed_in.post(f"/paylasimlarim/{s.pk}/sil/").status_code == 404
+    assert Submission.objects.filter(pk=s.pk).exists()
+
+
+@pytest.mark.django_db
+def test_cannot_delete_hidden_submission(signed_in, student):
+    s = make(student, hidden_at=timezone.now(), hidden_reason="Hakaret")
+    signed_in.post(f"/paylasimlarim/{s.pk}/sil/")
+    assert Submission.objects.filter(pk=s.pk).exists()
+    assert "Paylaşımı sil" not in signed_in.get(f"/paylasimlarim/{s.pk}/").content.decode()
+
+
+@pytest.mark.django_db
+def test_delete_requires_post(signed_in, student):
+    s = make(student)
+    assert signed_in.get(f"/paylasimlarim/{s.pk}/sil/").status_code == 405
+    assert "Paylaşımı sil" in signed_in.get(f"/paylasimlarim/{s.pk}/").content.decode()
+
+
+@pytest.mark.django_db
+def test_deleted_submissions_still_count_towards_limit(signed_in, student, settings):
+    settings.SUBMISSIONS_DAILY_LIMIT = 1
+    s = make(student)
+    signed_in.post(f"/paylasimlarim/{s.pk}/sil/")
+    signed_in.post(f"/paylas/{Kind.OTHER}/", {"title": "Yeni", "body": "Açıklama"})
+    assert Submission.objects.filter(author=student).count() == 0
+
+
+@pytest.mark.django_db
+def test_delete_removes_photo_file(signed_in, student, settings, tmp_path, django_capture_on_commit_callbacks):
+    settings.MEDIA_ROOT = tmp_path
+    upload = SimpleUploadedFile("foto.jpg", jpeg_with_gps(), content_type="image/jpeg")
+    signed_in.post("/paylas/sorun/", {"topic": topic().pk, "title": "Foto", "body": "Açıklama", "photo": upload})
+    s = Submission.objects.get(author=student)
+    path = tmp_path / s.photo.name
+    assert s.photo and path.is_file()
+    with django_capture_on_commit_callbacks(execute=True):
+        signed_in.post(f"/paylasimlarim/{s.pk}/sil/")
+    assert not path.exists()

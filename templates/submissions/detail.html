@@ -124,13 +124,22 @@
     </section>
     {% endif %}
 
-    {% if s.can_withdraw %}
+    {% if s.can_withdraw or s.can_delete %}
     <section class="card side-actions">
+      {% if s.can_withdraw %}
       <p>{% translate "Birlik incelemeye başlamadan önce paylaşımını geri çekebilirsin. Geri çekilen paylaşım kapanır ve Birlik onu işleme almaz." %}</p>
       <form method="post" action="{% url 'submissions:withdraw' s.pk %}" data-confirm="{% translate 'Bu paylaşımı geri çekmek istediğine emin misin? Bu işlem geri alınamaz.' %}">
         {% csrf_token %}
-        <button class="btn btn-danger" type="submit">{% icon "undo" 16 %}{% translate "Paylaşımı geri çek" %}</button>
+        <button class="btn btn-ghost" type="submit">{% icon "undo" 16 %}{% translate "Paylaşımı geri çek" %}</button>
       </form>
+      {% endif %}
+      {% if s.can_delete %}
+      <p>{% translate "Paylaşımını istediğin zaman silebilirsin. Silinen paylaşım, fotoğrafı ve Birlikle yazışman hem senden hem Birlikten tamamen kalkar." %}</p>
+      <form method="post" action="{% url 'submissions:delete' s.pk %}" data-confirm="{% translate 'Bu paylaşımı silmek istediğine emin misin? Paylaşım, fotoğrafı ve yazışma kalıcı olarak silinir; geri alınamaz.' %}">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">{% icon "trash" 16 %}{% translate "Paylaşımı sil" %}</button>
+      </form>
+      {% endif %}
     </section>
     {% endif %}
   </aside>

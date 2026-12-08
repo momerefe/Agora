@@ -7,7 +7,7 @@ from django.urls import path, reverse
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
-from .models import Restriction, Submission, SubmissionUpdate, Topic
+from .models import Restriction, Submission, SubmissionDeletion, SubmissionUpdate, Topic
 
 
 class RevealForm(forms.Form):
@@ -113,6 +113,21 @@ class RestrictionAdmin(admin.ModelAdmin):
     list_display = ("user", "length", "starts_at", "ends_at", "lifted_at", "created_by")
     list_filter = ("length",)
     readonly_fields = [f.name for f in Restriction._meta.fields]
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(SubmissionDeletion)
+class SubmissionDeletionAdmin(admin.ModelAdmin):
+    """Yalnızca günlük hak için tutulan iz; içerik yoktur. Değiştirilemez."""
+
+    list_display = ("deleted_at", "kind", "submitted_at")
+    list_filter = ("kind",)
+    readonly_fields = ("user", "kind", "submitted_at", "deleted_at")
 
     def has_add_permission(self, request):
         return False

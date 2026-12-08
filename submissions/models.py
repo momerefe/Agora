@@ -247,6 +247,11 @@ class Submission(models.Model):
         return self.status == Status.NEW and not self.is_hidden
 
     @property
+    def can_delete(self):
+        """Öğrenci paylaşımını silebilir mi? Birliğin gizlediği paylaşımlar kanıt olarak kalır."""
+        return not self.is_hidden
+
+    @property
     def has_unread(self):
         """Birlik, öğrencinin son bakışından sonra yazdı mı?"""
         if not self.union_activity_at:
@@ -334,6 +339,29 @@ class Submission(models.Model):
         self.student_replied_at = timezone.now()
         self.save(update_fields=["student_replied_at", "updated_at"])
         return self.updates.create(status=self.status, note=note, from_student=True)
+
+
+class SubmissionDeletion(models.Model):
+    """Öğrencinin sildiği bir paylaşımdan geriye kalan tek iz.
+
+    Paylaşımın içeriği (başlık, açıklama, fotoğraf, yazışma) tamamen silinir.
+    Bu kayıt yalnızca günlük paylaşım hakkı için tutulur: "gönder, sil, yeniden
+    gönder" ile sınır aşılmasın. Birlik üyeleri görmez.
+    """
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name=_("öğrenci"), on_delete=models.CASCADE, related_name="+")
+    kind = models.CharField(_("tür"), max_length=12, choices=Kind.choices)
+    submitted_at = models.DateTimeField(_("gönderildi"))
+    deleted_at = models.DateTimeField(_("silindi"), auto_now_add=True)
+
+    class Meta:
+        ordering = ["-deleted_at"]
+        verbose_name = _("silinen paylaşım")
+        verbose_name_plural = _("silinen paylaşımlar")
+        indexes = [models.Index(fields=["user", "submitted_at"])]
+
+    def __str__(self):
+        return f"{self.get_kind_display()} · {self.deleted_at:%Y-%m-%d %H:%M}"
 
 
 class SubmissionUpdate(models.Model):
