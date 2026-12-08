@@ -2,6 +2,6 @@
 
 {% block content %}{% endblock content %}
 
-{% translate "Agora · Lise Öğrenci Birliği" %}
+{% translate "Agora · Lise Öğrenci Birliği Portalı" %}
 {% translate "Bu e-posta otomatik gönderildi; yanıtlamana gerek yok." %}
 {% endautoescape %}

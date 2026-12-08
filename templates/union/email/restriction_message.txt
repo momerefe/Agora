@@ -8,6 +8,6 @@
 {% translate "Bu sürede siteye girebilir, paylaşımlarını ve Birliğin yanıtlarını görebilirsin. Süre bitince yeniden paylaşım gönderebilirsin." %}
 {{ url }}
 
-{% translate "Agora · Lise Öğrenci Birliği" %}
+{% translate "Agora · Lise Öğrenci Birliği Portalı" %}
 {% translate "Bu e-posta otomatik gönderildi; yanıtlamana gerek yok." %}
 {% endautoescape %}

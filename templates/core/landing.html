@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agora · {% translate "Lise Öğrenci Birliği" %}</title>
+<title>Agora · {% translate "Lise Öğrenci Birliği Portalı" %}</title>
 <meta name="description" content="{% translate 'Okulda değişmesini istediğin her şeyi doğrudan Öğrenci Birliğine ilet.' %}">
 <link rel="stylesheet" href="{% vstatic 'css/landing.css' %}">
 </head>
 <body>
 {% comment %}Kaynak tasarım: prototip/giris.html{% endcomment %}
 <header class="top" id="top">
-  <a class="brand" aria-label="Agora · {% translate 'Lise Öğrenci Birliği' %}" title="Agora · {% translate 'Lise Öğrenci Birliği' %}" href="{% url 'core:home' %}">
+  <a class="brand" aria-label="Agora · {% translate 'Lise Öğrenci Birliği Portalı' %}" title="Agora · {% translate 'Lise Öğrenci Birliği Portalı' %}" href="{% url 'core:home' %}">
     <span class="mark"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/><path d="M9 9.5v3M12 8v6M15 9.5v3"/></svg></span>
     <strong class="wordmark">Agora<i aria-hidden="true">.</i></strong>
   </a>
@@ -120,7 +120,7 @@
 
     <div class="copy" id="copy">
       <article class="chap">
-        <p class="eyebrow">Agora · {% translate "Lise Öğrenci Birliği" %}</p>
+        <p class="eyebrow">Agora · {% translate "Lise Öğrenci Birliği Portalı" %}</p>
         <h1>{% blocktranslate trimmed %}Sesin okulda <em>duyulsun.</em>{% endblocktranslate %}</h1>
         <p>{% translate "Okulda değişmesini istediğin her şeyi doğrudan Öğrenci Birliğine ilet: yaşadığın sorunları, etkinlik fikirlerini, sponsorluk önerilerini." %}</p>
       </article>
@@ -189,7 +189,7 @@
   </div>
 </section>
 
-<footer><span>Agora · {% translate "Lise Öğrenci Birliği" %}</span><a href="{% url 'core:privacy' %}">{% translate "Aydınlatma metni" %}</a></footer>
+<footer><span>Agora · {% translate "Lise Öğrenci Birliği Portalı" %}</span><a href="{% url 'core:privacy' %}">{% translate "Aydınlatma metni" %}</a></footer>
 
 <script src="{% vstatic 'js/landing.js' %}"></script>
 </body>

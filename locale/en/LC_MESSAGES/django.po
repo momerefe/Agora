@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 00:21+0300\n"
+"POT-Creation-Date: 2026-12-08 08:25+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -936,11 +936,11 @@ msgstr ""
 msgid "Bir sorun oluştu"
 msgstr "Something went wrong"
 
-#: templates/500.html:28 templates/base.html:28 templates/base.html:64
-#: templates/core/landing.html:7 templates/core/landing.html:17
+#: templates/500.html:26 templates/base.html:26 templates/base.html:64
+#: templates/core/landing.html:7 templates/core/landing.html:15
 #: templates/core/landing.html:124 templates/core/landing.html:193
-msgid "Lise Öğrenci Birliği"
-msgstr "High School Student Union"
+msgid "Lise Öğrenci Birliği Portalı"
+msgstr "High School Student Union Portal"
 
 #: templates/500.html:38
 msgid "Bizden kaynaklı bir sorun oluştu"
@@ -978,7 +978,9 @@ msgstr "Language"
 msgid ""
 "Birisi %(email)s adresiyle Agora'ya kayıt olmaya çalıştı, ama bu adresle "
 "zaten bir hesabın var."
-msgstr "Someone tried to sign up for Agora with %(email)s, but you already have an account with this address."
+msgstr ""
+"Someone tried to sign up for Agora with %(email)s, but you already have an "
+"account with this address."
 
 #: templates/account/email/account_already_exists_message.txt:5
 msgid "Şifreni hatırlamıyorsan buradan yenisini belirleyebilirsin:"
@@ -1003,8 +1005,8 @@ msgstr "Hi,"
 #: templates/union/email/reminder_message.txt:10
 #: templates/union/email/restriction_message.txt:11
 #: templates/union/email/status_message.txt:13
-msgid "Agora · Lise Öğrenci Birliği"
-msgstr "Agora · High School Student Union"
+msgid "Agora · Lise Öğrenci Birliği Portalı"
+msgstr "Agora · High School Student Union Portal"
 
 #: templates/account/email/base_message.txt:6
 #: templates/union/email/private_announcement_message.txt:16
@@ -1017,7 +1019,8 @@ msgstr "This email was sent automatically; no need to reply."
 #: templates/account/email/email_confirmation_message.txt:3
 msgid ""
 "Agora hesabını açmak için okul e-postanı doğrula. Aşağıdaki bağlantıya tıkla:"
-msgstr "Verify your school email to open your Agora account. Click the link below:"
+msgstr ""
+"Verify your school email to open your Agora account. Click the link below:"
 
 #: templates/account/email/email_confirmation_message.txt:7
 msgid ""
@@ -1036,7 +1039,9 @@ msgstr "Verify your email address"
 msgid ""
 "Agora hesabın için şifre sıfırlama istendi. Yeni şifre belirlemek için "
 "aşağıdaki bağlantıya tıkla:"
-msgstr "A password reset was requested for your Agora account. Click the link below to set a new password:"
+msgstr ""
+"A password reset was requested for your Agora account. Click the link below "
+"to set a new password:"
 
 #: templates/account/email/password_reset_key_message.txt:7
 msgid ""
@@ -1982,7 +1987,9 @@ msgstr "Let's <em>get started.</em>"
 msgid ""
 "Agora, Koç Okulu lise öğrencileri içindir. Hesabını okul e-postanla "
 "oluşturursun."
-msgstr "Agora is for Koç School high school students. You create your account with your school email."
+msgstr ""
+"Agora is for Koç School high school students. You create your account with "
+"your school email."
 
 #: templates/core/landing.html:180
 #, python-format

@@ -23,7 +23,7 @@
 <a class="sr-only" href="#main">{% translate "İçeriğe geç" %}</a>
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" aria-label="Agora · {% translate 'Lise Öğrenci Birliği' %}" title="Agora · {% translate 'Lise Öğrenci Birliği' %}" href="{% url 'core:home' %}">
+    <a class="brand" aria-label="Agora · {% translate 'Lise Öğrenci Birliği Portalı' %}" title="Agora · {% translate 'Lise Öğrenci Birliği Portalı' %}" href="{% url 'core:home' %}">
       <span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/><path d="M9 9.5v3M12 8v6M15 9.5v3"/></svg></span>
       <strong class="wordmark">Agora<i aria-hidden="true">.</i></strong>
     </a>
@@ -61,7 +61,7 @@
 {% endif %}
 <main class="wrap" id="main">{% block main %}{% block content %}{% endblock %}{% endblock %}</main>
 <footer class="foot"><div class="wrap">
-  <span>Agora · {% translate "Lise Öğrenci Birliği" %}</span>
+  <span>Agora · {% translate "Lise Öğrenci Birliği Portalı" %}</span>
   <a href="{% url 'core:privacy' %}">{% translate "Aydınlatma metni" %}</a>
 </div></footer>
 {% if user.is_authenticated %}
